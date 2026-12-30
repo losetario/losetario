@@ -4,11 +4,15 @@ Este archivo se escribe a mano. Cada versión dice qué cambió y, si cambió el
 dibujo, qué losetas se ven distintas. Las reglas de versión están al final de
 la entrada 1.0.0-rc.0.
 
-## 1.0.0-rc.0 — sin publicar todavía
+## 1.0.0-rc.0 — 2026-12-30
 
-La fecha se anota el día en que se publique. Será la primera versión pública.
-Es candidata a 1.0: se publica con la etiqueta de npm `next`, para que puedas
-probarla antes de que la 1.0.0 quede como `latest`.
+Es la primera versión pública, y es candidata a 1.0. Se publicó con la
+etiqueta de npm `next`. Como es la única versión real del paquete, npm dejó
+también `latest` apuntando a ella: hoy `losetario` y `losetario@next`
+instalan lo mismo.
+
+En npm aparece además una versión `0.0.0-stage`. Es un marcador vacío que npm
+creó al registrar el nombre; no es una versión de la librería.
 
 ### Qué trae
 
@@ -41,13 +45,17 @@ imágenes del arte oficial del juego), está en `PROVENANCE.md`.
 
 ### Cómo se publica
 
-Esta rc.0 se publica a mano, con 2FA, desde el mismo `.tgz` que armó el CI, y
-se compara su hash antes y después. Por eso **no lleva sello de procedencia
-de npm** (*provenance*). Desde la versión siguiente, cada versión sale del CI
-con publicación confiable y con su sello de procedencia.
+Esta rc.0 se publicó a mano, con 2FA, desde el mismo `.tgz` que armó el CI.
+Su hash se comparó antes y después: el archivo del registro es byte a byte
+el que salió del CI (sha256 `5c244257166fda2eb6b4c4e9c1e21e733f08a184cbd59f927f4cf13c02ddce75`).
+Por publicarse a mano **no lleva sello de procedencia de npm** (*provenance*).
+Sí lleva una atestación de GitHub, que puedes comprobar con
+`gh attestation verify <archivo.tgz> -R losetario/losetario`. La idea es que
+las versiones siguientes salgan del CI con publicación confiable y con su
+sello de procedencia de npm.
 
 No lleva etiqueta git `v*`: esa etiqueta dispara la publicación automática.
-El commit del que sale se anota aquí al publicarla.
+Sale del commit `6fbdde4`.
 
 ### Lo que promete la 1.0
 
