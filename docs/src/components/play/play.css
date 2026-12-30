@@ -49,7 +49,7 @@
   font-family: var(--lamina-rotulo);
   font-weight: 700;
   font-size: var(--sl-text-sm);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   color: var(--lamina-titulo);
 }
 
@@ -90,7 +90,7 @@
   font-family: var(--lamina-rotulo);
   font-weight: 700;
   font-size: var(--sl-text-sm);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   color: var(--lamina-fondo);
   background: var(--lamina-accion);
   border: 1px solid var(--lamina-accion);

@@ -5,7 +5,7 @@
   <img src="https://losetario.github.io/losetario/readme/strip-day.svg" alt="Una fila de losetas dibujadas con losetario">
 </picture>
 
-# losetario
+# <img src="https://losetario.github.io/losetario/logo.svg" width="40" height="40" alt=""> losetario
 
 Las 24 losetas del juego base dibujadas en SVG + React con código, para usar con el juego de mesa Carcassonne.
 **No oficial.** No es un producto oficial ni está afiliado a Hans im Glück.
@@ -78,8 +78,8 @@ Algunas reglas se escribieron sabiendo el resultado, y algunas decisiones se
 tomaron a ojo después de mirar las losetas originales: las casas del cruce se
 eligieron para parecerse al dibujo anterior. Cada loseta tiene los mismos lados
 y motivos que la del juego, para que se reconozca. Lo
-dibujó un modelo de IA (Claude, de Anthropic) por encargo del autor, que tomó
-las decisiones. La historia completa:
+dibujó un modelo de IA (Claude, de Anthropic) por encargo nuestro, y las
+decisiones las tomamos nosotros. La historia completa:
 https://github.com/losetario/losetario/blob/main/PROVENANCE.md
 
 El paquete no trae imágenes ni arte del juego. No dibuja fichas: solo dice

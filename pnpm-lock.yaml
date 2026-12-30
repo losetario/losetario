@@ -16,15 +16,15 @@ importers:
       '@astrojs/starlight':
         specifier: 0.43.4
         version: 0.43.4(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.79.0)(yaml@2.9.1))(typescript@5.9.3)
-      '@fontsource/cinzel':
-        specifier: 6.0.0
-        version: 6.0.0
+      '@fontsource/fraunces':
+        specifier: 6.0.3
+        version: 6.0.3
       '@fontsource/geist-mono':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource/lora':
-        specifier: 6.0.1
-        version: 6.0.1
+      '@fontsource/source-serif-4':
+        specifier: 6.0.2
+        version: 6.0.2
       astro:
         specifier: 7.5.3
         version: 7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.79.0)(yaml@2.9.1)
@@ -548,14 +548,14 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.4':
     resolution: {integrity: sha512-cfjqsNh4oYikxFeylXKhZ0BxvrwIIztu+g5JFFObYMO3YTmHwv66DrHCh91wTgTGz0q4+Tj/iTIYkngqCpX0Cg==}
 
-  '@fontsource/cinzel@6.0.0':
-    resolution: {integrity: sha512-YiiMP0y+paE2QgqhYfGMp9GYe9k1r4tk8IUnrlHURlxZkTNb2p55YbbwgpM2tTqAHMepcXtybSLISQK5MlJy4w==}
+  '@fontsource/fraunces@6.0.3':
+    resolution: {integrity: sha512-Re+M970mxcC72LDI9Ptv+v42wF0q77mSiZIetBMco/j4JOOovz30Z/0iVaXohaPB/Wt5l7+dUkT7gpVbhDZP7A==}
 
   '@fontsource/geist-mono@6.0.1':
     resolution: {integrity: sha512-WUNAb8cVE25AV5xVRjdBUjre57rjDun0PlblCTf/3b6AuTUuOJmouJVKVmMy6Rk7eedYPpVwW0onJ6PZ1PVvuQ==}
 
-  '@fontsource/lora@6.0.1':
-    resolution: {integrity: sha512-2d6tqOPnzYKLmcR5EI85WL/dIgwV4fB2Had3R1BAK7Icx1xGpJqOvmBaRKRSFOxjpk9sDCbQ/nFlIb5b3p9gVw==}
+  '@fontsource/source-serif-4@6.0.2':
+    resolution: {integrity: sha512-HwTZsGKcDz1sfZpQdXyxc8CM1/HJ6m0O9IvUjsw7uSNe/q9Xmy9dCVS6VzPPeTDOf6xPdzk/BkL57fxlxuLOVw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3660,11 +3660,11 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.4
 
-  '@fontsource/cinzel@6.0.0': {}
+  '@fontsource/fraunces@6.0.3': {}
 
   '@fontsource/geist-mono@6.0.1': {}
 
-  '@fontsource/lora@6.0.1': {}
+  '@fontsource/source-serif-4@6.0.2': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

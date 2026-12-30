@@ -61,6 +61,24 @@ jobs:
             exit 1
           fi
 
+      # El README viaja dentro del paquete y sus imágenes apuntan al sitio
+      # (https://losetario.github.io/losetario/…). Si el sitio todavía no las
+      # tiene, la página de npm muestra imágenes rotas, y npm no deja cambiar
+      # el README de una versión ya publicada. Primero se despliega el sitio.
+      - name: Las imágenes del README ya están en el sitio
+        run: |
+          urls="$(grep -ohE '(src|srcset)="[^"]+"' README.md README.es.md | grep -oE 'https?://[^" ,]+' | sort -u)"
+          fail=0
+          for url in $urls; do
+            code="$(curl -s -o /dev/null -I -L --max-time 20 -w '%{http_code}' "$url")"
+            echo "$code $url"
+            if [ "$code" != "200" ]; then
+              echo "::error::$url responde $code. Despliega el sitio (pages.yml) antes de publicar."
+              fail=1
+            fi
+          done
+          exit "$fail"
+
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

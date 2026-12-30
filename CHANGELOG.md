@@ -6,7 +6,7 @@ la entrada 1.0.0-rc.0.
 
 ## 1.0.0-rc.0 — 2026-12-30
 
-Es la primera versión pública, y es candidata a 1.0. Se publicó con la
+Es la primera versión pública, y es candidata a 1.0. La publicamos con la
 etiqueta de npm `next`. Como es la única versión real del paquete, npm dejó
 también `latest` apuntando a ella: hoy `losetario` y `losetario@next`
 instalan lo mismo.
@@ -45,12 +45,12 @@ imágenes del arte oficial del juego), está en `PROVENANCE.md`.
 
 ### Cómo se publica
 
-Esta rc.0 se publicó a mano, con 2FA, desde el mismo `.tgz` que armó el CI.
+Esta rc.0 la publicamos a mano, con 2FA, desde el mismo `.tgz` que armó el CI.
 Su hash se comparó antes y después: el archivo del registro es byte a byte
 el que salió del CI (sha256 `5c244257166fda2eb6b4c4e9c1e21e733f08a184cbd59f927f4cf13c02ddce75`).
 Por publicarse a mano **no lleva sello de procedencia de npm** (*provenance*).
 Sí lleva una atestación de GitHub, que puedes comprobar con
-`gh attestation verify <archivo.tgz> -R losetario/losetario`. La idea es que
+`gh attestation verify <archivo.tgz> -R losetario/losetario`. Queremos que
 las versiones siguientes salgan del CI con publicación confiable y con su
 sello de procedencia de npm.
 
@@ -85,15 +85,15 @@ y de después, y este archivo dice qué cambió.
 
 Lo que eso significa para ti:
 
-- De un ancla se promete lo que garantiza (una ficha que cabe en su caja no
+- De un ancla prometemos lo que garantiza (una ficha que cabe en su caja no
   tapa nada construido), no sus coordenadas. Guarda etiquetas, nunca
   coordenadas.
-- De una loseta se promete `id`, `count`, `edges`, `monastery`, `hasShield` y
+- De una loseta prometemos `id`, `count`, `edges`, `monastery`, `hasShield` y
   `hasCity`. El resto de `BaseTile` es la geometría del dibujo y puede cambiar
   en una versión menor.
 - `meepleBox`, `meepleSize`, `meepleSpan`, `MEEPLE_SIZE` y `MeeplePose` siguen
   vivos en toda la 1.x, como alias marcados `@deprecated` de los nombres
   `figure*`.
 
-Ninguna versión se despublica. Si una sale mal, se marca con
-`npm deprecate` y se publica otra.
+No despublicamos ninguna versión. Si una sale mal, la marcamos con
+`npm deprecate` y publicamos otra.

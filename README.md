@@ -5,7 +5,7 @@
   <img src="https://losetario.github.io/losetario/readme/strip-day.svg" alt="A row of tiles drawn by losetario">
 </picture>
 
-# losetario
+# <img src="https://losetario.github.io/losetario/logo.svg" width="40" height="40" alt=""> losetario
 
 SVG + React drawings of the 24 base-game tiles, made with code, for use with the Carcassonne board game.
 **Unofficial.** Not an official product, and not affiliated with Hans im Glück.
@@ -76,8 +76,8 @@ keeps the parts of 0.2 that PROVENANCE.md lists, including six road strokes
 copied unchanged. Some rules were written knowing the result, and some choices
 were made by eye after looking at the original tiles: the crossroads houses
 were picked to resemble the earlier drawing. Each tile has the same edges and
-motifs as the game's, so it can be recognized. It was drawn by an AI model (Claude, by Anthropic) on commission
-from the author, who made the calls. The full account:
+motifs as the game's, so it can be recognized. It was drawn by an AI model (Claude, by Anthropic). We
+commissioned it and made the calls. The full account:
 https://github.com/losetario/losetario/blob/main/PROVENANCE.md
 
 The package ships no images or art from the game. It does not draw figures,

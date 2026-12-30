@@ -110,8 +110,8 @@ Seguimos [semver](https://semver.org/lang/es/) con una sola regla escrita:
 Las coordenadas de un ancla no son API; su etiqueta sí. No guardes
 coordenadas: guarda etiquetas.
 
-El `CHANGELOG.md` se escribe a mano, en español. Una versión publicada nunca
-se despublica: si sale mal, se marca con `npm deprecate` y se publica otra.
+El `CHANGELOG.md` se escribe a mano, en español. Nunca despublicamos una
+versión publicada: si sale mal, la marcamos con `npm deprecate` y publicamos otra.
 
 ## Regla dura: nada de arte oficial
 

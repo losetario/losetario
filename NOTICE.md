@@ -26,7 +26,7 @@ algo no calza, manda `LICENSE`.
 
 ### Por qué GPL
 
-La decidió el dueño del proyecto el 2026-12-29. El paquete incluye una tabla
+La decidimos el 2026-12-29. El paquete incluye una tabla
 de datos de otro proyecto, publicada bajo `GPL-3.0-only` (abajo). Con la misma
 licencia para todo el paquete, esa tabla entra bajo sus propios términos, sin
 pedirle a su autor un permiso aparte.
@@ -54,10 +54,10 @@ pedirle a su autor un permiso aparte.
 - **Qué se cambió:** nada en los datos de `LAB_LAYOUT`. `LAB_LETTER` (qué
   letra de este paquete corresponde a cada tipo 1–24 de Lab) se armó aquí, lo
   mismo que el código que lee la tabla, la gira y la usa.
-- **Lo que dijo su autor:** según contó el dueño de este proyecto, el autor
-  le dijo que Carcassonne Lab es código abierto y libre; fecha y medio no
-  constan. Nunca se le pidió permiso para otra licencia: por eso este paquete
-  usa la suya. Fuera de eso, no consta ninguna autorización.
+- **Lo que dijo su autor:** según contamos, su autor nos dijo que
+  Carcassonne Lab es código abierto y libre; fecha y medio no constan. Nunca
+  se le pidió permiso para otra licencia: por eso este paquete usa la suya. Fuera de eso, no consta ninguna
+  autorización.
 
 ### Algoritmos conocidos, escritos aquí
 

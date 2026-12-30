@@ -42,39 +42,50 @@ for (const theme of ["light", "dark"] as const) {
   }
 }
 
-test("la prosa va en Lora a 17 px y la línea no pasa de 70 caracteres", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("how/anchors/");
-  const p = page.locator(".sl-markdown-content > p").filter({ hasNotText: "Qué vas a lograr" }).first();
-  await expect(p).toHaveCSS("font-size", "17px");
-  // Cuenta los caracteres de cada línea completa de los párrafos largos.
-  const perLine = await page.evaluate(() => {
-    const counts: number[] = [];
-    for (const el of document.querySelectorAll(".sl-markdown-content > p")) {
-      const text = el.firstChild;
-      if (!(text instanceof Text) || el.childNodes.length !== 1) continue;
+// Las dos páginas con más prosa corrida: Las anclas, y De dónde sale el
+// dibujo, que es la que más aprieta (muchas palabras cortas: «la J, la K»).
+for (const path of ["how/anchors/", "project/provenance/"]) {
+  test(`la prosa va en Source Serif 4 a 17 px y la línea no pasa de 70 caracteres: /${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const p = page.locator(".sl-markdown-content > p").filter({ hasNotText: "Qué vas a lograr" }).first();
+    await expect(p).toHaveCSS("font-size", "17px");
+    await expect(p).toHaveCSS("font-family", /^"Source Serif 4"/);
+    // Los caracteres de cada línea completa de cada párrafo, con el código y
+    // los enlaces incluidos. La última línea de un párrafo no cuenta: es corta
+    // porque se acaba el párrafo, no por la medida.
+    const perLine = await page.evaluate(() => {
+      const counts: number[] = [];
       const range = document.createRange();
-      let line: number | null = null;
-      let n = 0;
-      for (let i = 0; i < text.length; i++) {
-        range.setStart(text, i);
-        range.setEnd(text, i + 1);
-        const top = Math.round(range.getBoundingClientRect().top);
-        if (line !== null && top !== line) {
-          counts.push(n);
-          n = 0;
+      for (const el of document.querySelectorAll(".sl-markdown-content p")) {
+        const lines: string[] = [];
+        let bottom: number | null = null;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let t = walker.nextNode() as Text | null; t; t = walker.nextNode() as Text | null) {
+          for (let i = 0; i < t.length; i++) {
+            range.setStart(t, i);
+            range.setEnd(t, i + 1);
+            const box = range.getBoundingClientRect();
+            if (!box.height) continue;
+            if (bottom === null || Math.abs(box.bottom - bottom) > 4) {
+              lines.push("");
+              bottom = box.bottom;
+            }
+            lines[lines.length - 1] += t.data[i];
+          }
         }
-        line = top;
-        n++;
+        lines.pop();
+        for (const line of lines) counts.push(line.replace(/\s+/g, " ").trim().length);
       }
-    }
-    return counts;
+      return counts;
+    });
+    expect(perLine.length).toBeGreaterThan(10);
+    const sorted = [...perLine].sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)]!;
+    // La línea típica entre 58 y 68; ninguna sobre 70 (la medida, en lamina.css).
+    expect(median).toBeGreaterThanOrEqual(58);
+    expect(median).toBeLessThanOrEqual(68);
+    expect(Math.max(...perLine)).toBeLessThanOrEqual(70);
   });
-  expect(perLine.length).toBeGreaterThan(3);
-  const sorted = [...perLine].sort((a, b) => a - b);
-  const median = sorted[Math.floor(sorted.length / 2)]!;
-  // 65 a 70 en la línea típica; alguna con palabras cortas puede pasar un poco.
-  expect(median).toBeGreaterThanOrEqual(60);
-  expect(median).toBeLessThanOrEqual(70);
-  expect(Math.max(...perLine)).toBeLessThanOrEqual(75);
-});
+}

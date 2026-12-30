@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- La misma loseta, simplificada para 16 a 32 px: sin casa ni manchas, con el camino más ancho. -->
+  <defs><clipPath id="s"><rect x="4" y="4" width="92" height="92" rx="16"/></clipPath></defs>
+  <rect x="4" y="4" width="92" height="92" rx="16" fill="#93b74d"/>
+  <g clip-path="url(#s)">
+    <path d="M38 -4V50Q38 64 52 64H104" fill="none" stroke="#7a5c32" stroke-width="32" stroke-linejoin="round"/>
+    <path d="M38 -4V50Q38 64 52 64H104" fill="none" stroke="#f8edd0" stroke-width="21" stroke-linejoin="round"/>
+  </g>
+  <rect x="4" y="4" width="92" height="92" rx="16" fill="none" stroke="#4f3f25" stroke-width="8"/>
+</svg>

@@ -11,7 +11,7 @@
 > rules were written knowing the result, some choices were made by eye after
 > looking at the original tiles, and the crossroads houses were picked to
 > resemble the earlier drawing. It was drawn by an AI model (Claude, by
-> Anthropic) on commission from the project owner, who made the calls. This
+> Anthropic); we commissioned it and made the calls. This
 > is not a clean-room design, not a legal opinion, and no lawyer has reviewed
 > it. losetario is not an official product and is not affiliated with Hans im
 > Glück. The full account below is in Spanish.
@@ -34,7 +34,7 @@ E y la plaza del cruce cuadrada y de camino, que pidió el panel de revisión de
 la lámina. Y «caminos del 0.3»: los caminos de seis losetas vuelven a ser los
 de 0.2, tal cual (§1, §3 y §7). Al juntarlas, quien dirige extendió la regla
 del caserío (la casa se aleja hasta no pisar el camino) y su escala quedó en
-7/8. Por último, el dueño vio esa lámina y pidió ajustar las casas del cruce:
+7/8. Por último, vimos esa lámina y pedimos ajustar las casas del cruce:
 quedaron a 3/4 y junto a la plaza («casas del cruce»). Las cuatro cosas están
 en `docs/bitacora-0.4.md`: «ultima: la I y la plaza», «caminos del 0.3»,
 «junta de las dos últimas etapas» y «casas del cruce».
@@ -52,7 +52,7 @@ lo que se publica de ellas. Lo que sí puedes revisar es el código de este
 repositorio y su dibujo.
 
 **Dónde estaba el arte oficial.** Antes de publicarse, el paquete lo usaban
-tres sitios del mismo autor; uno es una plataforma comunitaria que muestra el
+tres sitios nuestros; uno es una plataforma comunitaria que muestra el
 arte oficial del juego, y las medidas de la versión 0.2 se hicieron sobre esos
 archivos. En este documento, «la plataforma» es ese sitio, y «la app», su
 código. Los sprites de fichas que se nombran abajo son de la plataforma, no
@@ -60,10 +60,15 @@ del juego.
 
 Quién es quién en este documento:
 
-- **El dueño**: la persona dueña del proyecto, que encargó el dibujo. Su
-  nombre y la licencia están en `NOTICE.md` y `LICENSE` desde el 2026-12-30.
+- **Nosotros**: el proyecto y su autor; encargamos el dibujo. Cuando este
+  documento dice «pedimos», «decidimos» o «vimos», habla del proyecto y de su
+  autor. El
+  nombre del autor y la licencia están en `NOTICE.md` y `LICENSE` desde el 2026-12-30.
+  Claude, el modelo de IA que dibujó, no es «nosotros»: lo que hizo se dice
+  con su nombre.
 - **Quien dirige**: así llama la bitácora a quien coordinó las etapas por
-  encargo del dueño, escribió o aprobó las reglas y miró las láminas. Este
+  encargo nuestro, escribió o aprobó las reglas y miró las láminas. No es lo
+  mismo que «nosotros». Este
   documento lo da por una sesión del asistente de IA, pero eso **no consta**
   en la bitácora ni en el brief. Tampoco consta qué conocía quien dirige de la
   sesión que midió el arte oficial para 0.2, ni si había visto arte oficial
@@ -73,9 +78,9 @@ Quién es quién en este documento:
 
 ## 1. En corto
 
-Lo encargó el dueño del proyecto. Lo dibuja Claude (un modelo de IA de
-Anthropic) con agentes que parten sin contexto, siguiendo el brief y los
-pedidos del dueño (brief §8). El aviso de copyright, a nombre del dueño, y la
+Lo encargamos nosotros. Lo dibuja Claude (un modelo de IA de
+Anthropic) con agentes que parten sin contexto, siguiendo el brief y nuestros
+pedidos (brief §8). El aviso de copyright, a nombre del autor (Jc Ayala), y la
 licencia (`GPL-3.0-only`) están en `NOTICE.md` y `LICENSE`. Este documento
 cuenta de dónde sale cada cosa; no resuelve qué parte del dibujo es protegible
 ni en qué país: eso es materia de un abogado. Representa las 24 losetas base de un juego de losetas
@@ -95,7 +100,7 @@ extra», se decidieron después de esa comparación.
 **Los caminos, dicho sin rodeos.** En la L, la W, la X, la V, la J y la K el
 eje del camino es el de 0.2, que 0.2 ajustó midiendo el arte del juego
 original y 0.3 conservó. Se repuso tal cual, número por número, por decisión
-del dueño del proyecto el 2026-12-29, con una maqueta a la vista y sabiendo que
+nuestra el 2026-12-29, con una maqueta a la vista y sabiendo que
 este documento lo iba a decir. En la D, la U, la O, la P, la A, la S y la T el
 camino sigue siendo de regla propia (brief R4 y §11). El ancho del camino es el
 de 0.2 en todas (`ROAD`, §4).
@@ -108,7 +113,7 @@ de 0.2 en todas (`ROAD`, §4).
 | 0.2 | `25bd5f5b` (2026-12-27, etiqueta `tiles-v0.2.1`, «losetas v3») | La geometría se ajustó **midiendo** las losetas del juego original: hondos de ciudad, curvas de camino, posiciones de adornos y tonos. Lo dicen los comentarios del propio código de entonces («como en la caja»). La lista pieza por pieza está en el brief, §2. También se hizo con un asistente de IA: el commit trae «Claude Fable 5.2» como coautor |
 | 0.3 | `70eb3499` (0.3.0), `467fb177` (0.3.1) | Cierran la API y agregan la opción `houses`. El dibujo es el de 0.2 (brief §2; bitácora, «Lo que dijo el dueño al ver la lámina de "a pedido del dueño"») |
 | Brief | `e61faf3f` | El encargo de 0.4, escrito antes del primer commit de dibujo |
-| 0.4 | `e7d4c9db` … `dd583163` | Se rehízo con reglas propias escritas, en una copia de trabajo sin el arte oficial, para que cada forma salga de una regla y no de una medida tomada. Los commits de la etapa extra (`41466845`, `1bdaa090`, `b3b8c9fa`) son la «etapa extra» y la regla de `TWIN_AT`; los tres traen «Claude Fable 5.2» como coautor. Después: los textos al día en `ed82019e`; «ultima» en `d33da809`; «caminos del 0.3» y la junta de las dos últimas etapas en `cab40444`, y «casas del cruce» en `dd583163`. Los cuatro traen «Claude Fable 5.2» como coautor. «Caminos del 0.3» repuso los caminos de 0.2 en la L, la W, la X, la V, la J y la K, por decisión del dueño (§7): esos seis caminos no son de regla propia; y las casas del cruce (`dd583163`) se eligieron a ojo por parecerse a nuestro 0.3 (§11): parecido buscado |
+| 0.4 | `e7d4c9db` … `dd583163` | Se rehízo con reglas propias escritas, en una copia de trabajo sin el arte oficial, para que cada forma salga de una regla y no de una medida tomada. Los commits de la etapa extra (`41466845`, `1bdaa090`, `b3b8c9fa`) son la «etapa extra» y la regla de `TWIN_AT`; los tres traen «Claude Fable 5.2» como coautor. Después: los textos al día en `ed82019e`; «ultima» en `d33da809`; «caminos del 0.3» y la junta de las dos últimas etapas en `cab40444`, y «casas del cruce» en `dd583163`. Los cuatro traen «Claude Fable 5.2» como coautor. «Caminos del 0.3» repuso los caminos de 0.2 en la L, la W, la X, la V, la J y la K, por decisión nuestra (§7): esos seis caminos no son de regla propia; y las casas del cruce (`dd583163`) se eligieron a ojo por parecerse a nuestro 0.3 (§11): parecido buscado |
 
 `e7d4c9db` es el primer commit de 0.4: solo cambió la envolvente de la ficha
 (bitácora, «envolvente»), así que su geometría de losetas es todavía la de 0.2.
@@ -117,8 +122,8 @@ Por eso las comparaciones con 0.2 de la bitácora la leen ahí, como texto, con
 
 ## 3. Cómo se hizo 0.4
 
-**El encargo.** El dueño pidió «lo más parecido, pero siguiendo nuestro
-estilo» y dijo que «lo que se diseñe ahora es lo que prevalece» (brief §1). El
+**El encargo.** Pedimos «lo más parecido, pero siguiendo nuestro
+estilo» y dijimos que «lo que se diseñe ahora es lo que prevalece» (brief §1). El
 brief lo lee así: parecido es que cada loseta se reconozca y que el estilo sea
 el de 0.1; ningún número se afina para acercarse al arte oficial.
 
@@ -169,10 +174,10 @@ del dueño»). En el sitio de la granja se propuso una tabla por letra
 (`FARM_PASS`), que no se aprobó y se borró («junta-paisaje», §2).
 
 **La etapa extra.** Después de la comparación con las losetas originales (§8)
-hubo una vuelta de ajustes y, después, una etapa extra. Quien dirige le
-preguntó al dueño si corría una etapa extra «de ramales con vaivén y ciudades
-más llenas antes de cerrar», y el dueño respondió «si» (2026-12-29). Eso lo
-cuenta quien dirige; la conversación no está en el repo, y las bitácoras de las
+hubo una vuelta de ajustes y, después, una etapa extra. Quien dirige nos
+preguntó si corría una etapa extra «de ramales con vaivén y ciudades
+más llenas antes de cerrar», y respondimos «si» (2026-12-29). La única
+fuente es lo que cuenta quien dirige; la conversación no está en el repo, y las bitácoras de las
 dos etapas dicen «la pidió el dueño». Fueron dos etapas, cada una en su copia y
 con su revisión: «pueblo montado» (`41466845`) y «ramales» (`b3b8c9fa`). La de
 ramales dice que la leyeron dos revisores; la de pueblo montado nombra sus
@@ -207,7 +212,7 @@ topología: el ramal de los cruces, con sus controles fuera de la de 10
 («etapa extra: ramales», «Excepción a R1»). Se fue con ese ramal. Desde
 «caminos del 0.3» la excepción es otra y más grande: los diez trazos de 0.2 de
 la L, la W, la X, la V, la J y la K no están en la retícula (103 números fuera
-de la de 10). No se llevaron a ella a propósito, porque el dueño los pidió tal
+de la de 10). No se llevaron a ella a propósito, porque los pedimos tal
 cual. La prueba los nombra uno por uno, exige que sean letra por letra los de
 0.3 y cuenta sus números fuera de la retícula, para que la excepción no crezca
 sin que nadie la escriba (`docs/bitacora-0.4.md`, «caminos del 0.3»).
@@ -277,9 +282,9 @@ en el brief §2 y §9 y en la bitácora.
 |---|---|---|---|
 | Torres en la muralla | Sí: almenadas, de frente, sin cono | El cono azul y su ubicación, mirando el arte oficial | Se conserva el cono. Medidas por el módulo; dos torres por tramo, a 1/4 y 3/4 de su largo («ubicacion») |
 | Torre del homenaje | No | Entró mirando el arte oficial | Se conserva. Va donde pasa un umbral de área y cabe: C, N y P («ubicacion») |
-| Iglesia | Sí, de frente: nave, torre y cruz | La iglesia de tres cuartos con campanario, «baja y ancha, como la de la caja» | Tres cuartos con campanario, medidas por el módulo. Recuperó las proporciones de la de 0.2/0.3 a pedido del dueño (§7) |
-| Caserío en el cruce | Una casa grande en el cruce | Varias casas alrededor de una plaza | Una casa por camino (la L, dos para tres caminos). Plaza redonda de 6H sin pozo («ajustes de la comparación: ramales y cruce») hasta la etapa «ultima»; desde ahí, plaza cuadrada de camino (medio lado 4H, esquinas de radio H) y casas que no la tocan («ultima: la I y la plaza»). Desde «caminos del 0.3» el cruce de la L vuelve a (50; 55), el de 0.2, porque ahí se juntan sus caminos de 0.2. Al juntar las dos etapas las casas quedaron a 7/8 y se alejaban hasta no pisar el camino («junta de las dos últimas etapas»); desde «casas del cruce», a pedido del dueño, miden 3/4 y van en el punto libre más cercano al cruce |
-| Caminos (el eje) | Recto, curva y ramales propios (`b272306d`) | Curvas sinuosas medidas en la caja (brief §2: WE, WSc, ESt; y los demás) | De regla propia en la D, la U, la O, la P, la A, la S y la T. **En la L, la W, la X, la V, la J y la K, los de 0.2 tal cual**, repuestos por decisión del dueño («caminos del 0.3») |
+| Iglesia | Sí, de frente: nave, torre y cruz | La iglesia de tres cuartos con campanario, «baja y ancha, como la de la caja» | Tres cuartos con campanario, medidas por el módulo. Recuperó las proporciones de la de 0.2/0.3 a pedido nuestro (§7) |
+| Caserío en el cruce | Una casa grande en el cruce | Varias casas alrededor de una plaza | Una casa por camino (la L, dos para tres caminos). Plaza redonda de 6H sin pozo («ajustes de la comparación: ramales y cruce») hasta la etapa «ultima»; desde ahí, plaza cuadrada de camino (medio lado 4H, esquinas de radio H) y casas que no la tocan («ultima: la I y la plaza»). Desde «caminos del 0.3» el cruce de la L vuelve a (50; 55), el de 0.2, porque ahí se juntan sus caminos de 0.2. Al juntar las dos etapas las casas quedaron a 7/8 y se alejaban hasta no pisar el camino («junta de las dos últimas etapas»); desde «casas del cruce», a pedido nuestro, miden 3/4 y van en el punto libre más cercano al cruce |
+| Caminos (el eje) | Recto, curva y ramales propios (`b272306d`) | Curvas sinuosas medidas en la caja (brief §2: WE, WSc, ESt; y los demás) | De regla propia en la D, la U, la O, la P, la A, la S y la T. **En la L, la W, la X, la V, la J y la K, los de 0.2 tal cual**, repuestos por decisión nuestra («caminos del 0.3») |
 | Casas en la ciudad | Sí: 3 en la ciudad de un lado, de 4 a 7 en las grandes, en tabla | Ciudades llenas, calles arrimadas a la muralla «como en la caja» («pueblo», «Qué había»). Las casas se montaban: las cajas podían cruzarse hasta el 17 % («etapa extra: pueblo montado», «Coincidencias») | Reparto por cuota con tres tamaños. Desde la etapa extra las casas también se montan, con otra regla (solo muro, nunca techo, a lo más medio muro) y pintadas de atrás hacia adelante: 216 casas por giro, contra 250 del poblador de 0.2 corrido sobre las murallas de 0.4 (`8395b686`; el 0.2 original no se midió) |
 | Escudo | Sí: la forma | Cambió la tinta (4,8) y el trazo de adentro | La forma de 0.1, llevada al módulo |
 | Puerta (S, T) | Sí | Las torres de la puerta (el brief §2 las da por razón propia de 0.2) | Medidas por el módulo; torres por regla |
@@ -336,7 +341,7 @@ distinto, y la alarma no se volvió a correr después (§5.2).
 | Muralla norte de la banda (F, G) | `Q50 60` | `Q50 60` | idéntica (0) | R2 + paso 4, por su excepción: el primero, 50, pasa todas las pruebas duras; se descartó por la cláusula del ancla de verdad mal (el granjero con el 23 % de su figura sobre la muralla), que es un juicio. El siguiente, 60, es el valor que el brief §2 da como medido de la caja («33 de pasto, como la caja») | ídem |
 | **(cierre)** Camino de la puerta (S, T) | `M50 100 C50 92 54 86 52 78 C50 72 50 66 50 60` | `M50 100V55` | media 1,12, máx. 5,0 en la punta; 36 de 50 puntos bajo 2 | El ramal derecho, cortado en la muralla de tres lados en y = 55. No es el de 0.1 (llegaba a y = 74) | «murallas-y-caminos», «Lo que quedó», fila `GATE`; «cierre: alarma de parecido», A2 |
 | **(cierre; ya no existe desde «ultima»)** Muro común de la I | `M0 0 L18 18` | `M0 0 L20 20` | media 0,08, máx. 2,83 solo en la punta; 48 de 50 bajo 2 | Desde `1bdaa090`: las murallas se separan en la esquina de la grilla donde se juntan las dos ciudades y el campo; la prueba la calcula desde `layoutOf("I", 0)`. **La regla se escribió después de saber el valor** y de que la alarma lo marcara; no se probaron otros puntos y el dibujo no cambió. La razón anterior era la torre que iba en (20; 20), que desde «ubicacion» va en (16,5; 16,5). Que vaya por la diagonal lo fuerza la forma de la loseta | «cierre: alarma de parecido», A3; «cierre: la regla del muro común de la I y lo heredado de 0.2» |
-| **(caminos del 0.3)** Caminos de la L, la W, la X, la V, la J y la K | `WS`, `ES`, `WSc`, `toN`, `toE`, `toS`, `toW`, `lowE`, `lowS`, `lowW` | los mismos, letra por letra | 0 | **Ninguna regla: copiados de 0.2.** El dueño pidió reponerlos tal cual el 2026-12-29 (§7). La alarma no aplica: no hay curva nueva que medir | `docs/bitacora-0.4.md`, «caminos del 0.3» |
+| **(caminos del 0.3)** Caminos de la L, la W, la X, la V, la J y la K | `WS`, `ES`, `WSc`, `toN`, `toE`, `toS`, `toW`, `lowE`, `lowS`, `lowW` | los mismos, letra por letra | 0 | **Ninguna regla: copiados de 0.2.** Pedimos reponerlos tal cual el 2026-12-29 (§7). La alarma no aplica: no hay curva nueva que medir | `docs/bitacora-0.4.md`, «caminos del 0.3» |
 | **(caminos del 0.3 y casas del cruce)** Anclas de las fichas en la J, la K, la L, la W y la X | `SPOTS` de `e7d4c9db` | `SPOTS` horneado hoy (`dd583163`) | a 0,00, misma ficha y mismo giro: la W, R2 y R3 a 0°, y R1, R2 y R3 a 90°, 180° y 270°; la X, R1 a R4 en los cuatro giros; la J y la K, F4 en los cuatro giros; la K, R1 a 90° y 270°; la L, R1 a 0°, 90° y 180°, R3 a 90°, 180° y 270°, y el caballero C4 a 0°, 180° y 270°. En la V, ninguna. Las demás anclas de esas seis losetas, de 0,41 a 54 | Ninguna nueva: el levantamiento de siempre (la envolvente) corrido sobre los trazos copiados de 0.2, sin cambio. Como el camino es el mismo, las anclas de camino caen donde caían en 0.2. No se buscó | sonda de la corrección de textos tras «casas del cruce» (`baked.ts` de hoy contra el de `e7d4c9db`) |
 | ~~**(etapa extra)** Ramales de la L, la W y la X~~ (sin efecto desde «caminos del 0.3») | ondulados: `toS` `M50 100 C50 90 55 84 53 74 C52 66 50 60 50 50` y sus pares; `lowE` en la L | `M50 100C50 94 56 91 50 85C44 79 50 76 50 70V50` y sus giros (la S del recto a escala 0,3 y derecho los 20 de adentro) | `toS` y `toN` 1,86 de media, 6,11 máx.; `toE` y `toW` 1,52 y 4,71. Ningún control coincide; solo las puntas, que son de la grilla. Contra el `lowE` de la L **no consta**: no se volvió a medir | La tercera lista: puntas de la grilla, tramo de adentro derecho por las casas del cruce, vaivén chico en los dos (2,67 el de 0.4; 3,47 y 2,20 el de 0.2). La lista se escribió sabiendo qué ganaba (§3). Se aparta más de 0.2 que el derecho de antes (1,56 y 0,98) | «etapa extra: ramales», «Coincidencias con 0.2» de la tercera lista |
 | **(cierre)** `ROAD` | borde 10,2, relleno 7,4 | iguales | 0 | **Sin regla propia: heredado de 0.2.** El brief (R4) lo congela sin decir que es de 0.2 (0.1: 13 y 9,4). Quien dirige decidió dejarlo y declararlo heredado, sin inventarle una regla (brief §11, punto 13). No consta si 0.2 lo ajustó mirando la caja. De él salen `GATEHOUSE.block`, `GATEHOUSE.arch`, la caja de la granja y el aire de las casas del caserío; desde «ultima», también el medio lado de la plaza (`PLAZA_STEPS` usa `ROAD.edge / 2`: con el borde de 0.1, 13, saldría 5H en vez de 4H) y, por arrastre, el sitio de cada casa del caserío (desde «casas del cruce», `hamletSpot` mide el aire hasta la plaza y contra el borde del camino, `ROAD.edge / 2`; antes lo hacía `hamletReach`, que ya no existe) | «cierre: alarma de parecido», M1; «cierre: la regla del muro común de la I y lo heredado de 0.2» |
@@ -345,7 +350,7 @@ distinto, y la alarma no se volvió a correr después (§5.2).
 | **(cierre)** Borde de la plaza | 1,4 | V = 1,4 | 0 | Un paso V. La bitácora lo tenía en la tabla de «coincide con HEAD, no con 0.2»; ya se corrigió | «ubicacion», «Coincidencias»; «cierre: alarma de parecido», M4 |
 | Sentido de la S del recto | mitad oeste hacia el sur | igual | — | Orden fijo de la lista. Los dos sentidos empataban en todo y el orden se escribió **sin razón** | «caminos-y-esquina», «Al cerrar la etapa» |
 | Primer control del codo abierto (O, P) | (90; 50) | (90; 50) | 0 | a = 90, el primero de su lista | ídem |
-| Recto, mitad oeste | se aparta 9 al sur | se aparta 8,89 al sur | 0,11; curva D 2,11 y U 2,04 de media | El vaivén más cercano a un paso de retícula (10), regla que dio quien dirige tras el pedido del dueño (§7) | «a-pedido-del-dueno», «Coincidencias» |
+| Recto, mitad oeste | se aparta 9 al sur | se aparta 8,89 al sur | 0,11; curva D 2,11 y U 2,04 de media | El vaivén más cercano a un paso de retícula (10), regla que dio quien dirige tras nuestro pedido (§7) | «a-pedido-del-dueno», «Coincidencias» |
 | `CHURCH.at`, la x | 50 | 50 | 0 | La puerta sobre el eje del ramal de la A | ídem |
 | Campanario | cuerpo 11, alero 14,2 | cuerpo 11,2, alero 15 | 0,2; 0,8 | Medio cuerpo 3H y alero 4H, «como el homenaje» | ídem |
 | Caja de la iglesia | 38,2 × 53,7 | 36,6 × 55,1 | 1,6; 1,4 | La tabla de piezas en pasos del módulo, más las salidas del paso 4 | ídem |
@@ -365,7 +370,7 @@ distinto, y la alarma no se volvió a correr después (§5.2).
 | Casas del caserío de la W y la X (hasta «ultima») | — | — | 1,46 y 1,90; la W a 180°, 0,70; la L a 180°, 0,72 y 1,71 | Bisectriz de cada hueco, a 9H del cruce | ídem |
 | **(«ultima»; sin efecto desde la junta)** Casas del caserío | las cuatro de esquina (x de ±11,5 a ±12,5, y de ±7,5 a ±10,5) y la quinta de la W en (0; −13,5), desde el cruce | diagonales en (±14,6; ±14,6); la del hueco de 180° de la W a 15 al norte o al sur, a 16,9 al este o al oeste | la de la W al norte a 1,5 de la quinta de 0.2; las diagonales a entre 5,14 y 7,75 | Bisectriz de cada hueco, a la menor distancia en pasos H con `HAMLET_GAP` de aire a la plaza. **Desde la junta de las dos últimas etapas esas posiciones ya no rigen:** las casas iban a 7/8 y se alejaban hasta no pisar el camino (diagonales a 11H o 12H; en la L hasta 14H; la del hueco de 180° de la W a 8H o 9H). Sus distancias a las casas de 0.2 no se midieron en esa junta; las midió después la revisión adversaria de los textos, con una sonda: la casa norte de la W a 0°, en (50; 35), quedaba a 1,50 de la quinta de 0.2; la siguiente, a 2,6; la media, 6,44. Tampoco rige eso: fila de abajo | «ultima: la I y la plaza»; «junta de las dos últimas etapas» |
 | **(«casas del cruce», lo que rige)** Casas del caserío | ídem | 3/4, en el punto libre más cercano al cruce; respecto del cruce quedan en (±13,1; ±13,1), (±15; ±9,4) y (±15; ±11,2 o 11,3) en los huecos de 90°, y en la L a 90° y a 270° también (−11,2; −15) y (11,3; 15); (0; ±15) y (±15; 0) en los de 180° de la W. La más lejana, a 18,78 del cruce | Medido después, contra la casa de 0.2 más cercana en la misma loseta y el mismo giro: 1 de 36 bajo 2, la W a 0°, casa norte en (50; 35), a 1,50 de la quinta casa de 0.2 en (50; 36,5) (la misma casa y la misma distancia que en la junta). 6 bajo 3, ninguna bajo 1; mínima 1,50, media 3,82, máxima 6,63 (la L a 90°, (33,8; 35) contra (32,5; 41,5)). La escala, a 0,01 de la quinta casa (0,74) y a 0,05 y 0,09 de las de esquina. Medido contra la tabla de 0.2, que es la misma de 0.3 (`VILLAGE` y `FIFTH_HOUSE` iguales en `tiles-v0.2.1`, `tiles-v0.3.0`, `467fb177` y `e7d4c9db`) | «Lo más cerca del cruce que quepa» (`hamletSpot`). **No llegó ahí sola:** quien dirige la eligió a ojo entre cuatro candidatos, con nuestro 0.3 al lado, por parecérsele; el 0.3 trae las casas que 0.2 puso mirando la caja. Es parecido buscado contra el dibujo anterior (brief §11, punto 18) | «casas del cruce» |
-| **(después de la comparación hasta «ultima», y otra vez desde «casas del cruce»)** `HAMLET_SCALE` | 0,74 (quinta casa de la W; las cuatro de esquina, 0,66 y 0,70) | 0,75 (en «ultima», 1; en la junta de las dos últimas etapas, 7/8; **desde «casas del cruce», 0,75 otra vez, fijo, por decisión de quien dirige a pedido del dueño**) | hoy: 0,01 contra la quinta casa (0,74), 0,05 y 0,09 contra las de esquina (0,70 y 0,66); media casa por casa 0,066 (en la junta, a 7/8: de 0,135 a 0,215) | Hasta la junta, la mayor de 1, 7/8, 3/4 que pasaba las pruebas duras (con la plaza de 6H dio 3/4). La lista sale de «casas más grandes si caben», que quien dirige mandó después de mirar las losetas originales. Desde «casas del cruce», fija en 3/4: ya no sale de la lista | «ajustes de la comparación: ramales y cruce», «Coincidencias»; «casas del cruce» |
+| **(después de la comparación hasta «ultima», y otra vez desde «casas del cruce»)** `HAMLET_SCALE` | 0,74 (quinta casa de la W; las cuatro de esquina, 0,66 y 0,70) | 0,75 (en «ultima», 1; en la junta de las dos últimas etapas, 7/8; **desde «casas del cruce», 0,75 otra vez, fijo, por decisión de quien dirige a pedido nuestro**) | hoy: 0,01 contra la quinta casa (0,74), 0,05 y 0,09 contra las de esquina (0,70 y 0,66); media casa por casa 0,066 (en la junta, a 7/8: de 0,135 a 0,215) | Hasta la junta, la mayor de 1, 7/8, 3/4 que pasaba las pruebas duras (con la plaza de 6H dio 3/4). La lista sale de «casas más grandes si caben», que quien dirige mandó después de mirar las losetas originales. Desde «casas del cruce», fija en 3/4: ya no sale de la lista | «ajustes de la comparación: ramales y cruce», «Coincidencias»; «casas del cruce» |
 | **(después de la comparación; hasta «ultima»)** `HAMLET_REACH` | de 13,5 a 19,55 | 16,875 | 0,725 de 17,6 | Radio + medio alto, al paso H de arriba | ídem |
 | **(«ultima»)** La I | muro común `M0 0 L18 18` y cuadráticas `Q59 33` y `Q42 59` | la tapa de la E (`M0 0Q50 45 100 0`) y su espejo | norte: media 1,24, máx. 4,12 contra el muro común más la muralla norte de 0.2; oeste: media 2,72, máx. 4,49. Contra la sola cuadrática de 0.2 (sin el muro): 2,47 y 4,16 | La tapa de la E, que es la de todas las ciudades de un lado (brief §11, punto 14) | «ultima: la I y la plaza» |
 | **(«ultima»)** Casas del pueblo de la I | 11 casas (`TOWNS` de `e7d4c9db`) | 6 casas (`TOWNS` de hoy) | dos bajo 2: la de (7,5; 35), a 0,5, queda a 0,73 de la de 0.2 en (6,8; 35,2); la de (31,9; 8,4), a 0,5, a 1,94 de la de (30,8; 6,8). Las otras cuatro, de 3,16 a 4,60 | La regla del pueblo (calles, cuota y casas que se montan; brief R5 y §11, punto 4), en la franja angosta de cada tapa. No se buscó | sonda de la corrección de textos tras «casas del cruce»; «ultima: la I y la plaza» solo dice que `TOWNS` de la I cambió |
@@ -507,32 +512,32 @@ después de mirar las losetas originales.
 | **«Ultima»:** la I | Muro común hasta (20; 20) | Dos tapas de la E que se tocan solo en la esquina; tres torres, una en el encuentro. Retira la regla de `TWIN_AT`. Misma forma de decidir que el cruce | ídem |
 | **Después de la comparación:** pueblo | Un solo c mandado por las ciudades de un lado | Cambia quién elige c y el resto de los tercios va a las casas grandes. El total no sube (186 por giro) | «ajustes de la comparación: pueblo» |
 | **Después de la comparación:** ramales con vaivén | Derechos | Se probaron cuatro variantes; ninguna dejó sitio a las casas del cruce. Siguen derechos | «ajustes de la comparación: ramales y cruce» |
-| **Después de la comparación:** al juntar | — | «Radio primero, escala después» en el cruce; la L sigue con dos casas; no hay otra vuelta sin que el dueño la pida | «junta de los ajustes de la comparación» |
-| **Etapa extra:** si se corre | No había otra vuelta sin que el dueño la pidiera | Quien dirige le preguntó al dueño si corría una etapa extra «de ramales con vaivén y ciudades más llenas antes de cerrar»; el dueño respondió «si». Lo cuenta quien dirige; no está en el repo | «junta de la etapa extra» |
+| **Después de la comparación:** al juntar | — | «Radio primero, escala después» en el cruce; la L sigue con dos casas; no hay otra vuelta sin que la pidamos | «junta de los ajustes de la comparación» |
+| **Etapa extra:** si se corre | No había otra vuelta sin que la pidiéramos | Quien dirige nos preguntó si corría una etapa extra «de ramales con vaivén y ciudades más llenas antes de cerrar»; respondimos «si». La única fuente es lo que cuenta quien dirige; no está en el repo | «junta de la etapa extra» |
 | **Etapa extra:** pueblo montado | Lo pintado de dos casas no se toca | Las casas pueden montarse (solo muro, nunca techo, a lo más medio muro) y se pintan por capas; c de 3,5 a 3, de 186 a 216 casas por giro. La regla y el presupuesto de peso se escribieron antes de ver resultados | «etapa extra: pueblo montado» |
 | **Etapa extra:** ramales, primera y segunda lista | Ramal «medio recto»; después el recto entero a media escala a lo largo | Las dos fallaron la prueba del caserío | «ajustes de la comparación: ramales y cruce»; «etapa extra: ramales» |
 | **Etapa extra:** ramales, tercera lista | — | **Quien dirige probó antes 0,4 y 0,3 con horneado y suite y miró un dibujo propio**; después escribió la lista sabiendo qué ganaba. Quedó s = 0,3, con una excepción escrita a R1; los caminos pasan a cinco piezas | «etapa extra: ramales», «Tercera lista» |
-| **Caminos del 0.3** | Regla propia para todo camino (R4); el dueño ya había elegido una vez rehacer por regla (§7) | Se reponen tal cual los trazos de 0.2 en la L, la W, la X, la V, la J y la K. Lo decidió el dueño con una maqueta a la vista (original, 0.3 y candidatos de regla propia lado a lado), sabiendo que este documento diría que esos trazos se hicieron midiendo el juego original. Quien implementó no vio la maqueta ni imágenes del juego | `docs/bitacora-0.4.md`, «caminos del 0.3» |
+| **Caminos del 0.3** | Regla propia para todo camino (R4); ya habíamos elegido una vez rehacer por regla (§7) | Se reponen tal cual los trazos de 0.2 en la L, la W, la X, la V, la J y la K. Lo decidimos nosotros con una maqueta a la vista (original, 0.3 y candidatos de regla propia lado a lado), sabiendo que este documento diría que esos trazos se hicieron midiendo el juego original. Quien implementó no vio la maqueta ni imágenes del juego | `docs/bitacora-0.4.md`, «caminos del 0.3» |
 | `TWIN_AT` | Sin regla vigente desde «ubicacion» | Regla nueva (la esquina de la grilla donde se juntan las dos ciudades y el campo), **escrita después de saber el valor**; el dibujo no cambió. Retirada en «ultima» (fila de arriba) | «cierre: la regla del muro común de la I y lo heredado de 0.2» |
 | `ROAD`, `INK`, `FRAME_GAP` | Sin regla propia | Se quedan y se declaran heredados de 0.2; no se les inventa regla | ídem |
 | Iglesia no centrada, homenaje que no mira las anclas, una sola torre en el muro común de la I (esta última, hasta «ultima»: el muro común ya no existe) | R5 y R6 | Aceptadas como excepciones por quien dirige. Lo cuenta quien dirige en el encargo de la vuelta de textos; no pasó por revisores | brief §11, punto 11; «junta de la etapa extra» |
 | Junta de la etapa extra | — | Quien dirige resolvió a mano los choques de `README.md`, `src/tile-houses.test.ts`, `src/tiles.test.ts` y `src/tiles.ts`, y pegó los topes de peso al caso nuevo. No pasó por revisores | «junta de la etapa extra» |
 | **Junta de las dos últimas etapas:** caserío | La casa a la distancia que pide la plaza | Además se aleja por su bisectriz hasta no pisar el camino; escala 7/8 (a 1 cae una prueba: la ficha del ladrón de la L a 0°, R3). **Escrita por quien dirige con la prueba en rojo y después de medir con una sonda: se sabía que pasaba.** No se probaron otras formas. Quien dirige también resolvió a mano los choques de la junta y pegó los topes. No consta que haya pasado por revisores | «junta de las dos últimas etapas» |
-| **Casas del cruce** (a pedido del dueño) | La de la junta: 7/8, alejándose por la bisectriz | 3/4 fijo, en el punto libre más cercano al cruce (`hamletSpot`). El dueño vio la lámina y pidió «ajusta las casas y estamos listos»; **quien dirige eligió a ojo, entre cuatro candidatos sobre nuestro dibujo, el que más se parecía a nuestro 0.3**, que trae las casas que 0.2 puso mirando la caja. Parecido buscado contra el dibujo anterior. No consta que haya pasado por revisores | «casas del cruce»; brief §11, punto 18 |
+| **Casas del cruce** (a pedido nuestro) | La de la junta: 7/8, alejándose por la bisectriz | 3/4 fijo, en el punto libre más cercano al cruce (`hamletSpot`). Vimos la lámina y pedimos «ajusta las casas y estamos listos»; **quien dirige eligió a ojo, entre cuatro candidatos sobre nuestro dibujo, el que más se parecía a nuestro 0.3**, que trae las casas que 0.2 puso mirando la caja. Parecido buscado contra el dibujo anterior. No consta que haya pasado por revisores | «casas del cruce»; brief §11, punto 18 |
 
 El brief resume estas decisiones en su adenda del 2026-12-29 (noche), al final
 del §11; los puntos 4, 6 y 7 y los nuevos 11, 12 y 13 llevan la marca «(2026-12-29,
 etapa extra)»; los 14 y 15 llevan «ultima», el 16 «caminos del 0.3», el 17
 «junta de las dos últimas etapas» y el 18 «casas del cruce».
 
-## 7. A pedido del dueño
+## 7. Lo que pedimos
 
-Al ver las láminas de «ubicacion», el dueño dijo que la iglesia anterior le
+Al ver las láminas de «ubicacion», dijimos que la iglesia anterior nos
 gustaba más, y que los caminos de la U y la V «eran mucho más exactas las
-versiones anteriores, por lo menos en la forma del camino». Se le explicó que
-esa exactitud venía de medir la loseta real. Se le dio a elegir entre
+versiones anteriores, por lo menos en la forma del camino». Se nos explicó que
+esa exactitud venía de medir la loseta real. Se nos dio a elegir entre
 restaurar los trazos de 0.3 con esa salvedad o rehacer por regla propia
-acercando el carácter. Eligió lo segundo (bitácora, «ubicacion», «Lo que pidió
+acercando el carácter. Elegimos lo segundo (bitácora, «ubicacion», «Lo que pidió
 el dueño del dibujo»).
 
 - **La iglesia** recuperó las proporciones de la anterior (torre alta, nave
@@ -543,32 +548,32 @@ el dueño del dibujo»).
 - **Los caminos recto y curva** se rehicieron «más parecidos», por regla
   propia: el recto, una S con un vaivén de 8,89, el más cercano a un paso de
   retícula; la curva, un cuarto de círculo. El vaivén de 0.2 era 9: la regla
-  que llevó ahí la dio quien dirige después del pedido, que el dueño hizo al
+  que llevó ahí la dio quien dirige después del pedido, que hicimos al
   ver las láminas de antes (0.3) y de después (§5.1).
 - Ningún número de 0.2 ni de 0.3 se miró para elegir; se leyeron después para
   las coincidencias (bitácora, «a-pedido-del-dueno», «Reglas» y B-M1, B-M2).
 
-Después, el dueño anotó que todos los caminos y curvas de 0.4 quedaron más
+Después anotamos que todos los caminos y curvas de 0.4 quedaron más
 rectos, y que las versiones anteriores eran lo más parecido a las losetas
 reales (bitácora, «Lo que dijo el dueño al ver la lámina de "a pedido del
 dueño"»).
 
-**La segunda vez eligió lo contrario.** El 2026-12-29, con una maqueta a la
+**La segunda vez elegimos lo contrario.** El 2026-12-29, con una maqueta a la
 vista (la loseta original, el 0.3 y candidatos de regla propia dibujados a
-ojo, lado a lado), el dueño dijo del ramal con vaivén: «el camino parece una
+ojo, lado a lado), dijimos del ramal con vaivén: «el camino parece una
 serpiente. La version uno cuando comenzamos era lo mas cercano». Para los
-cruces (L, W, X) y para la curva (V, J, K) eligió «Trazo exacto del 0.3»,
+cruces (L, W, X) y para la curva (V, J, K) elegimos «Trazo exacto del 0.3»,
 sabiendo que este documento diría que esos trazos se hicieron midiendo el
-juego original. Esto lo cuenta quien dirige en el encargo de la etapa «caminos
-del 0.3»; la conversación no está en el repo. Quien implementó esa etapa no vio
+juego original. La única fuente es lo que cuenta quien dirige en el encargo de
+la etapa «caminos del 0.3»; la conversación no está en el repo. Quien implementó esa etapa no vio
 la maqueta ni ninguna imagen del juego: copió los trazos como texto desde
 `git show`, del `src/tiles.ts` de la etiqueta `tiles-v0.3.0`. El recto (D, U), el codo
 abierto (O, P) y el ramal derecho (A, S, T) siguen por regla propia.
 
 ## 8. La comparación con las losetas originales
 
-- El dueño entregó una carpeta con las imágenes de las losetas del juego
-  original y pidió comparar «caminos, castillos, detalles» al terminar.
+- Entregamos una carpeta con las imágenes de las losetas del juego
+  original y pedimos comparar «caminos, castillos, detalles» al terminar.
 - Quien dirige las comparó a ojo, una vez, lado a lado con el dibujo 0.3 y el
   0.4 de cada loseta, con el 0.4 ya completo (commit `ef7f051d`).
 - No se midió nada sobre las imágenes ni se corrió ningún comparador. Los
@@ -594,9 +599,9 @@ montado» y «junta de la etapa extra».
 **El 0.4 se parece menos al original que el 0.3.** El 0.3 se parecía más
 porque se midió sobre el original. El 0.4 no mide nada contra el arte oficial.
 Restaura una sola cosa de 0.2: los caminos de la L, la W, la X, la V, la J y
-la K, por decisión del dueño (§7); en esas seis el camino vuelve a ser el
-medido. Y en «casas del cruce» eligió, a ojo, las casas del caserío que más
-se parecían a las del 0.3 (§11): no restaura números, pero es parecido
+la K, por decisión nuestra (§7); en esas seis el camino vuelve a ser el
+medido. Y en «casas del cruce» quien dirige eligió, a ojo, las casas del caserío que
+más se parecían a las del 0.3 (§11): no restaura números, pero es parecido
 buscado. Las diferencias que la comparación dejó a la vista y que siguen: las
 murallas más regulares y menos hondas; ciudades más ralas (216 casas por giro
 contra 250 del poblador de 0.2 corrido sobre las murallas de 0.4, `8395b686`;
@@ -618,13 +623,13 @@ documento el 2026-12-30: son iguales y están en el mismo orden.
 cada tipo 1–24 de Lab, y se armó aquí.
 
 Carcassonne Lab se publica bajo `GPL-3.0-only`: lo dicen su `LICENSE`, su
-`package.json` y su README, comprobados el 2026-12-29. Ese día el dueño
-decidió que este paquete entero use la misma licencia; así la tabla entra bajo
+`package.json` y su README, comprobados el 2026-12-29. Ese día decidimos
+que este paquete entero use la misma licencia; así la tabla entra bajo
 sus propios términos, con crédito en `NOTICE.md`, sin un permiso aparte.
 
 Lo que hubo antes de esa decisión, dicho entero. El brief §3 dice que la
 tabla «se usa con autorización de su autor». Lo que consta es menos que eso:
-el dueño contó que el autor le dijo que el proyecto es código abierto y
+contamos que quien escribió Lab nos dijo que el proyecto es código abierto y
 libre. Fecha y medio de esa conversación **no constan**, y nunca se pidió ni
 se obtuvo permiso para publicar la tabla bajo otra licencia. Con
 `GPL-3.0-only` ese permiso no se necesita.
@@ -635,9 +640,9 @@ Antes de esta decisión el paquete no declaraba licencia, y las versiones 0.1,
 ## 10. Herramientas
 
 - El código y los textos de 0.4 los escribió Claude (un modelo de IA de
-  Anthropic) con agentes que parten sin contexto, siguiendo el brief y los
-  pedidos del dueño (brief §8). El dueño encargó el dibujo, miró láminas e
-  hizo pedidos.
+  Anthropic) con agentes que parten sin contexto, siguiendo el brief y
+  nuestros pedidos (brief §8). Nosotros encargamos el dibujo, miramos láminas
+  e hicimos pedidos.
 - 0.1 y 0.2 también se hicieron con un asistente de IA, según sus commits
   (`b272306d`: «Claude Code»; `25bd5f5b`: «Claude Fable 5.2»).
 - Las revisiones las hicieron agentes de IA con contexto limpio, casi siempre
@@ -656,10 +661,10 @@ Antes de esta decisión el paquete no declaraba licencia, y las versiones 0.1,
   textos de la junta sí los leyó después una revisión adversaria, cuyos
   hallazgos se corrigieron tras «casas del cruce». La sección de la bitácora sobre `TWIN_AT` dice que «lo mira el
   panel del cierre»; no consta que lo haya mirado.
-- **No hubo revisión de una tercera persona ni de un abogado.** Consta que el
-  dueño vio las láminas de «ubicacion» y de «a pedido del dueño», y que
-  entregó las imágenes originales para la comparación. **No consta** que haya
-  visto la lámina final de las 24 después de los ajustes, que es lo que pide
+- **No hubo revisión de una tercera persona ni de un abogado.** Consta que
+  vimos las láminas de «ubicacion» y de «a pedido del dueño», y que
+  entregamos las imágenes originales para la comparación. **En el registro no
+  consta** que hayamos visto la lámina final de las 24 después de los ajustes, que es lo que pide
   el brief §10.7. El panel de revisión no miró láminas: los agentes no ven
   imágenes. Si alguien más las vio, no consta.
 
@@ -692,7 +697,7 @@ Lo que sigue pendiente:
   lámina (no se midió), las casas del cruce quedaban más grandes (7/8 contra
   0,66 a 0,74 en 0.2) y más separadas de la plaza que las de 0.2 y 0.3. Esa
   regla ya no rige: punto siguiente.
-- **Las casas del cruce, a pedido del dueño.** El dueño vio esa lámina y pidió
+- **Las casas del cruce, a pedido nuestro.** Vimos esa lámina y pedimos
   ajustarlas. Quien dirige miró una maqueta de cuatro candidatos sobre nuestro
   dibujo, con nuestro 0.3 al lado, y eligió a ojo: casas de 3/4 en el punto
   libre más cercano al cruce. No se miró el juego original para esto. Pero el
@@ -717,7 +722,7 @@ Lo que sigue pendiente:
   de la etapa extra: sus distancias (1,86 y 1,52) las midió quien implementó la
   etapa, no un agente distinto después de dibujar, como pide el §7 (esos
   ramales ya no se usan; los caminos de 0.2 repuestos quedan a 0 de 0.2, por
-  decisión del dueño, no por una regla). Y la curva de A3 (`TWIN_AT`) no se rehízo en el cierre: el §7 pide rehacerla cuando la
+  decisión nuestra, no por una regla). Y la curva de A3 (`TWIN_AT`) no se rehízo en el cierre: el §7 pide rehacerla cuando la
   única razón es «así estaba», y lo que se hizo fue escribirle una regla
   posterior, sabiendo el valor, que la deja donde estaba. En la etapa
   «ultima» sí se rehízo (la I son dos tapas), por lo que vio el panel de la

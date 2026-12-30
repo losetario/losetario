@@ -1,5 +1,5 @@
 // Un SVG suelto, para guardarlo como archivo: los .svg de la Galería, la
-// franja del README, la imagen social y el favicon.
+// franja del README y la imagen social.
 //
 //   TileSvg ──► var(--tg-*), sin xmlns ──► inlineColors + xmlns ──► abre solo
 //

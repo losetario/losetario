@@ -9,7 +9,7 @@
 //     items={[{ id: "D", note: "0°" }, { id: "D", turn: 90, note: "90°" }]}
 //   />
 //
-// Con `heading`, la leyenda se ve como un rótulo corto en Cinzel («Sus
+// Con `heading`, la leyenda se ve como un rótulo corto en Fraunces («Sus
 // cuatro giros») y `caption` queda solo para el lector de pantalla, porque
 // lo que dice ya está en las notas bajo cada loseta.
 import { TileSvg, tileById, type TileDetail, type TileHouses, type TileId, type Turn } from "losetario";
@@ -31,7 +31,7 @@ export type FigureItem = {
 
 export type TileFigureProps = {
   caption: ReactNode;
-  /** Un rótulo corto, en palabras (va en Cinzel: nada de identificadores). */
+  /** Un rótulo corto, en palabras (va en Fraunces: nada de identificadores). */
   heading?: string;
   items: readonly FigureItem[];
   size?: number;

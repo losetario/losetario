@@ -2,8 +2,8 @@
  * «La lámina»: cada página se arma como la lámina de un atlas.
  *
  *   ═══════════════════════   la regla doble navy abre cada página
- *   RÓTULO                    Cinzel rotula (títulos, en palabras)
- *   El texto corrido…         Lora dice (17 px, interlínea 1,75, 65–70 car.)
+ *   Rótulo                    Fraunces rotula (títulos, en palabras)
+ *   El texto corrido…         Source Serif 4 dice (17 px, interlínea 1,75, 65–70 car.)
  *   D · 90° · 36 px           Geist Mono cuenta (código, medidas, letras)
  *
  * Primero los tokens de la lámina (--lamina-*), de día y de noche. Después,
@@ -33,8 +33,8 @@
   --lamina-ficha: #f4ecd9;
   --lamina-ficha-trazo: #1e3a5f;
 
-  --lamina-serif: "Lora", Georgia, "Times New Roman", serif;
-  --lamina-rotulo: "Cinzel", "Lora", Georgia, serif;
+  --lamina-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --lamina-rotulo: "Fraunces", "Source Serif 4", Georgia, serif;
   --lamina-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --lamina-radio: 2px;
 }
@@ -110,10 +110,12 @@
   --sl-color-gray-7: #f3e9d7;
 }
 
-/* ── Cinzel rotula ───────────────────────────────────────────────────── */
+/* ── Fraunces rotula ─────────────────────────────────────────────────── */
 /*
- * Cinzel no tiene minúsculas: ningún identificador va en Cinzel. El código
- * dentro de un título vuelve a Geist Mono, con sus minúsculas.
+ * Fraunces tiene mayúsculas y minúsculas, pero es una letra de rótulo: un
+ * identificador escrito en ella («fromLab», «TileArt») se lee como una
+ * palabra más del título. El código dentro de un título va en Geist Mono,
+ * así se ve que es código y se distingue cada letra.
  */
 h1,
 h2,
@@ -122,7 +124,7 @@ h3,
 .lamina-rotulo {
   font-family: var(--lamina-rotulo);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
   color: var(--lamina-titulo);
 }
 h1 code,
@@ -135,6 +137,19 @@ h3 .lamina-mono,
   font-family: var(--lamina-mono);
   letter-spacing: 0;
 }
+/*
+ * Geist Mono tiene la x más alta que Fraunces y solo cargamos el 400 y el
+ * 500: al 0.85em y en 500 queda a la altura del título sin pesar más que él.
+ * Si el título se parte justo en el código, cada trozo lleva su caja entera.
+ */
+h1 code,
+h2 code,
+h3 code {
+  font-size: 0.85em;
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 h4,
 h5,
 h6 {
@@ -143,7 +158,14 @@ h6 {
 }
 .site-title {
   color: var(--lamina-titulo);
-  letter-spacing: 0.08em;
+}
+/*
+ * De noche el canto café del logo se pierde contra la cabecera, que es casi
+ * del mismo tono. Un halo crema apagado le devuelve el borde sin tocar el
+ * dibujo. El favicon no lo lleva: en la pestaña oscura queda así, aceptado.
+ */
+:root[data-theme="dark"] .site-title img {
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--lamina-tinta-suave) 70%, transparent));
 }
 
 /* Una medida dentro de un título («36 px», «23 kB»): mono, al tono del rótulo. */
@@ -159,19 +181,28 @@ h1#_top {
   padding-top: 0.75rem;
 }
 
-/* ── Lora dice ───────────────────────────────────────────────────────── */
+/* ── Source Serif 4 dice ─────────────────────────────────────────────── */
 .sl-markdown-content {
   font-family: var(--lamina-serif);
   /* Starlight declara --sl-text-body pero no lo usa en el cuerpo: va aquí. */
   font-size: var(--sl-text-body);
 }
 /*
- * La medida: 65 a 70 caracteres por línea. «ch» es el ancho del cero, más
- * ancho que una letra media de Lora: con 68ch entraban casi 90. En «em», a
- * 17 px, 31em deja la línea donde se pide (medido en test/a11y/home.a11y.ts).
+ * La medida: ninguna línea pasa de 70 caracteres. «ch» es el ancho del
+ * cero, más ancho que una letra media de Source Serif 4, así que va en «em».
+ * La línea típica cabe holgada; las que aprietan son las de muchas palabras
+ * cortas («la J, la K y la V», en De dónde sale el dibujo). A 17 px, medido
+ * con líneas completas en esa página:
+ *
+ *   ancho   mediana   la más larga   líneas sobre 70
+ *   32em       66          75              22
+ *   31em       63          74               4
+ *   30em       62          70               0   ← esta
+ *
+ * test/a11y/home.a11y.ts lo vuelve a medir en Las anclas y en esa página.
  */
 .sl-markdown-content :where(p, li) {
-  max-width: 31em;
+  max-width: 30em;
 }
 
 /* ── Geist Mono cuenta ───────────────────────────────────────────────── */
@@ -208,7 +239,7 @@ samp,
   border-radius: var(--lamina-radio);
   font-family: var(--lamina-rotulo);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
 }
 .sl-link-button.primary,
 .sl-link-button.primary:hover {
@@ -340,6 +371,8 @@ starlight-lang-select select,
 .lamina-entrada {
   font-size: 1.1875rem; /* 19 px */
   max-width: 42ch;
+  /* Las líneas quedan parejas: sin «balance», «noche» cerraba la primera. */
+  text-wrap: balance;
   color: var(--lamina-tinta);
 }
 .lamina-logro {
@@ -525,7 +558,11 @@ mobile-starlight-toc .dropdown {
   gap: 0.5rem;
   white-space: nowrap;
 }
-/* El selector de tema: con Lora, «Oscuro» no cabía en el ancho de fábrica. */
+/*
+ * El selector de tema: en el ancho de fábrica (6,25em) «Oscuro» no cabe en
+ * Source Serif 4; con 6,5em sí. «Automático» se corta en «Auto…», como en
+ * Starlight: el icono ya dice qué tema es.
+ */
 starlight-theme-select label {
   --sl-select-width: 6.5em !important;
 }

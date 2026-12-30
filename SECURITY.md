@@ -7,7 +7,7 @@
 No abras un issue público. Usa el canal privado de GitHub: en la pestaña
 **Security** del repositorio, elige «Report a vulnerability»
 ([enlace directo](https://github.com/losetario/losetario/security/advisories/new)).
-Lo que escribas ahí solo lo ve quien mantiene el proyecto.
+Lo que escribas ahí solo lo vemos nosotros.
 
 Cuéntanos qué versión usas, qué pasa y cómo reproducirlo. Un ejemplo mínimo
 ayuda mucho.
@@ -40,7 +40,7 @@ llega actualizando a esa.
 **How to report.** Please don't open a public issue. Use GitHub's private
 channel: in the repository's **Security** tab, choose "Report a vulnerability"
 ([direct link](https://github.com/losetario/losetario/security/advisories/new)).
-Only the maintainer can see it.
+Only we can see it.
 
 **Response time.** You'll get a first reply within **5 business days**.
 

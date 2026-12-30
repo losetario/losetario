@@ -252,6 +252,7 @@ Están en `src/styles/lamina.css`:
 | `lamina-borde` | Separador de sección (`<hr class="lamina-borde" />`) |
 | `lamina-mono` | Un número o una medida en Geist Mono |
 
-Los títulos (`h1` a `h3`) van en Cinzel, que no tiene minúsculas. Un título
+Los títulos (`h1` a `h3`) van en Fraunces, una letra de rótulo: un
+identificador escrito en ella se lee como una palabra más. Un título
 nunca es un identificador: escribe «Componente de la loseta» y pon
 `TileArt` en `<code>` en la primera línea.
