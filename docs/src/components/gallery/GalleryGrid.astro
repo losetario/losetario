@@ -1,0 +1,44 @@
+---
+// La grilla de la Galería: las 24 losetas, cada una con su tarjeta.
+//
+//   ┌────────┐
+//   │  ▣ 96  │   la loseta, decorativa
+//   │ D   ×4 │   su letra y cuántas hay en el juego base
+//   │ C R F R│   sus lados, de norte a oeste
+//   └────────┘
+//
+// La tarjeta entera es un enlace a la ficha. El nombre lo lleva el enlace,
+// no el dibujo, y sale del texto que se ve más una parte oculta (sr-only):
+//
+//   «Loseta» D ×4 C R F R «: Ciudad al norte… Lados de norte a oeste: …»
+//   └oculto┘ └─ se ve ─┘ └──────────── oculto ─────────────────────────┘
+//
+// Sin aria-label: así el nombre contiene lo que se ve, y quien maneja el
+// navegador con la voz puede decir «D» o «C R F R» (WCAG 2.5.3).
+// Los enlaces son relativos: «d/» desde /gallery/ lleva a /gallery/d/.
+import { BASE_TILES } from "losetario";
+import Tile from "../Tile";
+import { factsOf, sidesShort, sidesWords, slugOf } from "./gallery";
+import "./gallery.css";
+---
+
+<ul class="galeria" role="list">
+  {
+    BASE_TILES.map((t) => {
+      const facts = factsOf(t.id);
+      return (
+        <li>
+          <a class="galeria-tarjeta" href={`${slugOf(t.id)}/`}>
+            <Tile id={t.id} size={96} />
+            <span class="galeria-tarjeta-fila">
+              <span class="galeria-letra"><span class="sr-only">Loseta </span>{t.id}</span>
+              <span class="galeria-cuenta">×{t.count}<span class="sr-only"> en el juego base</span></span>
+            </span>
+            <span class="galeria-lados">{sidesShort(t.id)}</span>
+            <span class="sr-only">: {facts.description}. Lados de norte a oeste: {sidesWords(t.id)}.</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>

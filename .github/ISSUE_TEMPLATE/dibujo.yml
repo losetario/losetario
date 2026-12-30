@@ -1,0 +1,73 @@
+name: Dibujo
+description: Una loseta se ve mal, una ficha tapa algo o propones un cambio en el dibujo.
+title: "[dibujo] "
+labels: ["dibujo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de seguir: en este proyecto está **prohibido calcar, escanear o medir arte oficial** de cualquier juego (ver CONTRIBUTING.md).
+        No adjuntes fotos, escaneos ni capturas del arte oficial, ni para comparar. Si quieres mostrar algo, usa una captura de este mismo paquete.
+  - type: dropdown
+    id: loseta
+    attributes:
+      label: Loseta
+      description: La letra de la loseta (como en `tileById`). Puedes elegir varias.
+      multiple: true
+      options:
+        - A
+        - B
+        - C
+        - D
+        - E
+        - F
+        - G
+        - H
+        - I
+        - J
+        - K
+        - L
+        - M
+        - N
+        - O
+        - P
+        - Q
+        - R
+        - S
+        - T
+        - U
+        - V
+        - W
+        - X
+        - Todas / no es de una loseta
+    validations:
+      required: true
+  - type: input
+    id: como
+    attributes:
+      label: Cómo la dibujas
+      description: Versión de losetario y las props que usas (giro, detalle, tamaño, tintes).
+      placeholder: "1.0.0, turn={90} detail=\"mini\" size={48}"
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué se ve mal
+      description: Puedes adjuntar una captura de la loseta tal como la dibuja este paquete.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué propones
+      description: Opcional. Descríbelo con tus palabras o con un trazo hecho por ti.
+  - type: checkboxes
+    id: origen
+    attributes:
+      label: Origen
+      options:
+        - label: No calqué, escaneé ni medí arte oficial de ningún juego para esto.
+          required: true
+        - label: No adjunto fotos, escaneos ni capturas de arte oficial.
+          required: true

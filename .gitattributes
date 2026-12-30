@@ -1,0 +1,20 @@
+# Fin de línea LF siempre, también en Windows. Las huellas de marcado y la
+# tabla horneada se comparan byte a byte: un CRLF las rompería.
+* text=auto eol=lf
+
+# Binarios: git no les toca el fin de línea ni intenta mostrar su diff.
+*.tgz binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# Generados. GitHub los pliega en los PRs y no los cuenta en las estadísticas
+# de lenguaje. Igual se revisan: cambian solo cuando cambia el dibujo.
+packages/tiles/src/baked.ts linguist-generated=true
+packages/tiles/test/markup-hashes.json linguist-generated=true
+pnpm-lock.yaml linguist-generated=true

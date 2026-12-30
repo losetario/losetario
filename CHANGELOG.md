@@ -1,0 +1,91 @@
+# Cambios
+
+Este archivo se escribe a mano. Cada versión dice qué cambió y, si cambió el
+dibujo, qué losetas se ven distintas. Las reglas de versión están al final de
+la entrada 1.0.0-rc.0.
+
+## 1.0.0-rc.0 — sin publicar todavía
+
+La fecha se anota el día en que se publique. Será la primera versión pública.
+Es candidata a 1.0: se publica con la etiqueta de npm `next`, para que puedas
+probarla antes de que la 1.0.0 quede como `latest`.
+
+### Qué trae
+
+- Las 24 losetas del juego base, dibujadas en SVG con código: `TileArt` (para
+  poner dentro de tu propio `<svg>`), `TileSvg` (una loseta suelta) y
+  `TileBack` (el reverso).
+- Tres niveles de detalle (`full`, `mini`, `micro`) y `detailFor(px)`, que
+  elige según el tamaño con que se ve la loseta.
+- Colores de día y de noche (`DAY`, `NIGHT`) como variables CSS `--tg-*`, con
+  `cssVariables` para definirlas e `inlineColors` para escribirlas en el SVG.
+- Dónde va cada ficha, en cada giro: `anchorOf`, `figureBox`, `figureSize`,
+  `poseOf`. Y qué hay dibujado en un punto: `elementAt`, `drawnAt`, `shapeOf`.
+- La forma de cada campo, para pintarlo con el color de un jugador
+  (`fieldPath` y la opción `tints`).
+- Los datos de cada loseta (`BASE_TILES`, `tileById`, `isTileId`, giros) y la
+  tabla de celdas de Carcassonne Lab (`LAB_LAYOUT`, `fromLab`), con crédito en
+  `NOTICE.md`.
+- `TilesError`, con un `code` estable y la dirección de su página en el
+  mensaje.
+- Solo ESM, con tipos, para Node 22.12 o más nuevo. Sin dependencias de
+  ejecución; React 19 es opcional y solo hace falta para los componentes.
+- Licencia `GPL-3.0-only`.
+
+### El dibujo
+
+Es el de la versión 0.4.0, que fue privada, byte a byte: lo prueban 604
+huellas de marcado, comparadas contra el paquete ya instalado. De dónde sale
+ese dibujo, incluido lo que conserva de la versión 0.2 (que se ajustó midiendo
+imágenes del arte oficial del juego), está en `PROVENANCE.md`.
+
+### Cómo se publica
+
+Esta rc.0 se publica a mano, con 2FA, desde el mismo `.tgz` que armó el CI, y
+se compara su hash antes y después. Por eso **no lleva sello de procedencia
+de npm** (*provenance*). Desde la versión siguiente, cada versión sale del CI
+con publicación confiable y con su sello de procedencia.
+
+No lleva etiqueta git `v*`: esa etiqueta dispara la publicación automática.
+El commit del que sale se anota aquí al publicarla.
+
+### Lo que promete la 1.0
+
+Desde la 1.0.0, estas reglas valen para toda la serie 1.x:
+
+**Cambia la versión mayor (2.0)** si cambia algo de esto. Los renombres
+quedan para la 2.0, todos juntos.
+
+- La API: las entradas `losetario`, `losetario/TileArt`, `losetario/TileBack`,
+  `losetario/tiles`, `losetario/spots`, `losetario/fields`,
+  `losetario/palette` y `losetario/package.json` (ninguna otra), los nombres
+  que exporta cada una y sus tipos públicos.
+- Los valores `"ciudad"`, `"camino"` y `"campo"` de los lados. Viajan en datos
+  guardados, y cambiarlos no daría error de tipos.
+- Las variables CSS `--tg-*`.
+- Las etiquetas de cada elemento (`C1`, `R2`, `F3`…).
+- Los ids del marcado (`bt-<uid>` y `bt-<uid>-<etiqueta>`), sus atributos y su
+  orden: el contrato de marcado que fijan las pruebas.
+- La proporción de la caja de la ficha (`figureSpan` y su alias
+  `meepleSpan`): 76:96 de pie, cuadrada acostada.
+- Las direcciones de las páginas de error,
+  `https://losetario.github.io/losetario/en/reference/errors/<code>/`.
+
+**Cambia la versión menor** si se mueve un ancla o cambia un trazo del dibujo.
+En esa versión se regeneran las huellas de marcado, con una miniatura de antes
+y de después, y este archivo dice qué cambió.
+
+Lo que eso significa para ti:
+
+- De un ancla se promete lo que garantiza (una ficha que cabe en su caja no
+  tapa nada construido), no sus coordenadas. Guarda etiquetas, nunca
+  coordenadas.
+- De una loseta se promete `id`, `count`, `edges`, `monastery`, `hasShield` y
+  `hasCity`. El resto de `BaseTile` es la geometría del dibujo y puede cambiar
+  en una versión menor.
+- `meepleBox`, `meepleSize`, `meepleSpan`, `MEEPLE_SIZE` y `MeeplePose` siguen
+  vivos en toda la 1.x, como alias marcados `@deprecated` de los nombres
+  `figure*`.
+
+Ninguna versión se despublica. Si una sale mal, se marca con
+`npm deprecate` y se publica otra.

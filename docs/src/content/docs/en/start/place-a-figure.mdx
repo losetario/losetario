@@ -1,0 +1,56 @@
+---
+title: Place a figure
+description: Put a figure on a tile, at the place and size the library gives.
+sidebar:
+  order: 4
+---
+
+import { Code } from "@astrojs/starlight/components";
+import PlaceAFigure from "../../../../examples/place-a-figure.en.tsx";
+import source from "../../../../examples/place-a-figure.en.tsx?raw";
+import Spots from "../../../../components/Spots";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a figure in a tile's city, with no maths by hand.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={source} lang="tsx" title="place-a-figure.en.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <PlaceAFigure />
+  </div>
+</div>
+
+The figure in this example is a diamond. You can draw your own: it only has to fit in the box.
+
+## Piece by piece
+
+- **`anchorOf("D", 0, "C2")`** gives the resting point of feature `C2` on the turned tile. If the tile has no such feature, it gives `null`.
+- **`poseOf("C2")`** says whether the figure stands or lies down. Farmers, the ones on fields (`F…`), lie down.
+- **`figureBox(anchor, pose)`** gives the box `{ x, y, width, height }`, in tile units (0 to 100). It fits entirely inside the tile.
+- **`TileArt`** draws the tile inside your own `<svg>`, in 100 × 100 units.
+
+## Every feature has its place
+
+Labels come from the tile's grid: `C` is city, `R` road, `F` field and `M` monastery. Each one has its anchor, on every turn.
+
+<figure class="lamina-figura">
+  <Spots id="D" size={200} names="text" label="auto" lang="en" />
+  <figcaption>The four anchors of tile D: the city, the road and the two fields.</figcaption>
+</figure>
+
+When you turn the tile, ask for the anchor of the new turn. Do not turn the point yourself: what is in the way changes with the turn.
+
+<figure class="lamina-figura">
+  <div class="lamina-figura-items">
+    {[0, 90, 180, 270].map((turn) => (
+      <div class="lamina-figura-item">
+        <Spots id="D" turn={turn} size={120} />
+        <span class="lamina-figura-nota" aria-hidden="true">{turn}°</span>
+      </div>
+    ))}
+  </div>
+  <figcaption>The anchors of tile D on its four turns.</figcaption>
+</figure>
+
+Next: the [Guides](../../guides/).

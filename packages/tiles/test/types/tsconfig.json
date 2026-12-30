@@ -1,0 +1,17 @@
+{
+  // Las pruebas de tipos leen el paquete por su nombre («losetario»), como
+  // quien lo instala: TypeScript sigue el campo "exports" hasta dist/*.d.ts.
+  // Por eso piden `pnpm build` antes (test:types lo hace solo).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["es2022", "dom"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": []
+  },
+  "include": ["./**/*.ts"]
+}

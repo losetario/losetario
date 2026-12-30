@@ -1,0 +1,17 @@
+---
+// «Abrir en el área de pruebas»: el área abre con esta loseta, porque su
+// estado viaja en la URL (ver src/components/play/state.ts). Desde /en/
+// lleva a /en/play/, el respaldo en inglés.
+import type { TileId } from "losetario";
+
+interface Props {
+  id: TileId;
+}
+
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const locale = Astro.url.pathname.startsWith(`${base}en/`) ? "en/" : "";
+const href = `${base}${locale}play/?t=${id}`;
+---
+
+<p><a href={href}>Abrir la loseta {id} en el área de pruebas</a>: ahí la giras, cambias su detalle y copias su JSX.</p>

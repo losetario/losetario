@@ -1,0 +1,48 @@
+---
+title: Your first tile
+description: Draw a tile in colour, with its uid and with a name screen readers can read.
+sidebar:
+  order: 2
+---
+
+import { Code } from "@astrojs/starlight/components";
+import FirstTile from "../../../../../../examples/first-tile.en.tsx";
+import firstTileSource from "../../../../../../examples/first-tile.en.tsx?raw";
+import TurnedTile from "../../../../examples/turned-tile.en.tsx";
+import turnedSource from "../../../../examples/turned-tile.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a tile on screen, in colour and with a name.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={firstTileSource} lang="tsx" title="examples/first-tile.en.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <FirstTile />
+  </div>
+</div>
+
+It is a component with no state and no hooks. It runs the same as a Server Component.
+
+## Piece by piece
+
+- **`tileById("D")`** gets tile D from the catalogue. Letters go from A to X.
+- **`uid`** keeps this tile's internal ids apart. It must be unique on the page.
+- **`size`** is the side in pixels. It includes the margin for the shadow.
+- **`label`** gives it a name: the SVG becomes an image with `role="img"`. Without `label`, it is decorative.
+- **`cssVariables(DAY)`** writes the colours as CSS variables. Without them, the tile has no colour.
+
+## Turning it
+
+`turn` turns the tile clockwise: `0`, `90`, `180` or `270`. The name changes too, because the city is no longer to the north.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={turnedSource} lang="tsx" title="turned-tile.en.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <TurnedTile />
+  </div>
+</div>
+
+Next: [Day and night](../day-and-night/).

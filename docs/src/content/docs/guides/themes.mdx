@@ -1,0 +1,68 @@
+---
+title: Temas y variables
+description: Cambia los colores de las losetas con DAY, NIGHT o una paleta propia, sin tocar el dibujo.
+sidebar:
+  order: 7
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Themes from "../../../examples/guides/themes/themes.tsx";
+import themesSource from "../../../examples/guides/themes/themes.tsx?raw";
+import { DAY } from "losetario";
+
+export const count = Object.keys(DAY).length;
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> la misma loseta de día, de noche y con tus propios colores.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={themesSource} lang="tsx" title="themes.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Themes />
+  </div>
+</div>
+
+## Cómo funciona
+
+El dibujo no trae ningún color escrito. Pinta con <span class="lamina-mono">{count}</span> variables CSS: `--tg-grass`, `--tg-city`, `--tg-roof` y las demás. Cada contenedor define las suyas y la loseta toma las del más cercano.
+
+- **`cssVariables(colores)`** escribe la tabla como texto CSS, listo para pegar en una regla.
+- **`DAY`** y **`NIGHT`** son las dos tablas que trae el paquete.
+- **`TileColor`** es el tipo con el nombre de cada variable.
+
+## Seguir el tema de tu sitio
+
+Si tu sitio marca la noche con un atributo, cuelga ahí la segunda regla. Este sitio usa `data-theme`:
+
+```ts
+const css = `
+  .tile-glyph { ${cssVariables(DAY)} }
+  [data-theme="dark"] .tile-glyph { ${cssVariables(NIGHT)} }
+`;
+```
+
+Si sigues la preferencia del sistema, usa la consulta de medios:
+
+```ts
+const css = `
+  .tile-glyph { ${cssVariables(DAY)} }
+  @media (prefers-color-scheme: dark) { .tile-glyph { ${cssVariables(NIGHT)} } }
+`;
+```
+
+`TileSvg` pone la clase `tile-glyph` en su `<svg>`. Con `TileArt` dentro de tu propio `<svg>`, usa la clase que quieras.
+
+## Una paleta propia
+
+Parte de `DAY` o de `NIGHT` y cambia solo lo que quieras. Así no falta ninguna variable. Una variable sin definir pinta su capa de negro, sin aviso. Lo cuenta [Problemas frecuentes](../../reference/troubleshooting/#la-loseta-sale-negra).
+
+Tipa la tabla como `Record<TileColor, string>`. Si falta un nombre, TypeScript lo dice antes de que lo veas.
+
+Cuida el contraste entre áreas vecinas: pasto, ciudad y camino tienen que distinguirse. La tinta de los bordes también tiene que leerse sobre cada relleno.
+
+## Sin hoja de estilos
+
+En un `<img>`, un correo o un archivo suelto no hay CSS. Ahí `inlineColors(svg, colores)` escribe los colores dentro del SVG. Lo cuenta [SVG como texto](../svg-as-text/).
+
+Sigue con [Dibujar tu propia ficha](../draw-your-figure/).

@@ -1,0 +1,12 @@
+# Cada ejemplo instala sus dependencias por su cuenta, desde el .tgz
+node_modules/
+# Sin lockfile a propósito: el .tgz cambia en cada build y su integridad con él
+package-lock.json
+
+# Lo que dibuja examples/node
+node/out/
+
+# Lo que arma next build (next-env.d.ts lo regenera Next)
+next/.next/
+next/next-env.d.ts
+*.tsbuildinfo

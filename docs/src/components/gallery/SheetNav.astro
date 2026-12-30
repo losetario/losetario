@@ -1,0 +1,18 @@
+---
+// Las flechas a la loseta anterior y a la siguiente, en el cuerpo de la ficha.
+// Son enlaces relativos: «../c/» desde /gallery/d/.
+import type { TileId } from "losetario";
+import { neighbors, slugOf } from "./gallery";
+import "./gallery.css";
+
+interface Props {
+  id: TileId;
+}
+
+const { prev, next } = neighbors(Astro.props.id);
+---
+
+<nav class="galeria-vecinas" aria-label="Otras losetas">
+  {prev ? <a href={`../${slugOf(prev)}/`} rel="prev"><span aria-hidden="true">← </span>Loseta {prev}</a> : <a href="../">Galería</a>}
+  {next ? <a href={`../${slugOf(next)}/`} rel="next">Loseta {next}<span aria-hidden="true"> →</span></a> : <a href="../">Galería</a>}
+</nav>

@@ -1,0 +1,45 @@
+---
+title: Leer partidas de Carcassonne Lab
+description: Traduce los tipos y giros de Carcassonne Lab a letras y giros de losetario con fromLab.
+sidebar:
+  order: 10
+---
+
+import { Code } from "@astrojs/starlight/components";
+import FromLab from "../../../examples/guides/carcassonne-lab/from-lab.tsx";
+import fromLabSource from "../../../examples/guides/carcassonne-lab/from-lab.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> dibujar losetas que vienen numeradas como en Carcassonne Lab.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={fromLabSource} lang="tsx" title="from-lab.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <FromLab />
+  </div>
+</div>
+
+## Qué traduce `fromLab`
+
+[Carcassonne Lab](https://github.com/DavidEGx/carcassonne-lab) numera las losetas del juego base del 1 al 24 y guarda el giro en cuartos de vuelta. losetario usa letras de la A a la X y giros en grados.
+
+`fromLab(tipo, cuartos)` devuelve `{ id, turn }`. Algunas losetas parten en otra orientación en cada sistema, y `fromLab` ya lo corrige.
+
+- Un tipo que no existe da `null`. Sáltalo, como hace el ejemplo.
+- Un giro que no se entiende cuenta como sin girar. Nunca lanza por eso.
+
+## Las dos tablas
+
+- **`LAB_LETTER`** dice qué letra corresponde a cada tipo: la del tipo 1 es la primera letra del texto, y así.
+- **`LAB_LAYOUT`** dice qué hay en cada una de las 25 celdas de cada tipo: ciudad, camino, campo, monasterio o cruce, con su número.
+
+`layoutOf(id, turn)` lee esa grilla ya girada. De ahí salen las etiquetas `C1`, `R2`, `F3` que usan las anclas y los tintes.
+
+## Crédito y licencia
+
+`LAB_LAYOUT` es copia literal de una tabla de Carcassonne Lab, de David Escribano García. Ese proyecto se publica bajo `GPL-3.0-only`. Por esa tabla, losetario usa la misma licencia.
+
+`LAB_LETTER`, `fromLab` y el código que lee la tabla se escribieron aquí. El detalle está en `NOTICE.md` y en [Licencia y créditos](../../project/license/).
+
+Sigue con [Cómo está hecho](../../how/).

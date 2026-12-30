@@ -1,0 +1,52 @@
+---
+title: Pintar campos
+description: Pinta un campo de la loseta con el color de un jugador, y traza su contorno.
+sidebar:
+  order: 5
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Tinted from "../../../examples/guides/paint-fields/tinted.tsx";
+import tintedSource from "../../../examples/guides/paint-fields/tinted.tsx?raw";
+import EveryField from "../../../examples/guides/paint-fields/every-field.tsx";
+import everyFieldSource from "../../../examples/guides/paint-fields/every-field.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> un campo pintado con el color de su dueño, bajo los caminos y la muralla.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={tintedSource} lang="tsx" title="tinted.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Tinted />
+  </div>
+</div>
+
+Un [tinte](../../project/glossary/) es un campo y su relleno: `{ label: "F3", fill: "#c0392bb3" }`. El color va bajo los caminos, la muralla y lo construido. Con un relleno semitransparente, el pasto se sigue viendo.
+
+## Las etiquetas de los campos
+
+Los campos se llaman `F` y un número, como en la grilla de la loseta. `fieldLabels(t)` te dice cuáles tiene. Al girar la loseta, cada campo conserva su nombre.
+
+## Todos los campos, y un contorno
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={everyFieldSource} lang="tsx" title="every-field.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <EveryField />
+  </div>
+</div>
+
+- **`usableTints(t, tints)`** devuelve lo que de verdad se pinta. Salta un campo que la loseta no tiene. Si un campo viene dos veces, gana el primero.
+- **`tintPathOf(t, turn, label)`** da el contorno del campo con la loseta ya girada. Sirve para trazarlo encima o para un área donde hacer clic. Con un campo que no existe da `null`.
+- **`fieldPath(id, label)`** da el mismo contorno con la loseta sin girar. Con un campo que no existe lanza un `TilesError` con el código `unknown-field`.
+
+`TileArt` ya pasa sus `tints` por `usableTints`. Llámala tú cuando quieras saber qué quedó afuera.
+
+## Para quien lee el SVG como texto
+
+El tinte es un `<rect>` de 100 × 100 recortado con el `clipPath` `bt-<uid>-<campo>`. El campo con `play: true` lleva `data-play="1"`. Esa forma es parte del contrato de marcado de la 1.x.
+
+Sigue con [Qué hay bajo el puntero](../under-the-pointer/).

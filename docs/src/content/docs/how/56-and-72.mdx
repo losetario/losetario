@@ -1,0 +1,70 @@
+---
+title: Por qué 56 y 72 px
+description: Los dos cortes entre full, mini y micro, y qué se pierde de vista bajo cada uno.
+sidebar:
+  order: 3
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Cuts from "../../../examples/how/56-and-72/cuts.tsx";
+import cutsSource from "../../../examples/how/56-and-72/cuts.tsx?raw";
+import TileFigure from "../../../components/TileFigure";
+import MarkupWeight from "../../../components/guides/MarkupWeight";
+import { MINI_BELOW_PX, MICRO_BELOW_PX, detailFor } from "losetario";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> entender qué detalle le toca a cada tamaño, y cuándo pedirlo tú.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={cutsSource} lang="tsx" title="cuts.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Cuts />
+  </div>
+</div>
+
+Los dos cortes son constantes del paquete: `MICRO_BELOW_PX` vale <span class="lamina-mono">{MICRO_BELOW_PX}</span> y `MINI_BELOW_PX` vale <span class="lamina-mono">{MINI_BELOW_PX}</span>. `detailFor(px)` los aplica.
+
+## El corte de arriba: mini
+
+Bajo <span class="lamina-mono">{MINI_BELOW_PX} px</span>, el detalle fino mide un píxel o menos. Son las matas, las manchas, las piedritas, las almenas, el punteado del adarve, las saeteras, las sombras y los brillos. No se alcanza a ver y solo pesa.
+
+`mini` es la misma loseta sin eso. Las casas, las torres, los árboles y los caminos son los mismos, en el mismo lugar.
+
+## El corte de abajo: micro
+
+Bajo <span class="lamina-mono">{MICRO_BELOW_PX} px</span> les pasa lo mismo a las casas: miden unos pocos píxeles. El pueblo se vuelve un tejido de techos y el caballero se pierde ahí.
+
+`micro` es la `mini` con la ciudad cambiada por una aldea: pocas casas más grandes y un claro donde va la ficha. Lo cuenta [La aldea](../village/).
+
+<TileFigure
+  size={160}
+  caption="La loseta R a 160 px en los tres detalles: completo, mini y micro."
+  items={[
+    { id: "R", detail: "full", note: "full" },
+    { id: "R", detail: "mini", note: "mini" },
+    { id: "R", detail: "micro", note: "micro" },
+  ]}
+/>
+
+A este tamaño se ven las tres diferencias. A su tamaño de uso, el detalle que falta ya no se notaría.
+
+## El tamaño que cuenta
+
+`px` es el lado con que la loseta se **ve**. Si el tablero se dibuja a un tamaño y el CSS lo achica, pasa el tamaño final.
+
+Con `TileSvg` hay un matiz. Su `size` incluye el margen de la sombra: la loseta ocupa 100 de 112 unidades. Con `size={60}` la loseta se ve de unos 54 px, pero `detailFor(60)` da <code>{detailFor(60)}</code>. Si quieres el corte exacto, pide el detalle tú:
+
+```tsx
+<TileSvg t={t} uid="d" size={60} detail={detailFor((60 * 100) / 112)} />
+```
+
+Si el mismo dibujo se va a ver a dos tamaños, elige por el más chico.
+
+## Lo que pesa cada uno
+
+Las 24 losetas en sus cuatro giros, medidas al construir esta página:
+
+<MarkupWeight />
+
+Sigue con [La aldea](../village/).

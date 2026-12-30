@@ -1,0 +1,167 @@
+---
+title: Las 24 losetas y sus lados
+description: "losetario/tiles: el catálogo, el giro, la grilla de cada loseta, la lectura de Carcassonne Lab y TilesError."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../components/TileFigure";
+import { show } from "../../../components/reference/show";
+import catalog from "../../../examples/reference/tiles-catalog.ts";
+import catalogSource from "../../../examples/reference/tiles-catalog.ts?raw";
+import turnData from "../../../examples/reference/tiles-turn.ts";
+import turnSource from "../../../examples/reference/tiles-turn.ts?raw";
+import lab from "../../../examples/reference/tiles-lab.ts";
+import labSource from "../../../examples/reference/tiles-lab.ts?raw";
+import errorData from "../../../examples/reference/tiles-error.ts";
+import errorSource from "../../../examples/reference/tiles-error.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/tiles"'}</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> leer las losetas como datos: sus lados, su giro y su grilla.</p>
+
+<Code code={catalogSource} lang="ts" title="tiles-catalog.ts" />
+<Code code={show(catalog)} lang="js" title="Lo que devuelve" />
+
+Esta entrada no dibuja ni importa React. Sirve en un servidor, en un script o en un worker.
+
+## El catálogo
+
+`BASE_TILES`, `tileById(id)` e `isTileId(v)`
+
+```ts title="dist/tiles.d.ts"
+export declare const BASE_TILES: BaseTile[];
+export declare function tileById(id: TileId): BaseTile;
+export declare const isTileId: (v: unknown) => v is TileId;
+```
+
+`BASE_TILES` trae las 24 losetas del juego base, de la A a la X, en ese orden. Cada objeto se arma una sola vez: `TileArt` lo usa como llave de su memoria. Pasa siempre estos mismos objetos, nunca copias.
+
+`tileById` da la loseta de una letra. Con una letra que no existe lanza un `TilesError` de código [`unknown-tile`](../errors/unknown-tile/).
+
+`isTileId` responde si un valor es una letra de loseta: un texto de un carácter, de la `"A"` a la `"X"`, en mayúscula. Úsala con todo lo que llega de afuera, antes de `tileById`.
+
+## Una loseta
+
+`BaseTile`, `TileId` y `Edge`
+
+```ts title="dist/tiles.d.ts"
+export type TileId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X";
+export type Edge = "ciudad" | "camino" | "campo";
+export type BaseTile = {
+  id: TileId;
+  count: number;
+  edges: [Edge, Edge, Edge, Edge];
+  hasShield: boolean;
+  hasCity: boolean;
+  cities?: City[];
+  shield?: true;
+  roads?: string[];
+  monastery?: boolean;
+  junction?: boolean;
+  hub?: readonly [x: number, y: number];
+};
+```
+
+De una loseta se promete esto, y nada más:
+
+| Campo | Qué dice |
+| --- | --- |
+| `id` | Su letra |
+| `count` | Cuántas trae el juego base. Las 24 suman 72 |
+| `edges` | Qué hay en cada lado sin girar: norte, este, sur y oeste |
+| `monastery` | Si tiene monasterio. Falta cuando no tiene |
+| `hasShield` | Si lleva escudo |
+| `hasCity` | Si tiene alguna ciudad |
+
+Los valores de `Edge` van en español, `"ciudad"`, `"camino"` y `"campo"`, y son contrato: viajan en datos guardados. El resto de `BaseTile` es la geometría del dibujo. `cities` y `shield` pueden cambiar de forma en una versión menor. `roads`, `junction` y `hub` son internos.
+
+## El giro
+
+`Turn`, `TURNS`, `toTurn(degrees)` y `rotateEdges(e, turn)`
+
+```ts title="dist/turn.d.ts"
+export type Turn = 0 | 90 | 180 | 270;
+export declare const TURNS: readonly Turn[];
+export declare function toTurn(degrees: unknown): Turn;
+```
+
+```ts title="dist/tiles.d.ts"
+export declare function rotateEdges(e: BaseTile["edges"], turn: Turn): BaseTile["edges"];
+```
+
+<Code code={turnSource} lang="ts" title="tiles-turn.ts" />
+<Code code={show(turnData)} lang="js" title="Lo que devuelve" />
+
+El giro va en grados y en sentido horario. `toTurn` lleva cualquier cosa a un giro válido: redondea al cuarto de vuelta más cercano, da la vuelta completa y nunca lanza. Lo que no entiende vale 0.
+
+Todo lo público pasa el giro por `toTurn` antes de usarlo. Así el dibujo, el ancla y el campo pintado hablan siempre del mismo giro.
+
+`rotateEdges` da los lados de la loseta ya girada, en el mismo orden: norte, este, sur y oeste.
+
+## La grilla de una loseta
+
+`layoutOf(id, turn)`
+
+```ts title="dist/tiles.d.ts"
+export declare function layoutOf(id: TileId, turn: Turn): string[][];
+```
+
+La grilla de 5 × 5 celdas de la loseta ya girada, fila por fila, de norte a sur. Cada celda trae la etiqueta del elemento que la ocupa: `C` ciudad, `R` camino, `F` campo, `M` monasterio y `X0` el cruce de caminos. El número distingue a los de la misma clase.
+
+Las etiquetas son contrato: guarda etiquetas, nunca coordenadas. Con una letra que no existe, `layoutOf` lanza [`unknown-tile`](../errors/unknown-tile/).
+
+<TileFigure
+  caption="La D sin girar y girada 90°. Su grilla gira con ella: la ciudad C2 pasa del norte al este."
+  items={[
+    { id: "D", note: "0°" },
+    { id: "D", turn: 90, note: "90°" },
+  ]}
+/>
+
+## Partidas de Carcassonne Lab
+
+`fromLab(type, rotation)`, `LAB_LETTER` y `LAB_LAYOUT`
+
+```ts title="dist/tiles.d.ts"
+export declare const LAB_LETTER = "TSNMPOGFIHEKJLDUVWXBACRQ";
+export declare const LAB_LAYOUT: string[];
+export declare function fromLab(type: number, rotation: number): {
+  id: TileId;
+  turn: Turn;
+} | null;
+```
+
+<Code code={labSource} lang="ts" title="tiles-lab.ts" />
+<Code code={show(lab)} lang="js" title="Lo que devuelve" />
+
+[Carcassonne Lab](https://github.com/DavidEGx/carcassonne-lab) numera sus losetas del 1 al 24 y gira en cuartos de vuelta.
+
+- **`fromLab`** traduce un tipo de Lab y su giro a una letra y un giro de este paquete. Da `null` con un tipo que no va del 1 al 24. Un giro que no entiende cuenta como sin girar.
+- **`LAB_LETTER`** dice qué letra corresponde a cada tipo: el tipo 1 es la `T`, el 15 es la `D`.
+- **`LAB_LAYOUT`** es la tabla de celdas de Lab: para cada tipo, sus 25 celdas en cinco filas separadas por `/`. De ahí sale `layoutOf`.
+
+**Crédito.** `LAB_LAYOUT` es copia literal de la tabla de losetas del proyecto [Carcassonne Lab](https://github.com/DavidEGx/carcassonne-lab), de David Escribano García, publicada bajo `GPL-3.0-only`. Entra en este paquete bajo esa misma licencia. `LAB_LETTER` y el código que lee la tabla se escribieron aquí. El detalle está en `NOTICE.md`.
+
+Para leer partidas enteras de Lab, mira la guía [Leer partidas de Carcassonne Lab](../../guides/carcassonne-lab/).
+
+## El error con código
+
+`TilesError`
+
+```ts title="dist/errors.d.ts"
+export type TilesErrorCode = "unknown-tile" | "unknown-field" | "missing-color";
+export declare class TilesError extends Error {
+  readonly name = "TilesError";
+  readonly code: TilesErrorCode;
+  constructor(code: TilesErrorCode, detail: string);
+}
+```
+
+<Code code={errorSource} lang="ts" title="tiles-error.ts" />
+<Code code={show(errorData)} lang="js" title="Lo que devuelve" />
+
+Todo error de uso del paquete es un `TilesError`. Funcionan `instanceof TilesError` e `instanceof Error`. Decide por `code`: el texto del mensaje puede cambiar entre versiones.
+
+El mensaje va en inglés y termina con la dirección de la página que explica ese código. Hay tres códigos, cada uno con su página en [Errores](../errors/). El tipo `TilesErrorCode` no sale por ninguna entrada: compara contra el texto del código.
+
+Sigue con [Dónde va cada ficha](../spots/).

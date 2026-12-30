@@ -1,0 +1,190 @@
+/*
+ * La Galería y las fichas. Usa los tokens de lamina.css (--lamina-*): no
+ * define colores propios. Radio de 2 px, sin sombras, sin píldoras.
+ */
+
+/* ── La grilla de la Galería ─────────────────────────────────────────── */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.galeria > li {
+  margin: 0;
+}
+.sl-markdown-content a.galeria-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--lamina-linea);
+  border-radius: var(--lamina-radio);
+  color: var(--lamina-tinta);
+  text-decoration: none;
+}
+.sl-markdown-content a.galeria-tarjeta:hover {
+  border-color: var(--lamina-borde-control);
+  background: var(--lamina-superficie);
+  color: var(--lamina-tinta);
+}
+.sl-markdown-content a.galeria-tarjeta:focus-visible {
+  outline: 2px solid var(--lamina-foco);
+  outline-offset: 2px;
+}
+.galeria-tarjeta-fila {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-family: var(--lamina-mono);
+}
+.galeria-letra {
+  font-weight: 500;
+  font-size: var(--sl-text-lg);
+  color: var(--lamina-titulo);
+}
+.galeria-cuenta,
+.galeria-lados {
+  font-family: var(--lamina-mono);
+  font-size: var(--sl-text-xs);
+  color: var(--lamina-tinta-suave);
+}
+.galeria-lados {
+  letter-spacing: 0.08em;
+}
+
+/* ── La cabecera y la lámina de una ficha ────────────────────────────── */
+.galeria-cabeza p {
+  margin: 0;
+}
+.galeria-frase {
+  font-size: var(--sl-text-lg);
+}
+.sl-markdown-content .galeria-datos {
+  margin-top: 0.25rem;
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta-suave);
+}
+.galeria-lamina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-block: 1.5rem;
+}
+.galeria-especimen {
+  flex: 0 1 320px;
+  max-width: 100%;
+}
+.galeria-especimen .tile-glyph {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+}
+.galeria-variantes {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+/*
+ * Las variantes, como la tabla de una lámina: una fila por idea, con el
+ * rótulo a la izquierda y los especímenes a la derecha, separadas por la
+ * línea fina. En un teléfono el rótulo va arriba.
+ */
+.galeria-variantes {
+  container-type: inline-size;
+}
+.sl-markdown-content .galeria-variantes .lamina-figura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  align-items: center;
+  margin: 0;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--lamina-linea);
+}
+.sl-markdown-content .galeria-variantes .lamina-figura:first-child {
+  padding-top: 0;
+}
+.sl-markdown-content .galeria-variantes .lamina-figura figcaption {
+  grid-row: 1;
+  grid-column: 1;
+  margin: 0;
+  font-style: normal;
+}
+.sl-markdown-content .galeria-variantes .lamina-figura .lamina-rotulo {
+  font-size: var(--sl-text-xs);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+.sl-markdown-content .galeria-variantes .lamina-figura-items {
+  grid-row: 2;
+  grid-column: 1;
+  gap: 0.75rem;
+  margin: 0;
+}
+/* Con ancho, el rótulo pasa a la izquierda de su fila, como en una lámina. */
+@container (min-width: 26rem) {
+  .sl-markdown-content .galeria-variantes .lamina-figura {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+  .sl-markdown-content .galeria-variantes .lamina-figura-items {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+.sl-markdown-content .galeria-sin-casas {
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta-suave);
+}
+
+/* ── La grilla 5×5 sobre el dibujo ───────────────────────────────────── */
+.galeria-grilla .galeria-grilla-celda {
+  fill: none;
+  stroke: var(--lamina-ficha);
+  stroke-width: 0.5;
+}
+.galeria-grilla .galeria-grilla-texto {
+  font-family: var(--lamina-mono);
+  font-size: 6px;
+  fill: var(--lamina-ficha);
+  stroke: var(--lamina-ficha-trazo);
+  stroke-width: 1.4px;
+  paint-order: stroke;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ── La tabla de anclas ──────────────────────────────────────────────── */
+.galeria-anclas {
+  font-family: var(--lamina-mono);
+  font-variant-numeric: tabular-nums;
+}
+.galeria-anclas caption {
+  caption-side: bottom;
+  padding-top: 0.5rem;
+  font-family: var(--lamina-serif);
+  font-size: var(--sl-text-sm);
+  font-style: italic;
+  color: var(--lamina-tinta-suave);
+  text-align: start;
+}
+.galeria-anclas td:nth-child(n + 3) {
+  text-align: end;
+}
+
+/* ── Descargas y vecinas ─────────────────────────────────────────────── */
+.galeria-descargas .lamina-mono {
+  font-size: var(--sl-text-xs);
+  color: var(--lamina-tinta-suave);
+}
+.galeria-vecinas {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 2rem 1rem;
+  font-family: var(--lamina-mono);
+}

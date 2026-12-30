@@ -1,0 +1,88 @@
+---
+title: La raíz del paquete
+description: "losetario: todo lo de las seis subrutas en una sola entrada, más cuatro ayudas para los campos pintados."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../components/reference/show";
+import rootTints from "../../../examples/reference/root-tints.ts";
+import rootTintsSource from "../../../examples/reference/root-tints.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario"'}</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> saber qué trae la raíz y cuándo conviene una subruta.</p>
+
+<Code code={rootTintsSource} lang="ts" title="root-tints.ts" />
+<Code code={show(rootTints)} lang="js" title="Lo que devuelve" />
+
+La raíz junta las seis subrutas en una sola entrada. Le falta `TOWER`, que sale solo por `losetario/TileBack`. Le sobran cuatro nombres que no están en ninguna subruta: `fieldLabels`, `usableTints`, `tintPathOf` y `tileUid`.
+
+## Qué trae, entrada por entrada
+
+| Viene de | Valores | Tipos |
+| --- | --- | --- |
+| [`losetario/TileArt`](../tileart/) | `TileArt`, `TileSvg`, `detailFor`, `MINI_BELOW_PX`, `MICRO_BELOW_PX` | `FieldTint`, `TileDetail`, `TileHouses` |
+| [`losetario/TileBack`](../tileback/) | `TileBack` (sin `TOWER`) | — |
+| [`losetario/tiles`](../tiles/) | `BASE_TILES`, `tileById`, `isTileId`, `TURNS`, `toTurn`, `layoutOf`, `rotateEdges`, `fromLab`, `LAB_LAYOUT`, `LAB_LETTER`, `TilesError` | `BaseTile`, `Edge`, `TileId`, `Turn` |
+| [`losetario/spots`](../spots/) | `anchorOf`, `labelAt`, `elementAt`, `drawnAt`, `shapeOf`, `figureBox`, `figureSize`, `figureSpan`, `FIGURE_SIZE`, `poseOf`, `holdFor`, `meepleBox`, `meepleSize`, `meepleSpan`, `MEEPLE_SIZE` | `Anchor`, `Cls`, `FigurePose`, `MeeplePose` |
+| [`losetario/fields`](../fields/) | `fieldPath` | — |
+| [`losetario/palette`](../palette/) | `DAY`, `NIGHT`, `cssVariables`, `inlineColors` | `TileColor` |
+| Solo la raíz | `fieldLabels`, `usableTints`, `tintPathOf`, `tileUid` | — |
+
+Cada nombre de una subruta es el mismo objeto por las dos vías. `anchorOf` de la raíz y `anchorOf` de `losetario/spots` son la misma función.
+
+## Raíz o subruta
+
+La raíz carga los componentes, y los componentes importan React. En Node, importar la raíz sin React instalado falla al cargar, aunque solo uses `anchorOf`. Si no dibujas, importa desde `losetario/tiles`, `losetario/spots`, `losetario/fields` o `losetario/palette`: ninguna de esas cuatro toca React.
+
+En un sitio que se empaqueta (Vite, Next.js) importa menos. El paquete declara `"sideEffects": false`, así que el empaquetador puede dejar fuera lo que no usas.
+
+## Los campos de una loseta
+
+`fieldLabels(t)`
+
+```ts title="dist/tints.d.ts"
+export declare function fieldLabels(t: BaseTile): ReadonlySet<string>;
+```
+
+Las etiquetas de los campos de la loseta, las que empiezan con `F`. No dependen del giro: `F3` sigue siendo `F3` en los cuatro. Una loseta sin campos, como la C, da un conjunto vacío.
+
+Úsala para saber qué puedes pintar o pedirle a `fieldPath` sin que lance.
+
+## Los campos que de verdad se pintan
+
+`usableTints(t, tints)`
+
+```ts title="dist/tints.d.ts"
+export declare function usableTints(t: BaseTile, tints: readonly FieldTint[]): readonly FieldTint[];
+```
+
+Lo que `TileArt` hace con su prop `tints` antes de dibujar. Salta los campos que la loseta no tiene. Si un campo viene dos veces, gana el primero. Si no hay nada que descartar, devuelve la misma lista, sin copiarla.
+
+Sirve para contar o mostrar lo que va a salir pintado, sin dibujar.
+
+## El contorno de un campo, ya girado
+
+`tintPathOf(t, turn, label)`
+
+```ts title="dist/tints.d.ts"
+export declare function tintPathOf(t: BaseTile, anyTurn: Turn, label: string): string | null;
+```
+
+El trazo del campo `label` con la loseta girada, en 100 × 100 unidades. Da `null` si la loseta no tiene ese campo. Es la versión girada de [`fieldPath`](../fields/), que siempre responde sin girar.
+
+Guarda cada respuesta por loseta, giro y campo. Solo guarda campos que existen: una etiqueta inventada da `null` sin ocupar memoria.
+
+## El `uid` tal como queda en los ids
+
+`tileUid(uid)`
+
+```ts title="dist/tints.d.ts"
+export declare function tileUid(uid: string): string;
+```
+
+El `uid` que pasas a `TileArt` puede traer cualquier carácter. Lo que no es letra, número ni guion se escribe como su código entre guiones bajos. Así un espacio no rompe `url(#…)` y dos `uid` distintos nunca quedan iguales.
+
+Un `uid` normal (`"12"`, `"mesa-0"`) queda tal cual. Si lees los ids del SVG desde afuera, arma el nombre con `tileUid`: el recorte se llama `bt-${tileUid(uid)}`. El detalle está en [Marcado estable](../markup/).
+
+Sigue con [Componente de la loseta](../tileart/).

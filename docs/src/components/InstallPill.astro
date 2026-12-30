@@ -1,0 +1,49 @@
+---
+// El comando de instalación del Inicio, en línea con «Empezar»:
+//
+//   [ pnpm add losetario  ⧉ ]   [ EMPEZAR → ]   Ver la galería · Probar
+//
+// El botón de copiar se ve siempre (no solo al pasar el puntero). El aviso
+// «Copiado.» va en un role="status" para que un lector de pantalla lo diga.
+// Sin JavaScript el comando igual se lee y se selecciona: el botón no hace
+// nada y queda el texto.
+interface Props {
+  command?: string;
+  lang?: "es" | "en";
+}
+
+const { command = "pnpm add losetario", lang = "es" } = Astro.props;
+const words =
+  lang === "en"
+    ? { copy: "Copy the install command", done: "Copied.", fail: "Could not copy. Select the text." }
+    : { copy: "Copiar el comando de instalación", done: "Copiado.", fail: "No se pudo copiar. Selecciona el texto." };
+---
+
+<lamina-instalar class="lamina-instalar" data-done={words.done} data-fail={words.fail}>
+  <code>{command}</code>
+  <button type="button" data-command={command}>
+    <span aria-hidden="true">⧉</span>
+    <span class="sr-only">{words.copy}</span>
+  </button>
+  <span class="lamina-instalar-aviso" role="status"></span>
+</lamina-instalar>
+
+<script>
+  class LaminaInstalar extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector("button");
+      const status = this.querySelector<HTMLElement>("[role=status]");
+      if (!button || !status) return;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.command ?? "");
+          status.textContent = this.dataset.done ?? "";
+        } catch {
+          status.textContent = this.dataset.fail ?? "";
+        }
+        window.setTimeout(() => (status.textContent = ""), 3000);
+      });
+    }
+  }
+  if (!customElements.get("lamina-instalar")) customElements.define("lamina-instalar", LaminaInstalar);
+</script>

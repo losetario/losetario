@@ -1,0 +1,88 @@
+---
+// La cabecera de una ficha: la frase, la línea de datos y la lámina.
+//
+//   Ciudad al norte, camino de este a oeste.
+//   ×4 en el juego base · N ciudad · E camino · S campo · O camino   (mono)
+//
+//   ┌──────────────┐   SUS CUATRO GIROS        ▣ ▣ ▣ ▣   una tabla de lámina:
+//   │    320 px    │   DE DÍA Y DE NOCHE       ▣ ▣       el rótulo en Cinzel a
+//   │  con nombre  │   COMPLETO, MINI Y MICRO  ▣ ▣ ▣     la izquierda y la fila
+//   └──────────────┘   PUEBLO Y ALDEA          ▣ ▣       de especímenes de 56 px
+//
+// Solo la loseta grande lleva nombre. Las variantes van decorativas, dentro
+// de un <figure> cuya leyenda dice qué se ve (TileFigure). El rótulo es lo
+// que se ve; el resto de la leyenda (qué giro, qué paleta) va oculto
+// (sr-only), porque lo dicen las notas en mono bajo cada loseta.
+import type { TileId } from "losetario";
+import Tile from "../Tile";
+import TileFigure from "../TileFigure";
+import { factsOf } from "./gallery";
+import "./gallery.css";
+
+interface Props {
+  id: TileId;
+}
+
+const { id } = Astro.props;
+const facts = factsOf(id);
+// 56 px con detalle completo: así caben los cuatro giros junto al rótulo.
+const SMALL = 56;
+---
+
+<div class="galeria-cabeza">
+  <p class="galeria-frase">{facts.description}.</p>
+  <p class="galeria-datos lamina-mono">{facts.line}</p>
+</div>
+
+<div class="galeria-lamina">
+  <div class="galeria-especimen">
+    <Tile id={id} size={320} label="auto" />
+  </div>
+  <div class="galeria-variantes">
+    <TileFigure
+      heading="Sus cuatro giros"
+      caption={`la ${id} a 0°, 90°, 180° y 270°.`}
+      size={SMALL}
+      items={[
+        { id, detail: "full", note: "0°" },
+        { id, turn: 90, detail: "full", note: "90°" },
+        { id, turn: 180, detail: "full", note: "180°" },
+        { id, turn: 270, detail: "full", note: "270°" },
+      ]}
+    />
+    <TileFigure
+      heading="De día y de noche"
+      caption={`la ${id} con DAY y con NIGHT.`}
+      size={SMALL}
+      items={[
+        { id, detail: "full", theme: "day", note: "DAY" },
+        { id, detail: "full", theme: "night", note: "NIGHT" },
+      ]}
+    />
+    <TileFigure
+      heading="Completo, mini y micro"
+      caption={`la ${id} en sus tres detalles, a ${SMALL} px.`}
+      size={SMALL}
+      items={[
+        { id, detail: "full", note: "full" },
+        { id, detail: "mini", note: "mini" },
+        { id, detail: "micro", note: "micro" },
+      ]}
+    />
+    {
+      facts.city ? (
+        <TileFigure
+          heading="Pueblo y aldea"
+      caption={`la ${id} con houses="town" y con houses="village", en detalle completo.`}
+          size={SMALL}
+          items={[
+            { id, detail: "full", houses: "town", note: "town" },
+            { id, detail: "full", houses: "village", note: "village" },
+          ]}
+        />
+      ) : (
+        <p class="galeria-sin-casas">La {id} no tiene ciudad: <code>houses</code> no le cambia nada.</p>
+      )
+    }
+  </div>
+</div>

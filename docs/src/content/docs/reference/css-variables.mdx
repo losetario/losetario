@@ -1,0 +1,49 @@
+---
+title: Variables CSS
+description: Las 20 variables --tg-* del dibujo, con su valor de día y de noche, generadas desde la paleta de la librería.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ColorTable from "../../../components/reference/ColorTable";
+import { cssVariables, DAY, NIGHT } from "losetario/palette";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> saber qué pinta cada variable y cuánto vale de día y de noche.</p>
+
+```tsx
+import { cssVariables, DAY, NIGHT } from "losetario/palette";
+
+const css = `
+  .tile-glyph { ${cssVariables(DAY)} }
+  [data-theme="dark"] .tile-glyph { ${cssVariables(NIGHT)} }
+`;
+```
+
+<ColorTable />
+
+Esta tabla se arma al construir el sitio, desde `DAY` y `NIGHT`: no está escrita a mano. La última columna cuenta en cuántas de las 24 losetas aparece cada variable, sin girar y con detalle completo.
+
+Las tres variables con transparencia (`--tg-shade`, `--tg-frame` y `--tg-depth`) van sobre dos fondos, claro y oscuro, para que se note cuánto dejan pasar.
+
+## Cómo se usan
+
+El dibujo escribe cada color como `var(--tg-…)`. Alguien tiene que definir esas variables:
+
+- **En una página**, con una regla CSS. `cssVariables` escribe la paleta lista para pegar. Las variables se heredan, así que sirven en `.tile-glyph` o en cualquier elemento que contenga las losetas.
+- **Fuera de una página**, como un `<img>` o un correo, con `inlineColors`. Escribe los colores dentro del SVG.
+
+Una variable sin definir deja esa capa sin color. Si faltan todas, la loseta sale negra: lo muestra [Problemas frecuentes](../troubleshooting/).
+
+## Los nombres son contrato
+
+Los 20 nombres no cambian en toda la 1.x. Los valores, en cambio, no los copies a tu CSS: pídelos a `DAY` y `NIGHT`. Así un ajuste de tono en una versión nueva te llega sin tocar nada.
+
+Tampoco agregues variables propias al SVG si después lo vas a pasar por `inlineColors`: lanza [`missing-color`](../errors/missing-color/).
+
+## Las dos paletas como texto
+
+Lo que da `cssVariables`, tal cual, para cada paleta.
+
+<Code code={cssVariables(DAY)} lang="css" title="cssVariables(DAY)" />
+<Code code={cssVariables(NIGHT)} lang="css" title="cssVariables(NIGHT)" />
+
+Sigue con [Errores](../errors/).

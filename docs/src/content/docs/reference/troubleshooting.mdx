@@ -1,0 +1,110 @@
+---
+title: Problemas frecuentes
+description: Lo que no lanza error y confunde - la loseta negra, el uid repetido, el detalle de más en un tablero chico y React ausente.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../components/reference/show";
+import RawSvg from "../../../components/reference/RawSvg";
+import NoColor from "../../../examples/reference/faq-no-color.tsx";
+import noColorSource from "../../../examples/reference/faq-no-color.tsx?raw";
+import Clash from "../../../examples/reference/faq-uid-clash.tsx";
+import clashSource from "../../../examples/reference/faq-uid-clash.tsx?raw";
+import NoClash from "../../../examples/reference/faq-uid-ok.tsx";
+import noClashSource from "../../../examples/reference/faq-uid-ok.tsx?raw";
+import SmallDetail from "../../../examples/reference/faq-small-detail.tsx";
+import smallDetailSource from "../../../examples/reference/faq-small-detail.tsx?raw";
+import detailBytes from "../../../examples/reference/faq-detail-bytes.ts";
+import detailBytesSource from "../../../examples/reference/faq-detail-bytes.ts?raw";
+import noReactSvg from "../../../examples/reference/faq-no-react.ts";
+import noReactSource from "../../../examples/reference/faq-no-react.ts?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> reconocer los cuatro problemas que no avisan y arreglarlos en un minuto.</p>
+
+Ninguno de estos lanza un `TilesError`. Por eso cuestan: la página se ve mal y nada dice por qué. Cada uno trae su demostración, dibujada por el mismo código que se muestra.
+
+## La loseta sale negra
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={noColorSource} lang="tsx" title="faq-no-color.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <NoColor />
+  </div>
+</div>
+
+**Qué ves.** Un cuadrado negro, o una loseta con capas sin color.
+
+**Por qué.** El dibujo no trae colores: escribe cada uno como `var(--tg-…)`. Si ningún elemento que contiene la loseta define esas variables, el navegador no tiene con qué pintar.
+
+**Cómo se arregla.** Define la paleta con `cssVariables(DAY)` en una regla que alcance a la loseta. Lo normal es `.tile-glyph`, la clase de `TileSvg`. Si dibujas `TileArt` en tu propio `<svg>`, ponle esa clase o define las variables en un elemento que lo contenga. Para un SVG que sale de la página, usa `inlineColors`. Más en [Los colores de día y de noche](../palette/).
+
+## Una loseta sale con la forma de otra
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={clashSource} lang="tsx" title="faq-uid-clash.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Clash />
+  </div>
+</div>
+
+**Qué ves.** La D tendría que tener rojo solo arriba del camino. Sale con rojo a la izquierda, con la forma del campo de la U.
+
+**Por qué.** Cada loseta nombra sus recortes con su `uid`: `bt-choque` y `bt-choque-F3`. Con dos `uid` iguales, la página tiene dos recortes con el mismo id, y el navegador usa el primero para las dos losetas.
+
+**Cómo se arregla.** Dale a cada loseta de la página un `uid` distinto. En un tablero, sirve su posición: `mesa-0`, `mesa-1`… El `uid` puede traer cualquier carácter, así que también sirve una coordenada.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={noClashSource} lang="tsx" title="faq-uid-ok.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <NoClash />
+  </div>
+</div>
+
+Sin campos pintados el choque casi no se nota, porque el recorte de la loseta es el mismo cuadrado en todas. Aparece cuando pintas, y por eso cuesta encontrarlo.
+
+## Un tablero chico se ve como un tejido
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={smallDetailSource} lang="tsx" title="faq-small-detail.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <SmallDetail />
+  </div>
+</div>
+
+**Qué ves.** A 48 px, la ciudad de la izquierda es un tejido de techos y la ficha se perdería en él. La de la derecha tiene pocas casas y un claro.
+
+**Por qué.** `TileArt` dibuja el detalle completo si no le pasas `detail`. Bajo 72 px ese detalle no se alcanza a ver y solo pesa:
+
+<Code code={detailBytesSource} lang="ts" title="faq-detail-bytes.ts" />
+<Code code={show(detailBytes)} lang="js" title="Caracteres de SVG de la C" />
+
+**Cómo se arregla.** En un tablero, pásale a `TileArt` el detalle que pide `detailFor(px)`, con el lado con que la loseta se ve en pantalla. Si el CSS achica el tablero, usa el tamaño final.
+
+`TileSvg` ya elige solo con `detailFor(size)`, pero ojo: su `size` incluye el margen de la sombra. Con `size={60}` la loseta se ve de 54 px y recibe `"mini"`. Si quieres el corte exacto, pásale tú `detail={detailFor((size * 100) / 112)}`.
+
+## Falta React
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={noReactSource} lang="ts" title="faq-no-react.ts" />
+  </div>
+  <div class="lamina-ejemplo-dibujo">
+    <RawSvg svg={noReactSvg} />
+  </div>
+</div>
+
+**Qué ves.** En Node, al importar el paquete, un error como `Cannot find package 'react'`. Pasa aunque solo quieras un ancla.
+
+**Por qué.** React es opcional para el paquete, pero los componentes lo necesitan. La raíz, `losetario/TileArt` y `losetario/TileBack` lo importan al cargar.
+
+**Cómo se arregla.** Si vas a dibujar componentes, instala React 19. Si solo necesitas datos, importa desde `losetario/tiles`, `losetario/spots`, `losetario/fields` o `losetario/palette`: ninguna toca React. El esquema de arriba sale solo de esas entradas, sin React.
+
+Sigue con [Cómo está hecho](../../how/).

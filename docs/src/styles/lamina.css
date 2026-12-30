@@ -1,0 +1,531 @@
+/*
+ * «La lámina»: cada página se arma como la lámina de un atlas.
+ *
+ *   ═══════════════════════   la regla doble navy abre cada página
+ *   RÓTULO                    Cinzel rotula (títulos, en palabras)
+ *   El texto corrido…         Lora dice (17 px, interlínea 1,75, 65–70 car.)
+ *   D · 90° · 36 px           Geist Mono cuenta (código, medidas, letras)
+ *
+ * Primero los tokens de la lámina (--lamina-*), de día y de noche. Después,
+ * cómo se mapean a las variables de Starlight (--sl-*). Al final, las reglas
+ * que no tienen variable: títulos, botones, foco, la regla doble.
+ *
+ * Los colores de las losetas no viven aquí: los genera el build desde la
+ * librería (src/styles/generated/tiles.css).
+ */
+
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+
+/* Noche: es el tema por defecto de Starlight (:root sin marca). */
+:root {
+  --lamina-fondo: #2e251b; /* el café de la arena */
+  --lamina-superficie: #3a2f22;
+  --lamina-tinta: #f4ecd9;
+  --lamina-tinta-suave: #bcac91;
+  --lamina-titulo: #c7d6e8;
+  --lamina-accion: #e08a5c; /* 5,70:1 sobre el fondo, 4,94:1 sobre la superficie */
+  --lamina-accion-alta: #f3c4a8;
+  --lamina-accion-baja: #4d2f1f;
+  --lamina-foco: #e08a5c; /* la terracota de marca no llega a 3:1 de noche */
+  --lamina-linea: #5b4934; /* solo adorno */
+  --lamina-borde-control: #b9ada0; /* 6,84:1 sobre el fondo, 5,93:1 sobre la superficie */
+  --lamina-oro: #c9a24a; /* solo adorno, nunca texto */
+  --lamina-ficha: #f4ecd9;
+  --lamina-ficha-trazo: #1e3a5f;
+
+  --lamina-serif: "Lora", Georgia, "Times New Roman", serif;
+  --lamina-rotulo: "Cinzel", "Lora", Georgia, serif;
+  --lamina-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --lamina-radio: 2px;
+}
+
+/* Día: el pergamino. */
+:root[data-theme="light"] {
+  --lamina-fondo: #f7efdf;
+  --lamina-superficie: #efe4cf;
+  --lamina-tinta: #201b12;
+  --lamina-tinta-suave: #534a3a;
+  --lamina-titulo: #1e3a5f;
+  --lamina-accion: #8f3d20; /* 6,43:1 sobre el pergamino */
+  --lamina-accion-alta: #5e2612;
+  --lamina-accion-baja: #f1dccd;
+  --lamina-foco: #b85c3a; /* 3,97:1 sobre el pergamino, 3,60:1 sobre la superficie */
+  --lamina-linea: #d9c9a5; /* solo adorno */
+  --lamina-borde-control: #534a3a; /* la piedra no pasa 3:1 sobre la superficie: va tinta suave */
+  --lamina-oro: #b8902f;
+  --lamina-ficha: #1e3a5f;
+  --lamina-ficha-trazo: #f7efdf;
+}
+
+/* ── De los tokens a Starlight ───────────────────────────────────────── */
+
+:root,
+:root[data-theme="light"] {
+  --sl-color-bg: var(--lamina-fondo);
+  --sl-color-bg-nav: var(--lamina-fondo); /* la cabecera lleva el color del fondo */
+  --sl-color-bg-sidebar: var(--lamina-superficie);
+  --sl-color-bg-inline-code: var(--lamina-superficie);
+  --sl-color-text: var(--lamina-tinta);
+  --sl-color-hairline: var(--lamina-linea);
+  --sl-color-hairline-light: var(--lamina-linea);
+  --sl-color-hairline-shade: var(--lamina-linea);
+
+  --sl-color-text-accent: var(--lamina-accion); /* enlaces, título del sitio, botón primario */
+  --sl-color-accent: var(--lamina-accion);
+  --sl-color-accent-high: var(--lamina-accion-alta);
+  --sl-color-accent-low: var(--lamina-accion-baja);
+  --sl-color-bg-accent: var(--lamina-accion);
+  --sl-color-text-invert: var(--lamina-fondo);
+
+  --sl-color-white: var(--lamina-titulo); /* pinta h1…h6 y el hover de los enlaces */
+  --sl-color-black: var(--lamina-fondo); /* el rótulo del botón primario */
+
+  --sl-font: var(--lamina-serif);
+  --sl-font-mono: var(--lamina-mono);
+  --sl-text-body: 1.0625rem; /* 17 px */
+  --sl-line-height: 1.75;
+
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: none;
+}
+
+/* La escala de grises: de la tinta al fondo, en cada tema. */
+:root {
+  --sl-color-gray-1: #f4ecd9;
+  --sl-color-gray-2: #e4d8c2;
+  --sl-color-gray-3: #bcac91;
+  --sl-color-gray-4: #b9ada0;
+  --sl-color-gray-5: #5b4934;
+  --sl-color-gray-6: #3a2f22;
+  --sl-color-gray-7: #332a1f;
+}
+:root[data-theme="light"] {
+  --sl-color-gray-1: #201b12;
+  --sl-color-gray-2: #3a3226;
+  --sl-color-gray-3: #534a3a;
+  --sl-color-gray-4: #5f5645;
+  --sl-color-gray-5: #d9c9a5;
+  --sl-color-gray-6: #efe4cf;
+  --sl-color-gray-7: #f3e9d7;
+}
+
+/* ── Cinzel rotula ───────────────────────────────────────────────────── */
+/*
+ * Cinzel no tiene minúsculas: ningún identificador va en Cinzel. El código
+ * dentro de un título vuelve a Geist Mono, con sus minúsculas.
+ */
+h1,
+h2,
+h3,
+.site-title,
+.lamina-rotulo {
+  font-family: var(--lamina-rotulo);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lamina-titulo);
+}
+h1 code,
+h2 code,
+h3 code,
+h1 .lamina-mono,
+h2 .lamina-mono,
+h3 .lamina-mono,
+.lamina-rotulo code {
+  font-family: var(--lamina-mono);
+  letter-spacing: 0;
+}
+h4,
+h5,
+h6 {
+  font-family: var(--lamina-serif);
+  font-weight: 600;
+}
+.site-title {
+  color: var(--lamina-titulo);
+  letter-spacing: 0.08em;
+}
+
+/* Una medida dentro de un título («36 px», «23 kB»): mono, al tono del rótulo. */
+h2 .lamina-mono,
+h3 .lamina-mono {
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+/* La regla doble navy al abrir cada página: sobre el título. */
+h1#_top {
+  border-top: 5px double var(--lamina-titulo);
+  padding-top: 0.75rem;
+}
+
+/* ── Lora dice ───────────────────────────────────────────────────────── */
+.sl-markdown-content {
+  font-family: var(--lamina-serif);
+  /* Starlight declara --sl-text-body pero no lo usa en el cuerpo: va aquí. */
+  font-size: var(--sl-text-body);
+}
+/*
+ * La medida: 65 a 70 caracteres por línea. «ch» es el ancho del cero, más
+ * ancho que una letra media de Lora: con 68ch entraban casi 90. En «em», a
+ * 17 px, 31em deja la línea donde se pide (medido en test/a11y/home.a11y.ts).
+ */
+.sl-markdown-content :where(p, li) {
+  max-width: 31em;
+}
+
+/* ── Geist Mono cuenta ───────────────────────────────────────────────── */
+code,
+kbd,
+samp,
+.lamina-mono {
+  font-family: var(--lamina-mono);
+}
+.sl-markdown-content :not(pre) > code {
+  border-radius: var(--lamina-radio);
+}
+
+/* ── Enlaces y foco ──────────────────────────────────────────────────── */
+/* En la prosa van siempre subrayados: el color solo no se distingue del texto. */
+.sl-markdown-content a:not(.sl-link-button),
+.lamina-pie a {
+  color: var(--lamina-accion);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.sl-markdown-content a:not(.sl-link-button):hover,
+.lamina-pie a:hover {
+  color: var(--lamina-titulo);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lamina-foco);
+  outline-offset: 2px;
+}
+
+/* ── Forma: radio de 2 px, sin píldoras ni sombras ───────────────────── */
+.sl-link-button {
+  border-radius: var(--lamina-radio);
+  font-family: var(--lamina-rotulo);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.sl-link-button.primary,
+.sl-link-button.primary:hover {
+  background: var(--lamina-accion);
+  border-color: var(--lamina-accion);
+  color: var(--lamina-fondo);
+}
+.sl-link-button.secondary {
+  border-color: var(--lamina-borde-control);
+}
+
+/* Los controles llevan un borde que se ve (3:1). */
+site-search button[data-open-modal],
+starlight-theme-select select,
+starlight-lang-select select,
+.sl-markdown-content :where(input, select, textarea) {
+  border-color: var(--lamina-borde-control);
+  border-radius: var(--lamina-radio);
+}
+
+/* El campo del buscador: Starlight le pone el gris 5, que es la línea de adorno. */
+#starlight__search {
+  --pagefind-ui-border: var(--lamina-borde-control);
+}
+/* Fuera de capas, la regla de arriba pisaría también la del foco de Starlight. */
+#starlight__search input:focus {
+  --pagefind-ui-border: var(--sl-color-accent);
+}
+
+.sl-markdown-content :where(table, details, figure, .card, .expressive-code .frame) {
+  border-radius: var(--lamina-radio);
+}
+
+/* ── Las losetas ─────────────────────────────────────────────────────── */
+.tile-glyph {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+ * Solo el giro de la loseta se mueve (180 ms), y solo si quien mira no pidió
+ * calma. Lo anima el área de pruebas con element.animate(), después de mirar
+ * prefers-reduced-motion: ver src/components/play/Playground.tsx.
+ */
+
+/* ── Piezas del sitio (src/components) ───────────────────────────────── */
+.lamina-tira {
+  display: block;
+  margin-block: 1.5rem;
+  overflow-x: auto;
+}
+.lamina-tira .tile-strip {
+  display: block;
+  width: 100%;
+  max-width: 56rem;
+  height: auto;
+}
+/* La franja del Inicio: el espécimen que manda, a todo el ancho de la columna. */
+.lamina-tira-ancha .tile-strip {
+  max-width: none;
+}
+
+.lamina-figura {
+  margin: 1.5rem 0;
+  padding: 0;
+}
+.lamina-figura-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  align-items: flex-end;
+}
+.lamina-figura-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+.lamina-figura-nota {
+  font-family: var(--lamina-mono);
+  font-size: var(--sl-text-xs);
+  color: var(--lamina-tinta-suave);
+}
+.lamina-figura figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta-suave);
+  font-style: italic;
+}
+
+.lamina-anclas .lamina-ficha {
+  fill: var(--lamina-ficha);
+  stroke: var(--lamina-ficha-trazo);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.lamina-anclas .lamina-ancla-texto {
+  font-family: var(--lamina-mono);
+  font-size: 7px;
+  fill: var(--lamina-ficha-trazo);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Un separador de sección armado con el borde de una loseta. */
+.lamina-borde {
+  border: 0;
+  height: 6px;
+  margin: 2.5rem 0;
+  background:
+    linear-gradient(var(--lamina-linea), var(--lamina-linea)) top / 100% 1px no-repeat,
+    linear-gradient(var(--lamina-linea), var(--lamina-linea)) bottom / 100% 1px no-repeat;
+}
+
+/* ── El pie de cada página ───────────────────────────────────────────── */
+.lamina-pie {
+  box-sizing: content-box; /* mismo ancho y sangría que el contenido de Starlight */
+  max-width: var(--sl-content-width);
+  margin: 2rem var(--sl-content-margin-inline, auto) 0;
+  padding: 0 var(--sl-content-pad-x) 2rem;
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta-suave);
+}
+
+/* ── El Inicio ───────────────────────────────────────────────────────── */
+.lamina-entrada {
+  font-size: 1.1875rem; /* 19 px */
+  max-width: 42ch;
+  color: var(--lamina-tinta);
+}
+.lamina-logro {
+  color: var(--lamina-tinta-suave);
+}
+.lamina-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.lamina-acciones .sl-link-button {
+  margin: 0 !important;
+}
+
+/* La instalación, en línea: [ pnpm add losetario ⧉ ]. Radio de 2 px. */
+.lamina-instalar {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--lamina-borde-control);
+  border-radius: var(--lamina-radio);
+  background: var(--lamina-superficie);
+  font-family: var(--lamina-mono);
+}
+.sl-markdown-content .lamina-instalar code {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: 0;
+  font-size: var(--sl-text-sm);
+  white-space: nowrap;
+}
+.lamina-instalar button {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0.75rem;
+  border: 0;
+  border-inline-start: 1px solid var(--lamina-borde-control);
+  border-radius: 0 var(--lamina-radio) var(--lamina-radio) 0;
+  background: none;
+  color: var(--lamina-tinta);
+  font: inherit;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.lamina-instalar button:hover {
+  background: var(--lamina-fondo);
+  color: var(--lamina-accion);
+}
+.lamina-instalar-aviso {
+  align-self: center;
+  font-size: var(--sl-text-xs);
+  color: var(--lamina-tinta-suave);
+}
+.lamina-instalar-aviso:not(:empty) {
+  padding-inline: 0.5rem;
+}
+.lamina-ejemplo {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.lamina-ejemplo-codigo {
+  min-width: 0;
+}
+.lamina-ejemplo-dibujo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+/* Código y loseta lado a lado solo donde hay ancho (el Inicio, sin barra lateral). */
+@media (min-width: 60rem) {
+  html:not([data-has-sidebar]) .lamina-ejemplo {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html:not([data-has-sidebar]) .lamina-ejemplo-dibujo {
+    align-items: center;
+  }
+}
+.lamina-promesas {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 50rem) {
+  .lamina-promesas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.lamina-promesa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0 !important;
+}
+.lamina-promesa > * {
+  margin: 0 !important;
+}
+/* Los tres dibujos se paran sobre la misma línea fina: el borde de una loseta. */
+.lamina-promesa-dibujo {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 88px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--lamina-linea);
+}
+.lamina-promesa-dibujo .lamina-figura-nota {
+  padding-bottom: 0.25rem;
+}
+.lamina-promesa h3 {
+  font-size: var(--sl-text-xl);
+}
+.lamina-promesa p {
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta-suave);
+}
+.lamina-promesa-dibujo .lamina-tira {
+  margin: 0;
+}
+.lamina-promesa-dibujo .tile-strip {
+  width: auto;
+}
+.lamina-pie::before {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--lamina-linea);
+  margin-bottom: 1rem;
+}
+
+/* ── Piezas de Starlight que traen otro radio ────────────────────────── */
+.pagination-links a,
+.sidebar-content a,
+.right-sidebar a,
+.sl-markdown-content kbd,
+site-search kbd,
+.sl-menu-button,
+starlight-menu-button button,
+mobile-starlight-toc .toggle,
+mobile-starlight-toc .dropdown {
+  border-radius: var(--lamina-radio);
+}
+/* Expressive Code pone su propio radio a la cabecera y al bloque doblado. */
+.expressive-code .frame,
+.expressive-code .frame pre,
+.expressive-code .frame .header,
+.expressive-code figcaption.header,
+.expressive-code pre.wrap {
+  border-radius: var(--lamina-radio);
+}
+
+/* ── La tabla de variables de color (Referencia) ─────────────────────── */
+.ref-colores-titulo {
+  font-size: var(--sl-text-sm);
+  font-style: italic;
+  color: var(--lamina-tinta-suave);
+}
+.ref-colores-marco {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+  border-radius: var(--lamina-radio);
+}
+.sl-markdown-content .ref-colores-marco table.ref-colores {
+  display: table;
+  overflow: visible;
+  margin: 0;
+}
+.ref-colores code {
+  white-space: nowrap;
+}
+.ref-colores :where(th, td) {
+  vertical-align: middle;
+}
+.ref-colores thead th {
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.ref-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+/* El selector de tema: con Lora, «Oscuro» no cabía en el ancho de fábrica. */
+starlight-theme-select label {
+  --sl-select-width: 6.5em !important;
+}

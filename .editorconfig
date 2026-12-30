@@ -1,0 +1,21 @@
+# Lo mismo en cualquier editor: UTF-8, fin de línea LF, dos espacios.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# En Markdown, dos espacios al final de una línea son un salto: no se borran.
+[*.md]
+trim_trailing_whitespace = false
+
+# Generados: los escriben las pruebas (pnpm bake y las huellas), no se tocan a mano.
+[{packages/tiles/src/baked.ts,packages/tiles/test/markup-hashes.json}]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

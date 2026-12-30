@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+test-results/
+playwright-report/
+# Los dibuja integrations/lamina.mjs en cada build: no se editan a mano
+src/styles/generated/
+public/readme/
+public/og.png
+public/favicon.svg
+.peso-*/

@@ -1,0 +1,35 @@
+---
+title: Guías
+description: Recetas de una tarea cada una, con un ejemplo vivo y el código que lo dibuja.
+sidebar:
+  order: 0
+---
+
+import TileStrip from "../../../components/TileStrip";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> encontrar la receta para lo que quieres hacer con las losetas.</p>
+
+<TileStrip tiles={[{ id: "V", turn: 180 }, { id: "U", turn: 90 }, { id: "D" }, { id: "W" }, { id: "V" }]} height={88} />
+
+Cada guía resuelve una sola tarea. Abre con el resultado dibujado y el archivo que lo produce. Ese archivo es el mismo que dibuja el sitio al construirse.
+
+## Dónde dibujar
+
+- [Next.js y Server Components](./nextjs/): las losetas salen del servidor, sin JavaScript en el navegador.
+- [Vite](./vite/): un proyecto de React con Vite, sin configuración extra.
+- [SVG como texto](./svg-as-text/): un `.svg` suelto, un `<img>`, un correo o una imagen social.
+
+## Qué dibujar
+
+- [Un tablero entero](./whole-board/): muchas losetas en un solo `<svg>`, con el detalle justo.
+- [Pintar campos](./paint-fields/): el color de un jugador sobre un campo.
+- [Qué hay bajo el puntero](./under-the-pointer/): de un punto de la pantalla a una etiqueta.
+- [Temas y variables](./themes/): día, noche o una paleta tuya.
+- [Dibujar tu propia ficha](./draw-your-figure/): la plantilla donde cabe cualquier ficha.
+
+## Para todos
+
+- [Accesibilidad: nombrar cada loseta](./accessibility/): un nombre que dice lo que se ve, en su giro.
+- [Leer partidas de Carcassonne Lab](./carcassonne-lab/): de los tipos de Lab a las letras de losetario.
+
+Sigue con [Next.js y Server Components](./nextjs/).

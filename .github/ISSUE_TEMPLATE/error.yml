@@ -1,0 +1,54 @@
+name: Algo no funciona
+description: El paquete falla, da un error o hace algo distinto de lo que dice la documentación.
+title: "[error] "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportarlo. Si es un problema de seguridad, no lo escribas aquí: sigue SECURITY.md.
+        Si lo que se ve mal es el dibujo de una loseta, usa el formulario «Dibujo».
+  - type: input
+    id: version
+    attributes:
+      label: Versión de losetario
+      description: La que sale en tu package.json o con `npm ls losetario`.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Dónde corre
+      description: Versión de React, de Node y el framework o bundler que usas.
+      placeholder: React 19.2, Node 24, Next 16
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo
+      description: El código más corto que muestra el problema.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas que pasara
+    validations:
+      required: true
+  - type: textarea
+    id: pasa
+    attributes:
+      label: Qué pasa en cambio
+      description: Pega el error completo si hay uno. Revisa que no traiga rutas de tu máquina ni datos privados.
+    validations:
+      required: true
+  - type: checkboxes
+    id: revise
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Busqué en los issues y no encontré uno igual.
+          required: true

@@ -1,0 +1,50 @@
+---
+title: "Accesibilidad: nombrar cada loseta"
+description: Dale a cada loseta un nombre que dice lo que se ve en su giro, y deja decorativas las que repiten una idea.
+sidebar:
+  order: 9
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Named from "../../../examples/guides/accessibility/named.tsx";
+import namedSource from "../../../examples/guides/accessibility/named.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> losetas que un lector de pantalla anuncia con lo que de verdad muestran.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={namedSource} lang="tsx" title="named.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Named />
+  </div>
+</div>
+
+## Con nombre o decorativa
+
+- **Con `label`**, `TileSvg` es una imagen: lleva `role="img"` y `aria-label`.
+- **Sin `label`**, o con un texto vacío, es decorativa: lleva `aria-hidden="true"`. El lector de pantalla la salta.
+
+Una imagen sin nombre es peor que una decorativa. Si no tienes un buen nombre, no inventes uno.
+
+## El nombre va en su giro
+
+A 90° la ciudad de la D está al este, no al norte. Escribe el nombre con los lados ya girados: `rotateEdges(t.edges, turn)` te los da en orden norte, este, sur, oeste.
+
+Los lados valen `"ciudad"`, `"camino"` o `"campo"`. Esos valores no cambian en la 1.x, así que puedes escribir con ellos un nombre en español.
+
+## Una idea, un nombre
+
+Si muestras variantes de una misma loseta (sus giros, de día y de noche), deja las losetas decorativas. Ponles un nombre a todas juntas, en un `<figure>` con su `<figcaption>`.
+
+Dos imágenes con el mismo nombre en una página confunden: suenan igual y no se distinguen. Pasa con los giros de una loseta simétrica, como la U a 0° y a 180°.
+
+## En un tablero
+
+Un tablero de `TileArt` dentro de un solo `<svg>` es una sola imagen. Dale un nombre que diga qué muestra en conjunto. Si cada casilla importa, arma una lista aparte con una línea por casilla.
+
+## Ancho y alto siempre
+
+`TileSvg` escribe `width` y `height`. Si armas tu propio `<svg>`, escríbelos también: así la página no salta al cargar.
+
+Sigue con [Leer partidas de Carcassonne Lab](../carcassonne-lab/).

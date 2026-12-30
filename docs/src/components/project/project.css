@@ -1,0 +1,42 @@
+/*
+ * Las páginas de /project/. Solo tokens de la lámina (--lamina-*).
+ *
+ *   .lamina-raiz         un .md de la raíz, tal cual
+ *   .lamina-raiz-falta   el aviso cuando ese .md todavía no existe
+ *   .lamina-resumen      el resumen en inglés de PROVENANCE.md
+ *   .lamina-glosario     el glosario es/en
+ */
+.lamina-raiz-falta {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--lamina-borde-control);
+  border-left-width: 4px;
+  border-radius: var(--lamina-radio);
+  background: var(--lamina-superficie);
+}
+.lamina-raiz-falta > :first-child {
+  margin-top: 0;
+}
+
+.lamina-resumen {
+  margin-inline: 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--lamina-linea);
+}
+
+.lamina-glosario dt {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--lamina-titulo);
+}
+.lamina-glosario dt span[lang] {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--lamina-tinta);
+}
+.lamina-glosario dd {
+  margin: 0.25rem 0 0;
+}
+/* El ancla de un término queda bajo la cabecera fija de Starlight. */
+.lamina-glosario dt[id] {
+  scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+}

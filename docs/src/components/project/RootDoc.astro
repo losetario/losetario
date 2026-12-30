@@ -1,0 +1,42 @@
+---
+// Un .md de la raíz del repositorio, tal cual, dentro de una página.
+//
+//   <RootDoc file="SECURITY.md" spanishOnly />
+//   <RootDoc file="NOTICE.md" shift={1} />
+//   <RootDoc file="PROVENANCE.md" required />
+//
+// Si el archivo falta: con `required` se detiene el build con un mensaje que
+// dice cuál y dónde; sin él, la página muestra un aviso (o lo que venga en
+// el slot «missing»). El texto pasa por prepare() (root-doc.ts): fuera el
+// título repetido y la mitad en inglés, y los enlaces a sus páginas.
+import "./project.css";
+import { loadRootFile, type RootFile } from "./files";
+import { prepare } from "./root-doc";
+
+type Props = { file: RootFile; required?: boolean; spanishOnly?: boolean; shift?: number; lang?: string };
+
+const { file, required = false, spanishOnly = false, shift = 0, lang } = Astro.props;
+const mod = await loadRootFile(file);
+if (!mod && required) {
+  throw new Error(
+    `[losetario-docs] Falta ${file} en la raíz del repositorio. ` +
+      `La página ${Astro.url.pathname} lo muestra tal cual y no se construye sin él. ` +
+      `Escríbelo en la raíz (junto a README.md) y vuelve a construir.`,
+  );
+}
+const html = mod ? prepare(await mod.compiledContent(), { spanishOnly, shift }) : null;
+---
+
+{
+  html !== null ? (
+    <div class="lamina-raiz" lang={lang} set:html={html} />
+  ) : (
+    <div class="lamina-raiz-falta" role="note">
+      <slot name="missing">
+        <p>
+          <strong>Falta {file}.</strong> Esta página lo muestra tal cual desde la raíz del repositorio, y todavía no está.
+        </p>
+      </slot>
+    </div>
+  )
+}

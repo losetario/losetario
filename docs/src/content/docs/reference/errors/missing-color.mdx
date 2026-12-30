@@ -1,0 +1,46 @@
+---
+title: Color que falta
+description: "missing-color: inlineColors encontró en el SVG una variable que la paleta no tiene."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../../components/reference/show";
+import provoke from "../../../../examples/reference/errors/missing-color.provoke.ts";
+import provokeSource from "../../../../examples/reference/errors/missing-color.provoke.ts?raw";
+import avoid from "../../../../examples/reference/errors/missing-color.avoid.ts";
+import avoidSource from "../../../../examples/reference/errors/missing-color.avoid.ts?raw";
+
+<p class="lamina-mono"><code>missing-color</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> escribir los colores dentro del SVG sin que falte ninguno.</p>
+
+<Code code={provoke?.message ?? ""} lang="txt" title="El mensaje" />
+
+## Qué pasó
+
+`inlineColors` cambia cada `var(--nombre)` del SVG por su color, tomado de la paleta. Encontró uno que la paleta no tiene. El mensaje nombra la variable que faltó.
+
+## Cómo se provoca
+
+<Code code={provokeSource} lang="ts" title="missing-color.provoke.ts" />
+<Code code={show(provoke)} lang="js" title="Lo que atrapa" />
+
+Pasa en dos casos:
+
+- **El SVG trae una variable tuya**, como un campo pintado con `fill: "var(--jugador-rojo)"`. En la página funciona, porque tu hoja de estilos la define. `inlineColors` no la conoce.
+- **La paleta está incompleta**: un objeto armado a mano al que le falta alguna de las 20 variables.
+
+## Por qué lanza
+
+`inlineColors` existe para donde no hay hoja de estilos: un `<img>`, un correo, un archivo `.svg`. Ahí un `var(` que queda no tiene quién lo defina, y esa capa sale sin color. Es mejor saberlo al generar el archivo que verlo después.
+
+## Cómo se arregla
+
+<Code code={avoidSource} lang="ts" title="missing-color.avoid.ts" />
+<Code code={show(avoid)} lang="js" title="Lo que devuelve" />
+
+- **Escribe el color de tus campos pintados**, `"#c0392b"` y no una variable, cuando el SVG va a un archivo.
+- **Pasa una paleta completa.** Usa `DAY` o `NIGHT` tal cual, o una copia con los mismos 20 nombres. La lista está en [Variables CSS](../../css-variables/).
+- **Si el SVG trae variables tuyas**, cámbialas tú por su color antes de llamar a `inlineColors`.
+
+Sigue con [Problemas frecuentes](../../troubleshooting/).

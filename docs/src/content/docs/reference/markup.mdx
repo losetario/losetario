@@ -1,0 +1,74 @@
+---
+title: Marcado estable
+description: Qué partes del SVG de una loseta son contrato en toda la 1.x y cuáles pueden cambiar en una versión menor.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import anatomy from "../../../examples/reference/markup-anatomy.ts";
+import anatomySource from "../../../examples/reference/markup-anatomy.ts?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> leer el SVG de una loseta como texto sin que una versión menor te rompa el código.</p>
+
+<Code code={anatomySource} lang="ts" title="markup-anatomy.ts" />
+
+Lo que escribe ese código, calculado al construir esta página:
+
+<Code code={anatomy.start} lang="html" title="El comienzo de TileArt" />
+<Code code={anatomy.clipPaths.join("\n")} lang="txt" title="Los ids de los recortes, en orden" />
+<Code code={anatomy.tint ?? ""} lang="html" title="El campo pintado" />
+<Code code={anatomy.tileSvg} lang="html" title="La etiqueta de apertura de TileSvg" />
+
+Hay quien no dibuja el SVG en un navegador: lo lee como texto, con expresiones regulares. Para ese código, la forma del marcado es la API. Esta página dice qué forma se promete.
+
+## Lo que es contrato
+
+Cambiar algo de esta lista es una versión mayor, la 2.0. Las pruebas del paquete lo fijan cláusula por cláusula (`markup-contract.test.ts`).
+
+1. **Las etiquetas.** `TileArt` escribe solo etiquetas de esta lista: `g`, `defs`, `clipPath`, `rect`, `path`, `pattern`, `image`, `use`, `circle`, `ellipse`, `line`, `polygon`, `polyline` y `metadata`. Hoy usa cuatro: `g`, `clipPath`, `path` y `rect`.
+2. **El recorte de la loseta.** `TileArt` abre con un `<g>`, y su primer hijo es `<clipPath id="bt-<uid>">`.
+3. **Los recortes de campo.** Cada campo pintado agrega un `<clipPath id="bt-<uid>-<etiqueta>">`, en el orden en que llegó en `tints`. Un campo repetido o que la loseta no tiene no agrega nada.
+4. **El rectángulo del campo pintado.** Lleva estos atributos, en este orden: `x="0"`, `y="0"`, `width="100"`, `height="100"`, `fill`, `clip-path="url(#bt-<uid>-<etiqueta>)"`. Solo el de la jugada agrega al final `data-play="1"`.
+5. **Sin clases ni mayúsculas adentro.** Dentro de `TileArt` no hay `class`, y ningún atributo lleva mayúscula, salvo `viewBox`.
+6. **Una función pura.** `TileArt` no usa hooks, `memo`, `forwardRef` ni contexto. Se puede llamar como función y recorrer el árbol que devuelve.
+7. **El envoltorio de `TileSvg`.** Su `viewBox` es `-4 -4 112 112` y su clase es `tile-glyph`. Con `label` lleva `role="img"` y `aria-label`; sin él, `aria-hidden="true"`.
+8. **Los colores.** Todo color del dibujo sale de una variable `--tg-*`. Los nombres de esas variables son contrato. Las 20 están en [Variables CSS](../css-variables/).
+
+Fuera del marcado también hay contrato. Lo son las etiquetas de cada elemento (`C1`, `R2`, `F3`…) y los valores `"ciudad"`, `"camino"` y `"campo"` de los lados. También la proporción de la caja de la ficha.
+
+## El `uid` dentro de los ids
+
+`<uid>` es el `uid` que le pasaste a `TileArt`, después de pasar por `tileUid`. Un `uid` de letras, números y guiones queda igual. Lo demás se escribe como su código entre guiones bajos:
+
+| `uid` | Recorte de la loseta |
+| --- | --- |
+| `"12"` | `bt-12` |
+| `"t0-3--2"` | `bt-t0-3--2` |
+| `"mesa 7"` | `bt-mesa_20_7` |
+| `"a_b"` | `bt-a_5f_b` |
+| `"x-F3"` | `bt-x-F3_` |
+
+El último lleva un guion bajo al final para no chocar con el campo `F3` de la loseta `"x"`. Si buscas un id desde afuera, ármalo con [`tileUid`](../root/): no repitas la regla a mano.
+
+## Lo que puede cambiar en una versión menor
+
+El dibujo puede cambiar sin cambiar de versión mayor. Una versión menor puede traer:
+
+- **Otros trazos**: los valores de `d`, cuántos `<path>` hay y en qué orden.
+- **Otras anclas**: las coordenadas que da `anchorOf`, y con ellas la caja de la ficha.
+- **Otras siluetas y contornos**: lo que dan `shapeOf`, `fieldPath` y `tintPathOf`.
+
+Esa versión lo dice en su registro de cambios. Lo que guardaste como etiqueta sigue sirviendo. Lo que guardaste como coordenada o como SVG ya dibujado queda con el dibujo viejo hasta que lo generes de nuevo.
+
+## Las huellas del dibujo
+
+El paquete guarda la huella SHA-256 del SVG de cada loseta, en cada giro y cada detalle, y también con sus campos pintados. También guarda las respuestas de sus funciones de datos y los valores de las dos paletas. Si cambia un solo byte, la prueba falla (`markup-hashes.test.ts`). Ordenar el código no puede mover el dibujo sin que se note.
+
+Junto a las huellas va la versión de `react-dom` con que se tomaron: otra versión puede escribir el mismo dibujo con otros bytes. Si comparas SVG byte a byte, fija también tu versión de `react-dom`.
+
+## Cómo leer sin depender del dibujo
+
+- Para saber qué hay en un punto, pregunta con `elementAt`, `drawnAt` o `layoutOf`. No busques colores ni trazos en el texto.
+- Para encontrar una loseta en un tablero, busca su `<clipPath id="bt-…">`, que es lo primero de su `<g>`.
+- Para encontrar los campos pintados, busca el rectángulo de la cláusula 4. El de la jugada trae `data-play="1"`.
+
+Sigue con [Variables CSS](../css-variables/).

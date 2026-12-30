@@ -1,0 +1,48 @@
+---
+title: Next.js y Server Components
+description: Dibuja losetas en una página de Next que es Server Component, sin JavaScript de losetario en el navegador.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Page from "../../../examples/guides/nextjs/page.tsx";
+import pageSource from "../../../examples/guides/nextjs/page.tsx?raw";
+import pointerSource from "../../../examples/guides/under-the-pointer/pointer.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> una página de Next que manda las losetas ya dibujadas, como SVG dentro del HTML.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={pageSource} lang="tsx" title="app/page.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Page />
+  </div>
+</div>
+
+Copia el archivo en `app/page.tsx` de tu proyecto. No hay que tocar `next.config`.
+
+## Qué pasa al construir
+
+- **Sin `"use client"`.** La página es un Server Component. Next la dibuja en el servidor y el navegador recibe el `<svg>` armado.
+- **Sin `transpilePackages`.** losetario ya viene compilado, en ESM y con sus tipos.
+- **Los colores van en la misma página.** El `<style>` con `cssVariables(DAY)` sale en el HTML, junto a las losetas.
+
+Este archivo se construyó con Next 16.5 antes de publicarse aquí. El HTML trae los tres `<svg>` y los archivos de JavaScript del navegador no traen código de losetario.
+
+## Un `uid` que no cambia
+
+El `uid` nombra los recortes de cada loseta. Escríbelo a partir de algo fijo, como la letra o la casilla. Si sale de `Math.random()`, el servidor y el navegador escriben ids distintos.
+
+`useId()` de React también sirve: losetario limpia los caracteres que no van en un id. Lo cuenta [Ids sin choques](../../how/ids/).
+
+## Cuando necesitas el navegador
+
+`TileSvg` y `TileArt` no usan estado ni hooks. Funcionan igual dentro de un componente con `"use client"`. Úsalo solo para lo que de verdad pide el navegador, como seguir el puntero:
+
+<Code code={pointerSource} lang="tsx" title="pointer.tsx" />
+
+Este componente también se probó en Next 16.5: al mover el puntero, el texto dice la etiqueta que hay debajo. La receta completa está en [Qué hay bajo el puntero](../under-the-pointer/).
+
+Sigue con [Vite](../vite/).

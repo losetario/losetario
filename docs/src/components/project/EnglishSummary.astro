@@ -1,0 +1,12 @@
+---
+// El resumen en inglés de PROVENANCE.md («In English, in short.»), leído del
+// mismo archivo en el build. Si el archivo no lo trae, va el slot «missing».
+import "./project.css";
+import { loadRootFile } from "./files";
+import { englishSummary, rewriteLinks } from "./root-doc";
+
+const mod = await loadRootFile("PROVENANCE.md");
+const summary = mod ? englishSummary(await mod.compiledContent()) : null;
+---
+
+{summary ? <blockquote class="lamina-resumen" lang="en" set:html={rewriteLinks(summary)} /> : <slot name="missing" />}

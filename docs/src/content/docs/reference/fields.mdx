@@ -1,0 +1,54 @@
+---
+title: El contorno de cada campo
+description: "losetario/fields: fieldPath, el trazo de un campo de la loseta para pintarlo o recortarlo."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../components/reference/show";
+import Field from "../../../examples/reference/fields-paint.tsx";
+import fieldSource from "../../../examples/reference/fields-paint.tsx?raw";
+import fieldData from "../../../examples/reference/fields-data.ts";
+import fieldDataSource from "../../../examples/reference/fields-data.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/fields"'}</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> tener el contorno de un campo como trazo SVG, para pintarlo o recortar con él.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={fieldSource} lang="tsx" title="fields-paint.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Field />
+  </div>
+</div>
+
+## El contorno de un campo
+
+`fieldPath(tile, label)`
+
+```ts title="dist/fields.d.ts"
+export declare function fieldPath(tile: TileId, label: string): string;
+```
+
+<Code code={fieldDataSource} lang="ts" title="fields-data.ts" />
+<Code code={show(fieldData)} lang="js" title="Lo que devuelve" />
+
+El contorno del [campo](../../project/glossary/) `label` (`"F3"`) de la loseta `tile`, **sin girar**, en 100 × 100 unidades. Es el mismo trazo con que `TileArt` recorta un campo pintado.
+
+- **El pasto se corta por el eje del camino**, con su misma curva. El camino se dibuja encima y tapa la costura.
+- **Por dentro de una ciudad el corte sigue derecho.** La ciudad lo tapa, así que no se ve. Por eso el contorno de la D llega hasta el borde de arriba.
+- **Las losetas de un solo campo**, y la C, que no tiene, dan siempre el cuadrado entero.
+
+Para el contorno con la loseta girada, usa [`tintPathOf`](../root/) de la raíz. Para pintar un campo dentro de una loseta, no hace falta ninguno de los dos: pásale `tints` a [`TileArt`](../tileart/).
+
+## Cuándo lanza
+
+`fieldPath` lanza un `TilesError` en dos casos:
+
+- La letra no es una loseta: código [`unknown-tile`](../errors/unknown-tile/).
+- La loseta tiene más de un campo y ninguno se llama `label`: código [`unknown-field`](../errors/unknown-field/).
+
+En una loseta de un solo campo no revisa la etiqueta: cualquier `label` da el cuadrado entero. Si la etiqueta viene de afuera, revísala antes con [`fieldLabels`](../root/).
+
+Sigue con [Los colores de día y de noche](../palette/).

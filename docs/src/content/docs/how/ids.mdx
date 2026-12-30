@@ -1,0 +1,65 @@
+---
+title: Ids sin choques
+description: Por qué cada loseta necesita un uid único, y cómo tileUid lo vuelve un id que no pisa a otro.
+sidebar:
+  order: 5
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Ids from "../../../examples/how/ids/ids.tsx";
+import idsSource from "../../../examples/how/ids/ids.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> elegir el <code>uid</code> de cada loseta sin que dos se recorten entre sí.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={idsSource} lang="tsx" title="ids.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Ids />
+  </div>
+</div>
+
+## Para qué está el `uid`
+
+Cada loseta recorta su dibujo con un `clipPath`, y un `clipPath` necesita un id. Ese id sale del `uid`: `bt-<uid>`, y `bt-<uid>-F3` para un campo pintado.
+
+Los ids valen para toda la página. Si dos losetas comparten `uid`, comparten ids, y el navegador usa uno solo. Una loseta termina recortada con la forma de la otra, sin ningún error.
+
+## Cómo se limpia
+
+Un espacio, un paréntesis o una comilla rompen `url(#…)`. `tileUid` escribe cada carácter que no sea letra, número o guion como su código entre guiones bajos. El guion bajo también:
+
+| uid | id del recorte |
+| --- | --- |
+| `"mesa 7"` | `bt-mesa_20_7` |
+| `"mesa_7"` | `bt-mesa_5f_7` |
+| `"12"` | `bt-12` |
+
+Por eso dos `uid` distintos nunca dan el mismo id. Un `uid` común, de letras, números y guiones, queda tal cual.
+
+Hay un caso más. Una loseta cuyo `uid` termina en `-F3` daría el mismo id que el campo F3 de otra. A ese `uid` se le agrega un guion bajo al final: `"x-F3"` queda `x-F3_`.
+
+## Cómo elegirlo
+
+- **Por posición** en un tablero: `mesa-${x}-${y}`.
+- **Por letra y giro** en una lista: `D-90`.
+- **Con `useId()`** de React, si no tienes nada fijo. Sus caracteres pasan por `tileUid` como cualquier otro.
+
+Evita `Math.random()`: el servidor y el navegador sacarían ids distintos.
+
+Este sitio pide los suyos a un contador que nunca repite en todo el build.
+
+## Leer los ids desde afuera
+
+Si buscas un recorte por su id, arma el id con `tileUid`. Es la misma función que usa el dibujo, así que siempre calza:
+
+```ts
+import { tileUid } from "losetario";
+
+document.getElementById(`bt-${tileUid("mesa 7")}`);
+```
+
+Los ids `bt-<uid>` y `bt-<uid>-<etiqueta>` son parte del contrato de marcado: no cambian en la 1.x.
+
+Sigue con la [Referencia](../../reference/).

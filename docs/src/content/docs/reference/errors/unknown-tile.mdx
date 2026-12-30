@@ -1,0 +1,45 @@
+---
+title: Loseta desconocida
+description: "unknown-tile: pediste una loseta con una letra que no va de la A a la X."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../../components/reference/show";
+import provoke from "../../../../examples/reference/errors/unknown-tile.provoke.ts";
+import provokeSource from "../../../../examples/reference/errors/unknown-tile.provoke.ts?raw";
+import avoid from "../../../../examples/reference/errors/unknown-tile.avoid.ts";
+import avoidSource from "../../../../examples/reference/errors/unknown-tile.avoid.ts?raw";
+
+<p class="lamina-mono"><code>unknown-tile</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> entender por qué no hubo loseta y pedirla de forma segura.</p>
+
+<Code code={provoke?.message ?? ""} lang="txt" title="El mensaje" />
+
+## Qué pasó
+
+Le pasaste a `tileById`, `layoutOf` o `fieldPath` una letra que no es loseta. Las losetas van de la `"A"` a la `"X"`, en mayúscula y de un solo carácter. El mensaje nombra la letra que llegó; si no era texto, nombra su tipo (`"number"`, `"undefined"`).
+
+## Cómo se provoca
+
+<Code code={provokeSource} lang="ts" title="unknown-tile.provoke.ts" />
+<Code code={show(provoke)} lang="js" title="Lo que atrapa" />
+
+## Por qué lanza
+
+Estas tres funciones no tienen una respuesta vacía que sirva. Devolver la loseta o la grilla de otra letra sería peor: el error saltaría más lejos, sin nombrar la letra.
+
+Las demás funciones no lanzan con una letra mala. `anchorOf`, `elementAt`, `drawnAt` y `shapeOf` dan `null`, y `labelAt` da `""`.
+
+## Cómo se arregla
+
+<Code code={avoidSource} lang="ts" title="unknown-tile.avoid.ts" />
+<Code code={show(avoid)} lang="js" title="Lo que devuelve" />
+
+- **Revisa con `isTileId`** todo lo que llega de afuera: una URL, un formulario, una base de datos. Si dice `false`, no llames a `tileById`.
+- **Pasa la letra a mayúscula** si tu fuente la escribe en minúscula. `"d"` no es una loseta; `"D"` sí.
+- **Si la letra viene de Carcassonne Lab**, tradúcela con [`fromLab`](../../tiles/). Lab numera sus losetas del 1 al 24.
+
+Con TypeScript, el tipo `TileId` ya avisa si escribes una letra a mano que no existe. El error aparece cuando la letra llega en ejecución.
+
+Sigue con [Campo desconocido](../unknown-field/).

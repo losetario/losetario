@@ -1,0 +1,20 @@
+---
+title: Galería
+description: Las 24 losetas del juego base, cada una con su ficha.
+sidebar:
+  order: 0
+---
+
+import GalleryGrid from "../../../components/gallery/GalleryGrid.astro";
+import { tileTotal } from "../../../lib/numbers";
+import { BASE_TILES } from "losetario";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> encontrar cualquiera de las {BASE_TILES.length} losetas y abrir su ficha.</p>
+
+<GalleryGrid />
+
+Junto a cada letra va cuántas trae el juego base. Debajo, sus lados en orden norte, este, sur y oeste: `C` es ciudad, `R` camino y `F` campo. En total son <span class="lamina-mono">{tileTotal()}</span> losetas.
+
+Cada ficha trae la loseta grande, sus cuatro giros, de noche y en sus tres detalles. También muestra dónde va cada ficha, la grilla de etiquetas y el JSX listo para copiar.
+
+Sigue con la [Loseta A](a/) o con [Tu primera loseta](../start/first-tile/).

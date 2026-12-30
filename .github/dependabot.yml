@@ -1,0 +1,38 @@
+# Dependabot: avisa de versiones nuevas con un PR.
+#
+# - npm (todo el workspace pnpm, un solo pnpm-lock.yaml): cada semana, y solo
+#   versiones que lleven al menos 7 días publicadas. Si una versión sale
+#   comprometida, casi siempre se descubre y se retira antes de eso.
+# - react y react-dom quedan fuera: los 288 hashes del marcado se guardaron con
+#   una versión exacta de react-dom, y subirla se hace a mano y a propósito.
+# - examples/next y examples/node quedan fuera a propósito: no están en el
+#   workspace, no tienen lockfile e instalan losetario desde un .tgz local
+#   que solo existe en el CI. Sus versiones (next, typescript, @types/node…)
+#   se suben a mano, junto con una versión del paquete.
+# - GitHub Actions: cada mes. Los PR traen el SHA nuevo con su comentario.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: react
+      - dependency-name: react-dom
+    groups:
+      desarrollo:
+        dependency-type: development
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      acciones:
+        patterns: ["*"]

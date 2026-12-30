@@ -1,0 +1,72 @@
+---
+title: Vite
+description: Usa losetario en un proyecto de React armado con Vite, sin configuración extra.
+sidebar:
+  order: 2
+---
+
+import { Code } from "@astrojs/starlight/components";
+import App from "../../../examples/guides/vite/App.tsx";
+import appSource from "../../../examples/guides/vite/App.tsx?raw";
+import { TILESVG_GZIP_KB } from "../../../lib/numbers";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> una app de Vite que dibuja una loseta en sus cuatro giros.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={appSource} lang="tsx" title="src/App.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <App />
+  </div>
+</div>
+
+## Los otros dos archivos
+
+Así arranca la app. Son los archivos de siempre de un proyecto de React:
+
+```tsx title="src/main.tsx"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+```html title="index.html"
+<!doctype html>
+<html lang="es">
+  <head><meta charset="utf-8" /><title>losetario con Vite</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+Instala las dependencias y construye:
+
+```sh
+npm install losetario react react-dom
+npm install -D vite@8
+npx vite build
+```
+
+Estos tres archivos se construyeron con Vite 8.4 y se abrieron en un navegador. Las cuatro losetas salen dibujadas y la consola queda sin errores.
+
+## Qué no hace falta
+
+- **Ninguna opción en `vite.config`.** El paquete trae ESM ya compilado y sus tipos.
+- **Ningún plugin para el JSX.** Vite 8 lo transforma solo. Si tu proyecto ya usa `@vitejs/plugin-react`, déjalo como está.
+
+## Cuánto pesa
+
+Importar `TileSvg` suma <span class="lamina-mono">{TILESVG_GZIP_KB} kB</span> con gzip, sin contar React. Se midió con Vite, minificado, con `scripts/peso.mjs` del sitio.
+
+El paquete se declara sin efectos secundarios (`"sideEffects": false`). Vite deja afuera lo que no importas.
+
+Sigue con [SVG como texto](../svg-as-text/).

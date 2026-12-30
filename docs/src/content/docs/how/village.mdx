@@ -1,0 +1,57 @@
+---
+title: La aldea
+description: Por qué la ciudad cambia de casas cuando la loseta se ve chica, y cómo pedir la aldea con todo el detalle.
+sidebar:
+  order: 4
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Houses from "../../../examples/how/village/houses.tsx";
+import housesSource from "../../../examples/how/village/houses.tsx?raw";
+import { MICRO_BELOW_PX } from "losetario";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> saber qué cambia entre el pueblo y la aldea, y cuándo pedir cada uno.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={housesSource} lang="tsx" title="houses.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Houses />
+  </div>
+</div>
+
+## Pueblo y aldea
+
+- **El pueblo** (`town`) llena la ciudad de casas sueltas, de tres tamaños.
+- **La aldea** (`village`) lleva pocas casas, más grandes, y deja un claro donde se para el caballero. Donde no caben dos casas, no lleva ninguna.
+
+Bajo <span class="lamina-mono">{MICRO_BELOW_PX} px</span> las casas del pueblo miden unos pocos píxeles. Juntas forman un tejido de techos y la ficha se pierde. La aldea se lee a ese tamaño.
+
+## Lo que no cambia
+
+Solo cambian las casas. La muralla, las torres, el escudo, los caminos y los árboles son los mismos. El ancla de cada ficha también: `anchorOf` no sabe de casas ni de detalle.
+
+En las losetas donde la aldea no lleva casas, la ciudad queda con su suelo a la vista. La muralla, las torres y el escudo ya dicen que es ciudad.
+
+## El detalle elige, houses manda
+
+El detalle ya elige unas casas: la aldea en `micro`, el pueblo en `full` y en `mini`. Con `houses` las pides aparte:
+
+| | `houses="town"` | `houses="village"` |
+| --- | --- | --- |
+| `detail="full"` | full | la aldea con el detalle fino |
+| `detail="mini"` | mini | igual a micro |
+| `detail="micro"` | igual a mini | micro |
+
+La casilla de arriba a la derecha es la única que el detalle solo no da. Es la del ejemplo: todo el trazo fino, con la aldea.
+
+Sirve donde la loseta mide poco pero el trazo fino igual se ve, como una mesa grande impresa. También en un tablero ampliado donde quieres encontrar rápido al caballero.
+
+```tsx
+<TileArt t={t} turn={turn} uid={uid} detail="full" houses="village" />
+```
+
+`detailFor` cuenta píxeles de pantalla. Para papel, decide tú.
+
+Sigue con [Ids sin choques](../ids/).

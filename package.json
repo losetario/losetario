@@ -1,0 +1,19 @@
+{
+  "name": "losetario-repo",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm --filter losetario build",
+    "test": "pnpm --filter losetario test",
+    "typecheck": "pnpm --filter losetario typecheck",
+    "test:types": "pnpm --filter losetario test:types",
+    "lint": "pnpm --filter losetario lint",
+    "bake": "pnpm --filter losetario bake",
+    "pack:tgz": "pnpm --filter losetario pack:tgz",
+    "smoke": "pnpm --filter losetario smoke"
+  }
+}

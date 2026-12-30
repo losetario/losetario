@@ -1,0 +1,101 @@
+---
+title: Los colores de día y de noche
+description: "losetario/palette: DAY, NIGHT, cssVariables e inlineColors."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../components/TileFigure";
+import { show } from "../../../components/reference/show";
+import DayAndNight from "../../../examples/day-and-night.tsx";
+import dayAndNightSource from "../../../examples/day-and-night.tsx?raw";
+import paletteData from "../../../examples/reference/palette-data.ts";
+import paletteSource from "../../../examples/reference/palette-data.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/palette"'}</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> darle color a tus losetas, en una página o dentro de un archivo SVG.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={dayAndNightSource} lang="tsx" title="day-and-night.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <DayAndNight />
+  </div>
+</div>
+
+El dibujo no trae ningún color escrito. Usa 20 variables CSS, `--tg-grass`, `--tg-city` y las demás. Esta entrada trae sus valores y dos formas de ponerlos. No importa React.
+
+## Las dos paletas
+
+`DAY`, `NIGHT` y `TileColor`
+
+```ts title="dist/palette.d.ts"
+export declare const DAY: {
+  readonly "--tg-grass": "#93b74d";
+  readonly "--tg-grass-deep": "#88ab45";
+  readonly "--tg-grass-lit": "#9cbd5c";
+  readonly "--tg-tuft": "#4b7a2d";
+  readonly "--tg-leaf": "#6f9f3c";
+  readonly "--tg-city": "#dfc088";
+  readonly "--tg-city-deep": "#dbb778";
+  readonly "--tg-stone": "#f7eed8";
+  readonly "--tg-wall": "#b59a6c";
+  readonly "--tg-slate": "#598ce1";
+  readonly "--tg-shield": "#1d4fa3";
+  readonly "--tg-straw": "#f7d987";
+  readonly "--tg-road": "#f8edd0";
+  readonly "--tg-road-edge": "#7a5c32";
+  readonly "--tg-edge": "#4a3519";
+  readonly "--tg-shade": "rgba(74, 53, 25, 0.1)";
+  readonly "--tg-frame": "rgba(58, 44, 20, 0.7)";
+  readonly "--tg-depth": "rgba(40, 28, 10, 0.45)";
+  readonly "--tg-building": "#f1dfb8";
+  readonly "--tg-roof": "#d56f4c";
+};
+export type TileColor = keyof typeof DAY;
+export declare const NIGHT: Readonly<Record<TileColor, string>>;
+```
+
+`DAY` es un objeto con las 20 variables y su valor de día. `NIGHT` tiene las mismas llaves con su valor de noche. `TileColor` es el nombre de una variable, como `"--tg-grass"`.
+
+La tabla entera, con una muestra de cada color, está en [Variables CSS](../css-variables/).
+
+<TileFigure
+  caption="La N con DAY y con NIGHT: el mismo SVG, otras variables."
+  items={[
+    { id: "N", theme: "day", note: "DAY" },
+    { id: "N", theme: "night", note: "NIGHT" },
+  ]}
+/>
+
+## Para una hoja de estilos
+
+`cssVariables(colors)`
+
+```ts title="dist/palette.d.ts"
+export declare const cssVariables: (colors: Readonly<Record<TileColor, string>>) => string;
+```
+
+Escribe la paleta como texto CSS, una variable por línea, para pegarla dentro de una regla. Lo normal es definirla sobre `.tile-glyph`, la clase que lleva `TileSvg`. Las variables se heredan: también sirve sobre cualquier elemento que contenga las losetas.
+
+No copies los valores a mano en tu CSS. Pide la paleta a `cssVariables`: así un cambio de tono en una versión nueva te llega solo.
+
+## Para un SVG sin hoja de estilos
+
+`inlineColors(svg, colors?)`
+
+```ts title="dist/palette.d.ts"
+export declare function inlineColors(svg: string, colors?: Readonly<Record<TileColor, string>>): string;
+```
+
+<Code code={paletteSource} lang="ts" title="palette-data.ts" />
+<Code code={show(paletteData)} lang="js" title="Lo que devuelve" />
+
+Cambia cada `var(--tg-…)` del texto por su color. Sirve donde no hay hoja de estilos: un `<img>`, un correo, un archivo `.svg`, una imagen hecha con sharp. Sin `colors`, usa `DAY`.
+
+Recibe el SVG como texto: pásale lo que escribe `renderToStaticMarkup`. Si el texto trae un `var(--nombre)` que la paleta no tiene, lanza un `TilesError` de código [`missing-color`](../errors/missing-color/). Eso incluye tus propias variables.
+
+Un archivo `.svg` suelto necesita además `xmlns="http://www.w3.org/2000/svg"` en la raíz. `TileSvg` no lo pone. La guía [SVG como texto](../../guides/svg-as-text/) lo arma entero.
+
+Sigue con [Marcado estable](../markup/).

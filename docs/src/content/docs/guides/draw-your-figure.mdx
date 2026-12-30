@@ -1,0 +1,65 @@
+---
+title: Dibujar tu propia ficha
+description: La plantilla de la envolvente, para dibujar fichas que caben en cada ancla sin tapar nada construido.
+sidebar:
+  order: 8
+---
+
+import { Code } from "@astrojs/starlight/components";
+import OwnFigure from "../../../examples/guides/draw-your-figure/own-figure.tsx";
+import ownFigureSource from "../../../examples/guides/draw-your-figure/own-figure.tsx?raw";
+import EnvelopeTemplate, { Vertices } from "../../../components/guides/EnvelopeTemplate";
+import FigureSizes from "../../../components/guides/FigureSizes";
+import { FIGURE_SIZE } from "losetario";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> una ficha con tu dibujo, puesta en cada ancla de la loseta, del tamaño justo.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={ownFigureSource} lang="tsx" title="own-figure.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <OwnFigure />
+  </div>
+</div>
+
+La [ficha](../../project/glossary/) de pie es un rombo y la acostada es un disco. Las dos caben en su envolvente.
+
+## La plantilla
+
+La envolvente es un polígono de siete lados dentro de la caja de la ficha. Hay uno por pose. Dibuja tu ficha dentro del polígono:
+
+<EnvelopeTemplate pose="standing" />
+
+<EnvelopeTemplate pose="lying" />
+
+Las medidas van en celdas de la caja: x hacia la derecha, y hacia abajo. Los vértices, en el sentido del reloj:
+
+- De pie, caja de 38 × 48: <Vertices pose="standing" />
+- Acostada, caja de 40 × 40: <Vertices pose="lying" />
+
+## Cómo se pone en la loseta
+
+`figureBox(ancla, pose)` da la caja en unidades de la loseta. Tiene la misma proporción que la plantilla: 76:96 de pie, cuadrada acostada. Por eso basta un `<svg>` anidado con el `viewBox` de la plantilla, del tamaño de la caja.
+
+`poseOf(etiqueta)` elige la pose: los campos (`F…`) van acostados y lo demás de pie. La proporción de la caja no cambia en toda la 1.x.
+
+## De qué tamaño sale
+
+El tamaño va de <span class="lamina-mono">{FIGURE_SIZE.min}</span> a <span class="lamina-mono">{FIGURE_SIZE.max}</span> unidades de la loseta. Lo decide la [holgura](../../project/glossary/) de cada ancla. Algunos tamaños y su caja, leídos de `figureSpan`:
+
+<FigureSizes />
+
+## Qué garantiza
+
+Una ficha que cabe en la envolvente, con la caja tal cual, no toca nada construido. Ni torres, ni puerta, ni torre del homenaje, ni escudo, ni iglesia, ni caserío, ni granja. El monje es la excepción: va en la puerta de su iglesia.
+
+Lo cuida una prueba del paquete en todas las anclas, giro por giro. Se mide sobre una grilla de media unidad, así que en la orilla puede correrse media celda. Los detalles, en [Qué garantizan las anclas](../../how/anchors/).
+
+Si la ficha se sale del polígono, o la agrandas con `scale`, la garantía ya no vale.
+
+## De dónde sale la forma
+
+El polígono es propio, pero no salió de la nada. Sus vértices se buscaron como un polígono convexo chico que contiene las fichas de la plataforma donde nació el paquete. Está dimensionado para que quepan esas fichas. Lo cuenta entero [De dónde sale el dibujo](../../project/provenance/).
+
+Sigue con [Accesibilidad: nombrar cada loseta](../accessibility/).

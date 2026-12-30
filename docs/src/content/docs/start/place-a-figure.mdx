@@ -1,0 +1,56 @@
+---
+title: Poner una ficha
+description: Pon una ficha sobre una loseta, en el lugar y del tamaño que da la librería.
+sidebar:
+  order: 4
+---
+
+import { Code } from "@astrojs/starlight/components";
+import PlaceAFigure from "../../../examples/place-a-figure.tsx";
+import source from "../../../examples/place-a-figure.tsx?raw";
+import Spots from "../../../components/Spots";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> una ficha en la ciudad de una loseta, sin calcular nada a mano.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={source} lang="tsx" title="place-a-figure.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <PlaceAFigure />
+  </div>
+</div>
+
+La ficha de este ejemplo es un rombo. Puedes dibujar la tuya: basta con que quepa en la caja.
+
+## Pieza por pieza
+
+- **`anchorOf("D", 0, "C2")`** da el punto de apoyo del elemento `C2` en la loseta girada. Si la loseta no tiene ese elemento, da `null`.
+- **`poseOf("C2")`** dice si la ficha va de pie o acostada. Los granjeros, los de campo (`F…`), van acostados.
+- **`figureBox(ancla, pose)`** da la caja `{ x, y, width, height }`, en unidades de la loseta (de 0 a 100). Cabe entera en la loseta.
+- **`TileArt`** dibuja la loseta dentro de tu propio `<svg>`, en 100 × 100 unidades.
+
+## Cada elemento tiene su lugar
+
+Las etiquetas salen de la grilla de la loseta: `C` es ciudad, `R` camino, `F` campo y `M` monasterio. Cada una tiene su ancla, en cada giro.
+
+<figure class="lamina-figura">
+  <Spots id="D" size={200} names="text" label="auto" />
+  <figcaption>Las cuatro anclas de la D: la ciudad, el camino y los dos campos.</figcaption>
+</figure>
+
+Al girar la loseta, pide el ancla del giro nuevo. No gires tú el punto: lo que estorba cambia con el giro.
+
+<figure class="lamina-figura">
+  <div class="lamina-figura-items">
+    {[0, 90, 180, 270].map((turn) => (
+      <div class="lamina-figura-item">
+        <Spots id="D" turn={turn} size={120} />
+        <span class="lamina-figura-nota" aria-hidden="true">{turn}°</span>
+      </div>
+    ))}
+  </div>
+  <figcaption>Las anclas de la D en sus cuatro giros.</figcaption>
+</figure>
+
+Sigue con las [Guías](../../guides/).

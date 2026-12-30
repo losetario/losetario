@@ -1,0 +1,226 @@
+# CI de cada PR y de cada push a main.
+#
+#   check ──── barrido del código, tipos, lint, pruebas, tabla horneada al día,
+#              build, publint, attw
+#   tarball ── npm pack, lista blanca, smoke.mjs en Node 22 y 24, los dos
+#              ejemplos (examples/check.mjs)
+#   docs ───── el sitio: astro check, build, pruebas, axe; sube docs/dist
+#   workflows ─ zizmor sobre estos mismos archivos
+#
+# Reglas de seguridad que cumple todo el archivo:
+# - permissions: {} arriba y cada job pide solo lo que usa (aquí, leer el repo).
+# - Cada acción va fijada por el SHA completo de su commit, con la versión al lado.
+# - Ningún checkout deja credenciales en .git (persist-credentials: false).
+# - Nada de pull_request_target: un PR desde un fork corre sin secretos.
+#
+# LOSETARIO_NOMBRES_PROHIBIDOS sale de una variable del repo (Settings ›
+# Variables), no de este archivo: son nombres que no deben aparecer en el
+# repositorio, y escribirlos aquí los publicaría. Si la variable no existe,
+# los barridos buscan solo lo genérico (rutas, correos, scopes no declarados).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # pnpm sale del campo packageManager del package.json de la raíz.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # src/, tools/, test/ y scripts/ del paquete, con la misma lista que el
+      # tarball. tools/ y las pruebas no viajan a npm, pero aquí se leen igual.
+      - name: Barrido del código
+        env:
+          LOSETARIO_NOMBRES_PROHIBIDOS: ${{ vars.LOSETARIO_NOMBRES_PROHIBIDOS }}
+        run: node packages/tiles/scripts/sweep.mjs
+
+      - name: Tipos
+        run: pnpm --filter losetario typecheck
+
+      - name: Lint
+        run: pnpm --filter losetario lint
+
+      - name: Pruebas
+        run: pnpm --filter losetario test:coverage
+
+      - name: Pruebas de tipos (contra dist)
+        run: pnpm --filter losetario test:types
+
+      # Si alguien cambió el dibujo y no volvió a hornear, la tabla queda
+      # vieja. Se hornea de nuevo y no puede salir ninguna diferencia.
+      - name: Tabla horneada al día
+        run: |
+          pnpm --filter losetario bake
+          git diff --exit-code packages/tiles/src/baked.ts
+
+      - name: Build
+        run: pnpm --filter losetario build
+
+      - name: publint
+        run: pnpm --filter losetario publint
+
+      # attw --pack arma su propio .tgz y al terminar borra el archivo de ese
+      # nombre. Por eso va aquí, en su job, y nunca antes de usar un .tgz.
+      - name: attw
+        run: pnpm --filter losetario attw
+
+  tarball:
+    name: tarball (smoke en Node ${{ matrix.smoke-node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        smoke-node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # El repo se instala y se empaqueta siempre con Node 24 (.nvmrc). Node 22
+      # entra recién abajo, solo para la prueba de humo, que no usa pnpm.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # El mismo npm pack que usa release.yml. Nunca pnpm pack: da otros bytes.
+      - name: Empaquetar
+        run: pnpm --filter losetario pack:tgz
+
+      - name: Ubicar el .tgz
+        id: tgz
+        run: |
+          version="$(node -p 'require("./packages/tiles/package.json").version')"
+          echo "path=$GITHUB_WORKSPACE/packages/tiles/losetario-$version.tgz" >> "$GITHUB_OUTPUT"
+
+      - name: Lista blanca del tarball
+        env:
+          TGZ: ${{ steps.tgz.outputs.path }}
+          LOSETARIO_NOMBRES_PROHIBIDOS: ${{ vars.LOSETARIO_NOMBRES_PROHIBIDOS }}
+        run: node packages/tiles/scripts/tarball.mjs "$TGZ"
+
+      # Los ejemplos instalan el .tgz, no el workspace: es lo más parecido a
+      # quien baja el paquete de npm. Con una vuelta basta (la de Node 24).
+      # check.mjs copia el .tgz a cada ejemplo como losetario.tgz (su
+      # package.json declara "file:./losetario.tgz", un nombre fijo, para que
+      # subir la versión no obligue a tocar los ejemplos), corre examples/node,
+      # construye examples/next y revisa lo que dibujan los dos.
+      - name: Ejemplos contra el .tgz
+        if: matrix.smoke-node == '24'
+        run: node examples/check.mjs
+
+      - name: Node ${{ matrix.smoke-node }} para la prueba de humo
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.smoke-node }}
+          package-manager-cache: false
+
+      - name: Prueba de humo
+        env:
+          TGZ: ${{ steps.tgz.outputs.path }}
+          LOSETARIO_NOMBRES_PROHIBIDOS: ${{ vars.LOSETARIO_NOMBRES_PROHIBIDOS }}
+        run: |
+          node --version
+          node packages/tiles/scripts/smoke.mjs "$TGZ"
+
+  docs:
+    name: docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # El sitio importa «losetario» desde el workspace, que apunta a dist.
+      - name: Build de la librería
+        run: pnpm --filter losetario build
+
+      - name: astro check
+        run: pnpm --filter losetario-docs check
+
+      - name: Build del sitio
+        run: pnpm --filter losetario-docs build
+
+      # Ejemplos, enlaces con la base, contraste, voseo y los .svg de dist.
+      - name: Pruebas del sitio
+        run: pnpm --filter losetario-docs test
+
+      - name: Navegador para axe
+        run: pnpm --filter losetario-docs exec playwright install --with-deps chromium
+
+      - name: Accesibilidad (axe)
+        run: pnpm --filter losetario-docs test:a11y
+
+      - name: Subir el sitio
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sitio
+          path: docs/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  workflows:
+    name: workflows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # zizmor sale de PyPI con versión exacta, no de una acción de terceros.
+      # pipx ya viene en la imagen de ubuntu de GitHub.
+      # El token (solo lectura) le sirve para las revisiones en línea, como
+      # confirmar que cada SHA fijado existe de verdad en su repo.
+      - name: zizmor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pipx install zizmor==1.34.0
+          zizmor --format=github .github/workflows

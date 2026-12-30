@@ -1,0 +1,37 @@
+---
+title: Probar
+description: Elige una loseta, gírala, cambia su detalle, sus casas y su paleta, y copia el JSX que la dibuja.
+sidebar:
+  order: 0
+---
+
+import Playground from "../../../components/play/Playground";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> ver cualquier loseta como la quieres y llevarte el código que la dibuja.</p>
+
+<Playground client:visible />
+
+## Qué hace cada control
+
+- **Loseta:** una de las 24, de la A a la X.
+- **Giro:** en sentido horario (`turn`). El nombre de la loseta cambia con él, porque la ciudad ya no está donde estaba.
+- **Detalle:** completo, mini o micro (`detail`). En tu página, `detailFor(px)` lo elige solo: bajo 72 px va mini y bajo 56 px, micro.
+- **Casas:** el pueblo o la aldea (`houses`). Si no eliges, van las del detalle: la aldea en micro y el pueblo en los otros dos.
+- **Paleta:** los colores de día (`DAY`) o de noche (`NIGHT`).
+
+Todo se maneja con el teclado: <kbd>Tab</kbd> pasa de un control a otro y las flechas mueven la opción dentro de cada grupo.
+
+## El enlace guarda lo que eliges
+
+La dirección de esta página cambia con cada control. Cópiala y quien la abra verá la misma loseta. Por ejemplo, [la R girada, de noche](./?t=R&turn=90&palette=night).
+
+Lo que vale lo de fábrica no se escribe en la dirección. Sin nada, la página abre con la D, sin girar, completa y de día.
+
+## El JSX que copias
+
+Trae sus colores (`cssVariables`), un `uid` y su nombre (`label`). Pegado tal cual en un componente de React, dibuja la misma loseta.
+
+- **El `uid` tiene que ser único en la página.** Si pones dos losetas, dale a cada una el suyo.
+- **La regla `<style>` pinta todas las losetas de la página.** Para mezclar día y noche, mira [Día y noche](../start/day-and-night/).
+
+Sigue con [la Galería](../gallery/), donde cada loseta tiene su ficha.

@@ -1,0 +1,64 @@
+---
+title: The 24 tiles, drawn by code
+description: Losetario draws the 24 base-game tiles in SVG and React, by day and by night, with the exact place for each figure.
+template: splash
+---
+
+import { Code, LinkButton } from "@astrojs/starlight/components";
+import TileStrip from "../../../components/TileStrip";
+import InstallPill from "../../../components/InstallPill.astro";
+import Tile from "../../../components/Tile";
+import Spots from "../../../components/Spots";
+import FirstTile from "../../../../../examples/first-tile.en.tsx";
+import firstTileSource from "../../../../../examples/first-tile.en.tsx?raw";
+import { anchorCount, TILESVG_GZIP_KB } from "../../../lib/numbers";
+
+<p class="lamina-entrada">Crisp SVG at any size. With day, night and the exact place for each figure.</p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> your first tile on screen in five minutes, in colour and with an accessible name.</p>
+
+<TileStrip label="Six tiles joined by a road that runs from west to east" height={224} wide />
+
+<div class="lamina-acciones">
+  <InstallPill lang="en" />
+  <LinkButton href="start/" icon="right-arrow">Get started</LinkButton>
+  <span class="lamina-acciones-mas"><a href="gallery/">See the gallery</a> · <a href="play/">Try it</a></span>
+</div>
+
+<hr class="lamina-borde" />
+
+## The first example
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={firstTileSource} lang="tsx" title="examples/first-tile.en.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <FirstTile />
+    <p class="lamina-figura-nota">What that file draws.</p>
+  </div>
+</div>
+
+This page draws that very file when it is built. There is no separate copy to fall out of date.
+
+<hr class="lamina-borde" />
+
+<div class="lamina-promesas">
+  <div class="lamina-promesa">
+    <div class="lamina-promesa-dibujo"><Tile id="L" size={36} /><span class="lamina-figura-nota" aria-hidden="true">36 px</span></div>
+    <h3>Reads at <span class="lamina-mono">36 px</span></h3>
+    <p>Below 56 px the city turns into a hamlet of a few houses, which still reads on a phone-sized board.</p>
+  </div>
+  <div class="lamina-promesa">
+    <div class="lamina-promesa-dibujo"><Spots id="D" size={80} /></div>
+    <h3>Knows where each figure goes</h3>
+    <p><span class="lamina-mono">{anchorCount()}</span> anchors, one per feature and per turn, each with the box the figure fits in.</p>
+  </div>
+  <div class="lamina-promesa">
+    <div class="lamina-promesa-dibujo"><TileStrip tiles={[{ id: "U", turn: 90 }, { id: "X" }, { id: "U", turn: 90 }]} height={80} /></div>
+    <h3>Weighs <span class="lamina-mono">{TILESVG_GZIP_KB} kB</span></h3>
+    <p>That is what importing <code>TileSvg</code> adds, minified and gzipped, not counting React.</p>
+  </div>
+</div>
+
+Next: [Install](start/).

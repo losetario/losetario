@@ -1,0 +1,21 @@
+---
+// Dónde va cada ficha: la loseta con sus anclas marcadas (Spots), decorativa,
+// y una leyenda que nombra las anclas. Nunca un meeple: un rombo de pie, un
+// disco acostado, dentro de la caja que da figureBox.
+import type { TileId } from "losetario";
+import Spots, { spotLabels } from "../Spots";
+import "./gallery.css";
+
+interface Props {
+  id: TileId;
+}
+
+const { id } = Astro.props;
+const labels = spotLabels(id, 0);
+const word = labels.length === 1 ? "ancla" : "anclas";
+---
+
+<figure class="lamina-figura">
+  <Spots id={id} size={240} names="text" />
+  <figcaption>La {id} con {labels.length === 1 ? "su" : `sus ${labels.length}`} {word} a 0°: {labels.join(", ")}.</figcaption>
+</figure>

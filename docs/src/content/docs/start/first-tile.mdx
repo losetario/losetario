@@ -1,0 +1,48 @@
+---
+title: Tu primera loseta
+description: Dibuja una loseta con color, con su uid y con un nombre que lee el lector de pantalla.
+sidebar:
+  order: 2
+---
+
+import { Code } from "@astrojs/starlight/components";
+import FirstTile from "../../../../../examples/first-tile.tsx";
+import firstTileSource from "../../../../../examples/first-tile.tsx?raw";
+import TurnedTile from "../../../examples/turned-tile.tsx";
+import turnedSource from "../../../examples/turned-tile.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> una loseta en pantalla, con color y con nombre.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={firstTileSource} lang="tsx" title="examples/first-tile.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <FirstTile />
+  </div>
+</div>
+
+Es un componente sin estado ni hooks. Corre igual como Server Component.
+
+## Pieza por pieza
+
+- **`tileById("D")`** trae la loseta D del catálogo. Las letras van de la A a la X.
+- **`uid`** distingue los id internos de esta loseta. Tiene que ser único en la página.
+- **`size`** es el lado en píxeles. Incluye el margen de la sombra.
+- **`label`** le da nombre: el SVG pasa a ser una imagen con `role="img"`. Sin `label`, queda decorativo.
+- **`cssVariables(DAY)`** escribe los colores como variables CSS. Sin ellos, la loseta sale sin color.
+
+## Girarla
+
+`turn` gira la loseta en sentido horario: `0`, `90`, `180` o `270`. El nombre también cambia, porque la ciudad ya no está al norte.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={turnedSource} lang="tsx" title="turned-tile.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <TurnedTile />
+  </div>
+</div>
+
+Sigue con [Día y noche](../day-and-night/).

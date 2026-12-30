@@ -1,0 +1,34 @@
+name: Idea
+description: Propón algo nuevo o un cambio en la API o en la documentación.
+title: "[idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cuéntanos qué necesitas antes de cómo resolverlo. Un cambio en la API pública es una versión mayor: por eso conviene conversarlo primero.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué necesitas
+      description: Qué quieres hacer con el paquete y hoy no puedes, o te cuesta.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cómo lo resolverías
+      description: Opcional. Un ejemplo de cómo se usaría ayuda mucho.
+      render: tsx
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Qué más probaste
+      description: Opcional. Otras formas de lograrlo que ya miraste.
+  - type: checkboxes
+    id: revise
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Busqué en los issues y no encontré una idea igual.
+          required: true

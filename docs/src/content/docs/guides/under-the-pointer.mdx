@@ -1,0 +1,48 @@
+---
+title: Qué hay bajo el puntero
+description: Pasa un punto de la pantalla a unidades de la loseta y pregunta qué hay ahí con labelAt, elementAt y drawnAt.
+sidebar:
+  order: 6
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Probe from "../../../examples/guides/under-the-pointer/probe.tsx";
+import probeSource from "../../../examples/guides/under-the-pointer/probe.tsx?raw";
+import pointerSource from "../../../examples/guides/under-the-pointer/pointer.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> saber qué elemento de la loseta hay bajo un punto, sin calcular la forma tú.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={probeSource} lang="tsx" title="probe.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Probe />
+  </div>
+</div>
+
+Las tres funciones reciben la letra, el giro y un punto en unidades de la loseta, de 0 a 100.
+
+## Tres preguntas distintas
+
+- **`elementAt`** responde con el dibujo: la etiqueta del elemento que se ve ahí. Mira el suelo, así que bajo una torre sigue estando su ciudad.
+- **`drawnAt`** dice qué clase de cosa se ve: `city`, `road`, `field` o `block`. `block` es algo construido encima, como una torre o la iglesia.
+- **`labelAt`** responde con la grilla 5 × 5 con que se cuentan los puntos. Sus celdas son cuadradas.
+
+En los puntos 2 y 3 la grilla y el dibujo no coinciden. La muralla es curva y la celda no. Para responder a un clic, usa `elementAt`.
+
+## Datos raros
+
+Un punto fuera de la loseta responde por el borde más cercano. Con una coordenada que no es un número, o una letra que no es loseta, `elementAt` y `drawnAt` dan `null` y `labelAt` da `""`. Ninguna de las tres lanza.
+
+## Con el puntero de verdad
+
+Esta página no carga JavaScript, así que aquí va el código sin dibujar. Es un componente de cliente:
+
+<Code code={pointerSource} lang="tsx" title="pointer.tsx" />
+
+`tilePoint` hace la cuenta. `TileSvg` usa `viewBox="-4 -4 112 112"`: la loseta ocupa 100 de esas 112 unidades y el resto es la sombra. Por eso se multiplica por 112 y se resta 4.
+
+Si dibujas tu propio tablero con `TileArt`, la cuenta cambia: resta la esquina de la casilla y divide por su lado.
+
+Sigue con [Temas y variables](../themes/).

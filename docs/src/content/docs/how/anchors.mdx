@@ -1,0 +1,70 @@
+---
+title: Qué garantizan las anclas
+description: Lo que se promete de cada ancla, lo que no, y por qué conviene guardar etiquetas y no coordenadas.
+sidebar:
+  order: 2
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Scale from "../../../examples/how/anchors/scale.tsx";
+import scaleSource from "../../../examples/how/anchors/scale.tsx?raw";
+import ScaleTable from "../../../components/how/ScaleTable";
+import Spots from "../../../components/Spots";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> saber qué puedes dar por hecho al poner una ficha, y qué no.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={scaleSource} lang="tsx" title="scale.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Scale />
+  </div>
+</div>
+
+A la izquierda, la caja tal cual. A la derecha, la misma caja 1,6 veces más grande: ya no queda dentro de la ciudad y tapa la muralla.
+
+## La promesa
+
+**Una ficha que cabe en la envolvente, con la caja tal cual, no toca nada construido.** Lo construido son las torres, la puerta, la torre del homenaje, el escudo, la iglesia, el caserío y la granja. La envolvente es la forma que publica [Dibujar tu propia ficha](../../guides/draw-your-figure/).
+
+Las pruebas del paquete revisan cada [ancla](../../project/glossary/), en cada giro:
+
+- La caja cabe entera entre 3 y 97. Nadie tiene que correrla.
+- El centro cae sobre su propio elemento, según el dibujo (`elementAt`).
+- La envolvente no toca ninguna celda construida. El monje es la excepción: va en la puerta de su iglesia.
+- El granjero queda en su pasto y el ladrón sobre su camino.
+- El caballero queda dentro de su ciudad. En las ciudades de un solo lado, que son bajas, pisa su propia muralla.
+- El punto es el mismo en los tres niveles de detalle.
+
+Todo se mide sobre la grilla de media unidad del levantamiento. En la orilla de la ficha puede correrse media celda.
+
+## Cada giro tiene su punto
+
+Las torres, las casas y los árboles quedan siempre derechos. Al girar la loseta, lo que estorba cambia. Por eso hay un punto propio por giro: no gires tú el del giro 0.
+
+<figure class="lamina-figura">
+  <div class="lamina-figura-items">
+    {[0, 90, 180, 270].map((turn) => (
+      <div class="lamina-figura-item">
+        <Spots id="O" turn={turn} size={120} />
+        <span class="lamina-figura-nota" aria-hidden="true">{turn}°</span>
+      </div>
+    ))}
+  </div>
+  <figcaption>Las anclas de la O en sus cuatro giros: el caballero, el ladrón y los dos granjeros cambian de sitio.</figcaption>
+</figure>
+
+## Lo que no se promete
+
+**Las coordenadas.** Un ancla puede moverse en una versión menor, cuando cambia un trazo del dibujo. La etiqueta (`C2`, `R1`, `F3`) no cambia en toda la 1.x.
+
+Guarda etiquetas, nunca coordenadas. Al dibujar, pide el punto con `anchorOf` en ese momento.
+
+**La caja agrandada.** Con `scale`, la caja crece desde su centro y se vuelve a acotar al borde. Deja de estar centrada y puede tapar lo construido. Se cuenta al construir esta página:
+
+<ScaleTable />
+
+Si agrandas la ficha para destacar una jugada, cuenta con que tape parte del dibujo.
+
+Sigue con [Por qué 56 y 72 px](../56-and-72/).

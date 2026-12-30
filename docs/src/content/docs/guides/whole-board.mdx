@@ -1,0 +1,62 @@
+---
+title: Un tablero entero
+description: Dibuja muchas losetas en un solo SVG, con el detalle que pide su tamaño y un uid distinto por casilla.
+sidebar:
+  order: 4
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Board from "../../../examples/guides/whole-board/board.tsx";
+import boardSource from "../../../examples/guides/whole-board/board.tsx?raw";
+import MarkupWeight from "../../../components/guides/MarkupWeight";
+import { MINI_BELOW_PX, MICRO_BELOW_PX } from "losetario";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> un tablero de varias losetas en un solo <code>&lt;svg&gt;</code>, liviano y sin ids repetidos.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={boardSource} lang="tsx" title="board.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Board />
+  </div>
+</div>
+
+## `TileArt` y no `TileSvg`
+
+`TileSvg` trae su propio `<svg>`. En un tablero conviene uno solo: `TileArt` dibuja la loseta en 100 × 100 unidades dentro del tuyo. Cada casilla se corre con `translate`.
+
+## El detalle según el tamaño
+
+`TileArt` dibuja todo el detalle si no le dices otra cosa. En un tablero, pásale `detail={detailFor(px)}`. Ese `px` es el lado con que la casilla se **ve** en pantalla.
+
+- Bajo <span class="lamina-mono">{MICRO_BELOW_PX} px</span> va `micro`.
+- Bajo <span class="lamina-mono">{MINI_BELOW_PX} px</span> va `mini`.
+- Desde ahí va `full`.
+
+Si el CSS achica el tablero después, pasa el tamaño final. Pedir `mini` y verlo a 36 px deja un tejido de techos. Por qué esos cortes, en [Por qué 56 y 72 px](../../how/56-and-72/).
+
+## Un `uid` por casilla
+
+Cada loseta nombra sus recortes con su `uid`. Dos casillas con el mismo `uid` salen recortadas una con la forma de la otra. Sácalo de la posición: `mesa-${x}-${y}` no se repite.
+
+Si después lees esos ids desde afuera, pasa el uid por `tileUid`. Es la misma limpieza que usa el dibujo:
+
+```ts
+import { tileUid } from "losetario";
+
+// El recorte del campo F3 de la casilla (2, 1), si lo pintaste con tints
+const id = `bt-${tileUid("mesa-2-1")}-F3`;
+```
+
+Más detalle en [Ids sin choques](../../how/ids/).
+
+## Cuánto pesa
+
+Las 24 losetas en sus cuatro giros, como un solo SVG. Se mide al construir esta página:
+
+<MarkupWeight />
+
+Con el detalle justo, un tablero pesa bastante menos. Es la razón para no dejar `full` en un tablero chico.
+
+Sigue con [Pintar campos](../paint-fields/).

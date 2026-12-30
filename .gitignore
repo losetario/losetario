@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tgz
+*.tsbuildinfo
+.eslintcache
+coverage/
+.DS_Store
+
+# prepack los copia desde la raíz justo antes de empaquetar: el original vive allá
+packages/tiles/README.md
+packages/tiles/LICENSE
+packages/tiles/NOTICE.md

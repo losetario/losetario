@@ -1,0 +1,64 @@
+---
+# Generado por scripts/gallery.mjs desde BASE_TILES. No lo edites a mano:
+# corre `pnpm --filter losetario-docs gallery`.
+title: "Loseta U"
+description: "Camino de norte a sur. 8 en el juego base."
+sidebar:
+  order: 21
+# Las flechas a la loseta anterior y a la siguiente van en el cuerpo
+# (SheetNav): sin la paginación de Starlight, que las repetiría.
+prev: false
+next: false
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileSheet from "../../../components/gallery/TileSheet.astro";
+import SpotsFigure from "../../../components/gallery/SpotsFigure.astro";
+import GridFigure from "../../../components/gallery/GridFigure.astro";
+import AnchorTable from "../../../components/gallery/AnchorTable";
+import Downloads from "../../../components/gallery/Downloads.astro";
+import PlayLink from "../../../components/gallery/PlayLink.astro";
+import SheetNav from "../../../components/gallery/SheetNav.astro";
+import { jsxFor } from "../../../components/gallery/gallery";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> conocer la loseta U por dentro: sus giros, sus detalles y dónde va cada ficha.</p>
+
+<TileSheet id="U" />
+
+## Dónde va cada ficha
+
+<SpotsFigure id="U" />
+
+Cada marca está en un [ancla](../../project/glossary/#ancla), el punto que da `anchorOf`. El rombo es una ficha de pie; el disco, una acostada en un campo. Los dos caben en la caja de `figureBox`.
+
+## La grilla 5×5
+
+<GridFigure id="U" />
+
+Con esta grilla se cuentan los puntos: es la que da `layoutOf`. No calza del todo con el dibujo, porque las formas del dibujo son curvas y la grilla es cuadrada. Para saber qué se ve en un punto, usa `elementAt`.
+
+La tabla de celdas viene de Carcassonne Lab, también bajo GPL-3.0-only. Los créditos están en [Licencia y créditos](../../project/license/).
+
+## Tabla de anclas
+
+<AnchorTable id="U" />
+
+Son las anclas sin girar. En otro giro, pídela de nuevo: `anchorOf("U", 90, "F3")`. El punto cambia con el giro, porque lo que estorba también cambia.
+
+## Descargar y probar
+
+<Downloads id="U" />
+
+Los dos traen los colores escritos y `xmlns`: abren solos, sin hoja de estilos.
+
+<PlayLink id="U" />
+
+## El JSX de esta loseta
+
+<Code code={jsxFor("U")} lang="tsx" title="loseta-u.tsx" />
+
+Lleva sus colores y su nombre. Si pones dos losetas en la misma página, dale a cada una su propio `uid`.
+
+<SheetNav id="U" />
+
+Sigue con [Poner una ficha](../../start/place-a-figure/) o vuelve a la [Galería](../).

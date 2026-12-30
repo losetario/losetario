@@ -1,0 +1,158 @@
+---
+title: Dónde va cada ficha
+description: "losetario/spots: el ancla de cada elemento, la caja de la ficha y qué hay dibujado en cada punto."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Spots from "../../../components/Spots";
+import { show } from "../../../components/reference/show";
+import anchorData from "../../../examples/reference/spots-anchor.ts";
+import anchorSource from "../../../examples/reference/spots-anchor.ts?raw";
+import pointData from "../../../examples/reference/spots-point.ts";
+import pointSource from "../../../examples/reference/spots-point.ts?raw";
+import deprecatedData from "../../../examples/reference/spots-deprecated.ts";
+import deprecatedSource from "../../../examples/reference/spots-deprecated.ts?raw";
+import Shape from "../../../examples/reference/spots-shape.tsx";
+import shapeSource from "../../../examples/reference/spots-shape.tsx?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/spots"'}</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> poner una ficha en su lugar y saber qué hay bajo un punto de la loseta.</p>
+
+<Code code={anchorSource} lang="ts" title="spots-anchor.ts" />
+<Code code={show(anchorData)} lang="js" title="Lo que devuelve" />
+
+Esta entrada no dibuja ni importa React. Dice dónde va una ficha; la ficha la dibujas tú.
+
+<figure class="lamina-figura">
+  <Spots id="D" size={200} names="text" label="auto" />
+  <figcaption>Las anclas de la D. Cada figura llena la caja que da <code>figureBox</code>: un rombo de pie, un disco acostado.</figcaption>
+</figure>
+
+## El ancla de un elemento
+
+`anchorOf(id, turn, label)` y `Anchor`
+
+```ts title="dist/spots.d.ts"
+export type Anchor = {
+  cx: number;
+  cy: number;
+  r: number;
+};
+export declare function anchorOf(id: TileId, turn: Turn, label: string): Anchor | null;
+```
+
+El [ancla](../../project/glossary/) del elemento `label` en la loseta **ya girada**: su centro `cx, cy` en unidades de la loseta (de 0 a 100) y su [holgura](../../project/glossary/) `r`.
+
+- **`r` no es un radio.** Es la holgura de la que sale el tamaño de la ficha. No dibujes un círculo con ella: pásala a `figureBox`.
+- **Hay un ancla propia por giro.** Las torres y los árboles quedan siempre derechos, así que lo que estorba cambia al girar. No gires tú el punto del giro 0.
+- **No lanza.** Una loseta que no existe o una etiqueta que no es suya dan `null`.
+
+De un ancla se promete lo que garantiza, no sus coordenadas. Una ficha dibujada en su caja cabe en la loseta y no tapa nada construido. Las coordenadas pueden moverse en una versión menor. Guarda la etiqueta, nunca el punto.
+
+## La caja de la ficha
+
+`figureBox(anchor, pose, scale?)` y `poseOf(label)`
+
+```ts title="dist/meeple.d.ts"
+export type FigurePose = "standing" | "lying";
+export declare const poseOf: (label: string) => FigurePose;
+export declare function figureBox(anchor: Anchor, pose: FigurePose, scale?: number): {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+```
+
+`poseOf` dice si la ficha va de pie o acostada: las de campo (`F…`) van acostadas y las demás de pie.
+
+`figureBox` da la caja donde se dibuja la ficha: centrada en el ancla y nunca a menos de 3 unidades del borde. Dibuja tu ficha llenando esa caja, sin escalas propias. La guía [Dibujar tu propia ficha](../../guides/draw-your-figure/) cuenta qué forma cabe adentro.
+
+`scale` agranda la ficha desde el centro y la vuelve a acotar al borde. Con `scale` mayor que 1 la garantía no vale: la ficha agrandada puede tapar parte del dibujo.
+
+## El tamaño de la ficha
+
+`figureSize(r, pose)`, `figureSpan(size, pose)`, `holdFor(size, pose)` y `FIGURE_SIZE`
+
+```ts title="dist/meeple.d.ts"
+export declare const FIGURE_SIZE: {
+  readonly min: 26;
+  readonly max: 34;
+};
+export declare function figureSize(r: number, pose: FigurePose): number;
+export declare const holdFor: (size: number, pose: FigurePose) => number;
+export declare const figureSpan: (size: number, pose: FigurePose) => readonly [width: number, height: number];
+```
+
+- **`figureSize`** da el tamaño de la ficha para una holgura: su alto si va de pie. Queda entre `FIGURE_SIZE.min` y `FIGURE_SIZE.max`, 26 y 34 unidades.
+- **`figureSpan`** da el ancho y el alto de la caja para un tamaño. De pie, la proporción es 76:96; acostada, cuadrada. Esa proporción es contrato en toda la 1.x.
+- **`holdFor`** hace la cuenta al revés: la holgura que da justo ese tamaño.
+
+Casi nunca hacen falta: `figureBox` ya las usa. Sirven si dibujas fichas fuera de una loseta, como una leyenda.
+
+## Qué hay en un punto
+
+`labelAt`, `elementAt`, `drawnAt` y `Cls`
+
+```ts title="dist/spots.d.ts"
+export declare function labelAt(id: TileId, turn: Turn, cx: number, cy: number): string;
+```
+
+```ts title="dist/drawn.d.ts"
+export type Cls = "city" | "road" | "field" | "block";
+export declare function drawnAt(id: TileId, anyTurn: Turn, anyX: number, anyY: number): Cls | null;
+export declare function elementAt(id: TileId, turn: Turn, x: number, y: number): string | null;
+```
+
+<Code code={pointSource} lang="ts" title="spots-point.ts" />
+<Code code={show(pointData)} lang="js" title="Lo que devuelve" />
+
+Las tres reciben un punto de la loseta girada, en unidades de 0 a 100. Sirven para saber qué hay bajo el puntero.
+
+- **`elementAt`** da la etiqueta del elemento **dibujado** en ese punto, mirando el suelo: bajo una torre sigue estando su ciudad. Da `null` donde no hay elemento con etiqueta.
+- **`drawnAt`** da qué se ve: `"city"`, `"road"`, `"field"` o `"block"`, que es algo construido encima (una torre, la iglesia, el escudo). La muralla no es una clase: responde la ciudad o el campo que tiene debajo.
+- **`labelAt`** lee la grilla de 5 × 5 de `layoutOf`, no el dibujo. Cerca de una muralla curva puede no coincidir con `elementAt`.
+
+Un punto fuera de la loseta responde por el borde más cercano. Con una coordenada que no es un número, o una loseta que no existe, `elementAt` y `drawnAt` dan `null` y `labelAt` da `""`. Ninguna lanza. La guía [Qué hay bajo el puntero](../../guides/under-the-pointer/) lo usa en un tablero.
+
+## La silueta de un elemento
+
+`shapeOf(id, label)`
+
+```ts title="dist/drawn.d.ts"
+export declare function shapeOf(id: TileId, label: string): string | null;
+```
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={shapeSource} lang="tsx" title="spots-shape.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Shape />
+  </div>
+</div>
+
+La forma del elemento `label` en la loseta **sin girar**, como trazo SVG. Sale en filas de celdas de 2 × 2 unidades, siempre con la forma `M{x} {y}h{ancho}v2h-{ancho}z`. Da `null` si la loseta no tiene ese elemento. Cada camino de un cruce tiene su propia silueta.
+
+## Los nombres viejos
+
+`meepleBox`, `meepleSize`, `meepleSpan`, `MEEPLE_SIZE` y `MeeplePose`
+
+```ts title="dist/meeple.d.ts"
+export type MeeplePose = FigurePose;
+export declare const MEEPLE_SIZE: {
+  readonly min: 26;
+  readonly max: 34;
+};
+export declare const meepleSize: typeof figureSize;
+export declare const meepleSpan: (size: number, pose: FigurePose) => readonly [width: number, height: number];
+export declare const meepleBox: typeof figureBox;
+```
+
+<Code code={deprecatedSource} lang="ts" title="spots-deprecated.ts" />
+<Code code={show(deprecatedData)} lang="js" title="Lo que devuelve" />
+
+Son alias de los nombres `figure*`: el mismo valor, no una copia. Están marcados como obsoletos (`@deprecated`), así que tu editor los tacha. Siguen vivos en toda la 1.x. Cámbialos por `figureBox`, `figureSize`, `figureSpan`, `FIGURE_SIZE` y `FigurePose` cuando puedas.
+
+Sigue con [El contorno de cada campo](../fields/).

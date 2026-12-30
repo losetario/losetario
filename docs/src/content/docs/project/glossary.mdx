@@ -1,0 +1,83 @@
+---
+title: Glosario
+description: Las palabras del sitio en español y en inglés, con el nombre que tienen en el código.
+---
+
+import "../../../components/project/project.css";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> saber qué quiere decir cada palabra del sitio y cómo se llama en el código.</p>
+
+Cada término va en español, después en inglés y al final con su nombre en el código. Para enlazar uno, usa su ancla: `glossary/#ancla`.
+
+<dl class="lamina-glosario">
+  <dt id="loseta">Loseta · <span lang="en">tile</span></dt>
+  <dd>Una pieza cuadrada del juego. El paquete dibuja los 24 tipos del juego base, de la A a la X: 72 losetas contando las copias. `BASE_TILES`, `tileById`.</dd>
+
+  <dt id="giro">Giro · <span lang="en">turn</span></dt>
+  <dd>Cuánto se gira la loseta, en sentido horario: 0, 90, 180 o 270 grados. `turn`, `TURNS`.</dd>
+
+  <dt id="lado">Lado · <span lang="en">edge</span></dt>
+  <dd>Lo que toca cada borde de la loseta: ciudad, camino o campo. Van en orden norte, este, sur y oeste. `edges`, `rotateEdges`.</dd>
+
+  <dt id="ciudad">Ciudad · <span lang="en">city</span></dt>
+  <dd>La parte amurallada de una loseta. Sus etiquetas empiezan con C.</dd>
+
+  <dt id="camino">Camino · <span lang="en">road</span></dt>
+  <dd>Las rutas de la loseta. Sus etiquetas empiezan con R.</dd>
+
+  <dt id="campo">Campo · <span lang="en">field</span></dt>
+  <dd>El pasto de la loseta, partido por caminos y ciudades. Sus etiquetas empiezan con F. `fieldPath` da el trazo de cada uno.</dd>
+
+  <dt id="monasterio">Monasterio · <span lang="en">monastery</span></dt>
+  <dd>El edificio del centro de algunas losetas. Su etiqueta es M1. `monastery`.</dd>
+
+  <dt id="cruce">Cruce · <span lang="en">crossroads</span></dt>
+  <dd>El centro donde se juntan tres o cuatro caminos. Su etiqueta es X0 y no tiene ancla.</dd>
+
+  <dt id="escudo">Escudo · <span lang="en">shield</span></dt>
+  <dd>La marca que llevan algunas ciudades. `hasShield`.</dd>
+
+  <dt id="etiqueta">Etiqueta · <span lang="en">label</span></dt>
+  <dd>El nombre de cada elemento de la loseta: C1, R2, F3, M1, X0. Es lo que conviene guardar, nunca las coordenadas. `labelAt`.</dd>
+
+  <dt id="grilla">Grilla · <span lang="en">layout</span></dt>
+  <dd>La cuadrícula de 5 × 5 celdas que dice qué elemento hay en cada parte de la loseta. Sirve para contar puntos; cerca de los bordes no calza con el dibujo. `layoutOf`.</dd>
+
+  <dt id="ancla">Ancla · <span lang="en">anchor</span></dt>
+  <dd>El punto donde se apoya una ficha sobre un elemento, ya en el giro de la loseta. Trae su centro y su holgura. `anchorOf`.</dd>
+
+  <dt id="holgura">Holgura · <span lang="en">clearance</span></dt>
+  <dd>Cuánto espacio libre hay alrededor de un ancla. De ella sale el tamaño de la ficha. Es la `r` del ancla; `figureSize`, `holdFor`.</dd>
+
+  <dt id="ficha">Ficha · <span lang="en">figure</span></dt>
+  <dd>Lo que pones sobre la loseta. La librería no la dibuja: te dice dónde cabe y de qué tamaño. Las fichas de este sitio son un rombo o un disco.</dd>
+
+  <dt id="caja">Caja de la ficha · <span lang="en">figure box</span></dt>
+  <dd>El rectángulo donde se dibuja una ficha: 76 de ancho por 96 de alto si va de pie, cuadrado si va acostada. `figureBox`, `figureSpan`.</dd>
+
+  <dt id="pose">De pie, acostada · <span lang="en">standing, lying</span></dt>
+  <dd>Cómo va la ficha. En un campo, acostada; en lo demás, de pie. `poseOf`.</dd>
+
+  <dt id="tinte">Tinte · <span lang="en">tint</span></dt>
+  <dd>El color con que se pinta un campo, por ejemplo el de un jugador. `tints`, `FieldTint`.</dd>
+
+  <dt id="detalle">Detalle · <span lang="en">detail</span></dt>
+  <dd>Cuánto trazo fino lleva el dibujo: completo, mini o micro (`full`, `mini`, `micro`). `detailFor(px)` lo elige según el tamaño.</dd>
+
+  <dt id="pueblo">Pueblo · <span lang="en">town</span></dt>
+  <dd>La ciudad llena de casas. Es lo que lleva el detalle completo y el mini. `houses="town"`.</dd>
+
+  <dt id="aldea">Aldea · <span lang="en">village</span></dt>
+  <dd>Pocas casas, más grandes. Es lo que lleva el detalle micro. `houses="village"`.</dd>
+
+  <dt id="paleta">Paleta · <span lang="en">palette</span></dt>
+  <dd>Los colores de la loseta, de día o de noche. Viajan como variables CSS `--tg-*`. `DAY`, `NIGHT`, `cssVariables`, `inlineColors`.</dd>
+
+  <dt id="reverso">Reverso · <span lang="en">back</span></dt>
+  <dd>La cara de atrás de la loseta. `TileBack`.</dd>
+
+  <dt id="uid">Uid · <span lang="en">uid</span></dt>
+  <dd>Lo que distingue los id internos de una loseta de los de otra. Tiene que ser único en la página. `uid`, `tileUid`.</dd>
+</dl>
+
+Sigue con [Probar](../../play/), y mira cada palabra en una loseta de verdad.

@@ -1,0 +1,45 @@
+---
+title: Día y noche
+description: Cambia los colores de las losetas con el tema de tu sitio, sin volver a dibujarlas.
+sidebar:
+  order: 3
+---
+
+import { Code } from "@astrojs/starlight/components";
+import DayAndNight from "../../../examples/day-and-night.tsx";
+import source from "../../../examples/day-and-night.tsx?raw";
+import TileFigure from "../../../components/TileFigure";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> que tus losetas pasen de día a noche junto con tu sitio.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={source} lang="tsx" title="day-and-night.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <DayAndNight />
+  </div>
+</div>
+
+Cambia el tema de esta página con el selector de arriba. La loseta cambia con él.
+
+## Cómo funciona
+
+El dibujo no trae colores fijos: usa variables CSS como `--tg-grass` o `--tg-city`. Cada tema las define sobre la clase `tile-glyph`, que llevan todas las losetas.
+
+- **`DAY`** y **`NIGHT`** son las dos paletas.
+- **`cssVariables(paleta)`** las vuelve texto CSS, listo para una regla.
+
+Así el mismo SVG sirve para los dos temas. No hay que dibujarlo dos veces.
+
+<TileFigure
+  caption="La R de día y de noche, con la misma marca."
+  items={[
+    { id: "R", theme: "day", note: "DAY" },
+    { id: "R", theme: "night", note: "NIGHT" },
+  ]}
+/>
+
+Si el SVG va donde no hay hoja de estilos, como un correo o un `<img>`, los colores se escriben adentro con `inlineColors`. Eso lo cuenta la guía [SVG como texto](../../guides/svg-as-text/).
+
+Sigue con [Poner una ficha](../place-a-figure/).

@@ -1,0 +1,176 @@
+---
+title: Componente de la loseta
+description: "losetario/TileArt: TileArt, TileSvg, detailFor y los tipos del dibujo."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../components/TileFigure";
+import { show } from "../../../components/reference/show";
+import Board from "../../../examples/reference/tileart-board.tsx";
+import boardSource from "../../../examples/reference/tileart-board.tsx?raw";
+import Village from "../../../examples/reference/tilesvg-village.tsx";
+import villageSource from "../../../examples/reference/tilesvg-village.tsx?raw";
+import Tints from "../../../examples/reference/tileart-tints.tsx";
+import tintsSource from "../../../examples/reference/tileart-tints.tsx?raw";
+import detailData from "../../../examples/reference/detail-for.ts";
+import detailSource from "../../../examples/reference/detail-for.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/TileArt"'}</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> dibujar losetas sueltas o dentro de tu propio SVG, con el detalle justo.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={boardSource} lang="tsx" title="tileart-board.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Board />
+  </div>
+</div>
+
+Esta entrada dibuja. Trae dos componentes, `TileArt` y `TileSvg`, y la regla que elige el detalle según el tamaño, `detailFor`. Los dos componentes necesitan React 19.
+
+## La loseta dentro de tu SVG
+
+`TileArt`
+
+```ts title="dist/TileArt.d.ts"
+type TileArtProps = {
+  t: BaseTile;
+  turn?: Turn;
+  uid: string;
+  tints?: readonly FieldTint[];
+  detail?: TileDetail;
+  houses?: TileHouses;
+};
+export declare function TileArt({ t, turn: anyTurn, uid, tints, detail, houses: homes }: TileArtProps): import("react/jsx-runtime").JSX.Element;
+```
+
+Dibuja la loseta en un `<g>`, en 100 × 100 unidades, para ponerla dentro de un `<svg>` tuyo: un tablero, una lámina, una jugada.
+
+- **`t`** es un objeto de `BASE_TILES`, tal cual. Pídelo con `tileById`: no armes copias.
+- **`turn`** gira en sentido horario. Acepta cualquier número y lo lleva a 0, 90, 180 o 270.
+- **`uid`** tiene que ser único en la página. Con dos iguales, una loseta se recorta con la forma de la otra ([la demostración](../troubleshooting/)).
+- **`detail`** vale `"full"` si no lo pasas. En un tablero, pásale `detailFor(px)`.
+- **`tints`** pinta campos enteros. `TileSvg` no lo tiene: para pintar, usa `TileArt`.
+
+Lo que conviene saber:
+
+- No usa hooks ni estado. Corre como Server Component y se puede pasar a texto con `renderToStaticMarkup`.
+- La sombra del canto se sale 3 unidades a la derecha y 4 hacia abajo. Deja ese aire en tu `viewBox`.
+- No trae colores. Usa las variables `--tg-*`, que tiene que definir algún elemento que la contenga.
+- No lleva nombre accesible. Ponlo tú en tu `<svg>`, con `role="img"` y `aria-label`.
+
+## Una loseta suelta
+
+`TileSvg`
+
+```ts title="dist/TileArt.d.ts"
+export declare function TileSvg({ t, turn, size, uid, label, detail, houses }: {
+  t: BaseTile;
+  turn?: Turn;
+  size?: number;
+  uid: string;
+  label?: string;
+  detail?: TileDetail;
+  houses?: TileHouses;
+}): import("react/jsx-runtime").JSX.Element;
+```
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={villageSource} lang="tsx" title="tilesvg-village.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Village />
+  </div>
+</div>
+
+Un `<svg>` propio con un `TileArt` adentro, listo para poner en la página.
+
+- **`size`** es el lado en píxeles, 96 si no lo pasas. Incluye el margen de la sombra: la loseta se ve de `size × 100 / 112`.
+- **`label`** le da nombre: el SVG lleva `role="img"` y `aria-label`. Sin `label`, o con uno vacío, queda decorativo, con `aria-hidden="true"`.
+- **`detail`**, si no lo pasas, sale de `detailFor(size)`.
+- Su `viewBox` es siempre `-4 -4 112 112` y su clase es `tile-glyph`. Esa clase es el gancho para poner los colores.
+
+## Cuánto detalle conviene
+
+`detailFor(px)`, `MINI_BELOW_PX` y `MICRO_BELOW_PX`
+
+```ts title="dist/TileArt.d.ts"
+export declare const MINI_BELOW_PX = 72;
+export declare const MICRO_BELOW_PX = 56;
+export declare const detailFor: (px: number) => TileDetail;
+```
+
+<Code code={detailSource} lang="ts" title="detail-for.ts" />
+<Code code={show(detailData)} lang="js" title="Lo que devuelve" />
+
+Bajo 72 px, el trazo fino mide un píxel o menos: no se ve y solo pesa. Bajo 56 px, las casas del pueblo se pegan y la ficha se pierde entre ellas. Ahí va la aldea.
+
+`px` es el lado con que la loseta se **ve**. Si el tablero se dibuja grande y después el CSS lo achica, pasa el tamaño final.
+
+<TileFigure
+  caption="La L en sus tres niveles de detalle, dibujada a 160 px para que se note la diferencia."
+  size={160}
+  items={[
+    { id: "L", detail: "full", note: "full" },
+    { id: "L", detail: "mini", note: "mini" },
+    { id: "L", detail: "micro", note: "micro" },
+  ]}
+/>
+
+## Los tipos
+
+`TileDetail`
+
+```ts title="dist/TileArt.d.ts"
+export type TileDetail = "full" | "mini" | "micro";
+```
+
+- **`"full"`**: la loseta completa, para verla grande.
+- **`"mini"`**: la misma composición sin lo que en chico no se ve (manchas, matas, almenas, sombras y brillos).
+- **`"micro"`**: la mini con la ciudad simplificada: una aldea de pocas casas que deja un claro para la ficha.
+
+Las [anclas](../../project/glossary/) son las mismas en los tres detalles.
+
+`TileHouses`
+
+```ts title="dist/TileArt.d.ts"
+export type TileHouses = "town" | "village";
+```
+
+Pide las casas aparte del detalle: `"town"` es el pueblo lleno de casas, `"village"` la aldea. Sin `houses`, mandan las que elige el detalle.
+
+| | `houses="town"` | `houses="village"` |
+| --- | --- | --- |
+| `detail="full"` | full | el detalle fino con la aldea |
+| `detail="mini"` | mini | igual a micro |
+| `detail="micro"` | igual a mini | micro |
+
+La casilla de arriba a la derecha es la única que el detalle solo no da. Sirve para una mesa impresa, donde la loseta mide poco pero el papel aguanta el trazo fino.
+
+`FieldTint`
+
+```ts title="dist/TileArt.d.ts"
+export type FieldTint = {
+  label: string;
+  fill: string;
+  play?: boolean;
+};
+```
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={tintsSource} lang="tsx" title="tileart-tints.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Tints />
+  </div>
+</div>
+
+Un campo pintado entero, para `tints`. `label` es la etiqueta del campo (`F2`, `F3`…), la misma en los cuatro giros. `play` marca el de la jugada: sale como `data-play="1"` para quien lee el SVG como texto.
+
+Un campo que la loseta no tiene no se pinta y no lanza. Si un campo viene dos veces, gana el primero.
+
+Sigue con [El reverso de la loseta](../tileback/).

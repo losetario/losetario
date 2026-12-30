@@ -1,0 +1,19 @@
+---
+// Los dos .svg de la loseta, para descargar. Los dibuja en el build
+// src/pages/gallery/[tile]/[name].svg.ts, con los colores escritos y xmlns.
+// El enlace pasa por la base del sitio: funciona igual desde /en/gallery/.
+import type { TileId } from "losetario";
+import { downloadHref, downloadName } from "./gallery";
+import "./gallery.css";
+
+interface Props {
+  id: TileId;
+}
+
+const { id } = Astro.props;
+---
+
+<ul class="galeria-descargas">
+  <li><a href={downloadHref(id, "day")} download={`${downloadName(id, "day")}.svg`}>Descargar el .svg de día</a> <span class="lamina-mono">{downloadName(id, "day")}.svg</span></li>
+  <li><a href={downloadHref(id, "night")} download={`${downloadName(id, "night")}.svg`}>Descargar el .svg de noche</a> <span class="lamina-mono">{downloadName(id, "night")}.svg</span></li>
+</ul>

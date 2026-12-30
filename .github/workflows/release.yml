@@ -1,0 +1,201 @@
+# Publicación del paquete en npm.
+#
+#   etiqueta v* ──► build ──► attest ──► publish (npm stage publish, queda en espera)
+#   a mano       ──► build ──► attest      (nunca publish: sirve para ensayar)
+#
+#   build    arma el .tgz una sola vez y calcula su integridad
+#   attest   procedencia del .tgz; solo si el repo es público
+#   publish  baja ese mismo .tgz y lo deja en etapa en npm; tú lo apruebas con 2FA
+#
+# Sin caché de dependencias en ningún job: lo que se publica no puede depender
+# de algo que dejó otra corrida. Y id-token: write solo en attest y publish.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions: {}
+
+# Dos releases del mismo ref nunca corren a la vez, y ninguna se cancela a medias.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+      filename: ${{ steps.pack.outputs.filename }}
+      integrity: ${{ steps.pack.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Con fetch-depth: 0, el checkout ya trae todas las ramas (origin/main
+      # incluida) y las etiquetas. Si origin/main no estuviera, rev-parse falla
+      # aquí con un mensaje claro, antes de comparar nada.
+      - name: El commit tiene que estar en main
+        run: |
+          git rev-parse --verify --quiet origin/main > /dev/null \
+            || { echo "::error::No está origin/main: el checkout no trajo la rama."; exit 1; }
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::El commit $GITHUB_SHA no está en main. Solo se publica lo que ya está en main."
+            exit 1
+          fi
+
+      - name: Con etiqueta, la versión tiene que calzar
+        if: github.ref_type == 'tag'
+        run: |
+          version="$(node -p 'require("./packages/tiles/package.json").version')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::La etiqueta es $GITHUB_REF_NAME, pero package.json dice $version."
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      # Solo el paquete y lo que necesita: el sitio (docs/) y sus dependencias
+      # no entran al job que arma lo que se publica.
+      - run: pnpm install --frozen-lockfile --filter "losetario..."
+
+      - name: Pruebas
+        run: pnpm --filter losetario test
+
+      - name: Build
+        run: pnpm --filter losetario build
+
+      # npm pack, nunca pnpm pack (da otros bytes). La integridad se calcula
+      # sobre este mismo archivo y se compara con la que informa npm.
+      - name: Empaquetar
+        id: pack
+        working-directory: packages/tiles
+        run: |
+          npm pack --json > pack.json
+          filename="$(jq -r '.[0].filename' pack.json)"
+          version="$(jq -r '.[0].version' pack.json)"
+          npm_integrity="$(jq -r '.[0].integrity' pack.json)"
+          integrity="sha512-$(openssl dgst -sha512 -binary "$filename" | openssl base64 -A)"
+          if [ "$integrity" != "$npm_integrity" ]; then
+            echo "::error::La integridad calculada ($integrity) no es la que informa npm ($npm_integrity)."
+            exit 1
+          fi
+          echo "$integrity  $filename" > integrity.txt
+          {
+            echo "filename=$filename"
+            echo "version=$version"
+            echo "integrity=$integrity"
+          } >> "$GITHUB_OUTPUT"
+          echo "$filename: $integrity" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Lista blanca del tarball
+        env:
+          FILENAME: ${{ steps.pack.outputs.filename }}
+          LOSETARIO_NOMBRES_PROHIBIDOS: ${{ vars.LOSETARIO_NOMBRES_PROHIBIDOS }}
+        run: node packages/tiles/scripts/tarball.mjs "packages/tiles/$FILENAME"
+
+      - name: Subir el .tgz y su integridad
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paquete
+          path: |
+            packages/tiles/${{ steps.pack.outputs.filename }}
+            packages/tiles/integrity.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  attest:
+    name: attest
+    needs: build
+    # En un repo privado del plan Free las atestaciones no existen.
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write # firmar la procedencia con la identidad OIDC del job
+      attestations: write # guardar la atestación en el repo
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paquete
+          path: paquete
+
+      - name: Revisar la integridad
+        working-directory: paquete
+        env:
+          FILENAME: ${{ needs.build.outputs.filename }}
+          EXPECTED: ${{ needs.build.outputs.integrity }}
+        run: |
+          actual="sha512-$(openssl dgst -sha512 -binary "$FILENAME" | openssl base64 -A)"
+          [ "$actual" = "$EXPECTED" ] || { echo "::error::El .tgz no es el que armó build."; exit 1; }
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: paquete/${{ needs.build.outputs.filename }}
+
+  publish:
+    name: publish
+    needs: [build, attest]
+    # Solo con etiqueta v*. Lanzado a mano (workflow_dispatch) nunca publica.
+    if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      id-token: write # publicación confiable en npm, sin tokens guardados
+    steps:
+      # Sin checkout y sin instalar dependencias: solo el .tgz que armó build.
+      # Node 24.23.0 fijo: trae npm 11.21, que entiende «npm stage»; no se hace
+      # npm i -g. Igual se revisa la versión de npm antes de publicar.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.23.0"
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paquete
+          path: paquete
+
+      - name: Revisar la integridad
+        working-directory: paquete
+        env:
+          FILENAME: ${{ needs.build.outputs.filename }}
+          EXPECTED: ${{ needs.build.outputs.integrity }}
+        run: |
+          actual="sha512-$(openssl dgst -sha512 -binary "$FILENAME" | openssl base64 -A)"
+          [ "$actual" = "$EXPECTED" ] || { echo "::error::El .tgz no es el que armó build."; exit 1; }
+
+      # Publicación confiable (OIDC), sin tokens. Queda en etapa: tú bajas esa
+      # etapa, comparas su hash con el de build y recién ahí apruebas con 2FA.
+      # Una versión con guion (1.0.0-rc.1) va a la etiqueta next, no a latest.
+      - name: npm stage publish
+        working-directory: paquete
+        env:
+          FILENAME: ${{ needs.build.outputs.filename }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          npm_version="$(npm --version)"
+          echo "npm $npm_version"
+          major="${npm_version%%.*}"
+          minor="${npm_version#*.}"; minor="${minor%%.*}"
+          if [ "$major" -lt 11 ] || { [ "$major" -eq 11 ] && [ "$minor" -lt 21 ]; }; then
+            echo "::error::npm $npm_version no trae «npm stage publish»: hace falta 11.21 o más nuevo."
+            exit 1
+          fi
+          tag_args=()
+          case "$VERSION" in *-*) tag_args=(--tag next) ;; esac
+          npm stage publish "./$FILENAME" "${tag_args[@]}"

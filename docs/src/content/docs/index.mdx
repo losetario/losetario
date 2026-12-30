@@ -1,0 +1,64 @@
+---
+title: Las 24 losetas, dibujadas por código
+description: Losetario dibuja en SVG y React las 24 losetas del juego base, de día y de noche, con el lugar exacto de cada ficha.
+template: splash
+---
+
+import { Code, LinkButton } from "@astrojs/starlight/components";
+import TileStrip from "../../components/TileStrip";
+import InstallPill from "../../components/InstallPill.astro";
+import Tile from "../../components/Tile";
+import Spots from "../../components/Spots";
+import FirstTile from "../../../../examples/first-tile.tsx";
+import firstTileSource from "../../../../examples/first-tile.tsx?raw";
+import { anchorCount, TILESVG_GZIP_KB } from "../../lib/numbers";
+
+<p class="lamina-entrada">SVG nítido a cualquier tamaño. Con día, noche y el lugar exacto de cada ficha.</p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> dibujar tu primera loseta en cinco minutos, con color y nombre accesible.</p>
+
+<TileStrip label="Seis losetas unidas por un camino que cruza de oeste a este" height={224} wide />
+
+<div class="lamina-acciones">
+  <InstallPill />
+  <LinkButton href="start/" icon="right-arrow">Empezar</LinkButton>
+  <span class="lamina-acciones-mas"><a href="gallery/">Ver la galería</a> · <a href="play/">Probar</a></span>
+</div>
+
+<hr class="lamina-borde" />
+
+## El primer ejemplo
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={firstTileSource} lang="tsx" title="examples/first-tile.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <FirstTile />
+    <p class="lamina-figura-nota">Lo que dibuja ese archivo.</p>
+  </div>
+</div>
+
+Ese archivo es el mismo que dibuja esta página al construirse. No hay una copia aparte que se pueda desfasar.
+
+<hr class="lamina-borde" />
+
+<div class="lamina-promesas">
+  <div class="lamina-promesa">
+    <div class="lamina-promesa-dibujo"><Tile id="L" size={36} /><span class="lamina-figura-nota" aria-hidden="true">36 px</span></div>
+    <h3>Se lee a <span class="lamina-mono">36 px</span></h3>
+    <p>Bajo 56 px la ciudad pasa a una aldea de pocas casas, que se distingue en la mesa de un teléfono.</p>
+  </div>
+  <div class="lamina-promesa">
+    <div class="lamina-promesa-dibujo"><Spots id="D" size={80} /></div>
+    <h3>Sabe dónde va cada ficha</h3>
+    <p><span class="lamina-mono">{anchorCount()}</span> anclas, una por elemento y por giro, cada una con la caja donde cabe la ficha.</p>
+  </div>
+  <div class="lamina-promesa">
+    <div class="lamina-promesa-dibujo"><TileStrip tiles={[{ id: "U", turn: 90 }, { id: "X" }, { id: "U", turn: 90 }]} height={80} /></div>
+    <h3>Pesa <span class="lamina-mono">{TILESVG_GZIP_KB} kB</span></h3>
+    <p>Es lo que suma importar <code>TileSvg</code>, minificado y con gzip, sin contar React.</p>
+  </div>
+</div>
+
+Sigue con [Instalar](start/).

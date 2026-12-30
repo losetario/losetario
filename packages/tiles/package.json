@@ -1,0 +1,95 @@
+{
+  "name": "losetario",
+  "version": "1.0.0-rc.0",
+  "description": "SVG + React drawings of the 24 base-game tiles, for use with the Carcassonne board game. Unofficial, not affiliated with Hans im Glück.",
+  "license": "GPL-3.0-only",
+  "author": "Jc Ayala",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./TileArt": {
+      "types": "./dist/entries/TileArt.d.ts",
+      "default": "./dist/entries/TileArt.js"
+    },
+    "./TileBack": {
+      "types": "./dist/entries/TileBack.d.ts",
+      "default": "./dist/entries/TileBack.js"
+    },
+    "./tiles": {
+      "types": "./dist/entries/tiles.d.ts",
+      "default": "./dist/entries/tiles.js"
+    },
+    "./spots": {
+      "types": "./dist/entries/spots.d.ts",
+      "default": "./dist/entries/spots.js"
+    },
+    "./fields": {
+      "types": "./dist/entries/fields.d.ts",
+      "default": "./dist/entries/fields.js"
+    },
+    "./palette": {
+      "types": "./dist/entries/palette.d.ts",
+      "default": "./dist/entries/palette.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/losetario/losetario.git",
+    "directory": "packages/tiles"
+  },
+  "homepage": "https://losetario.github.io/losetario/",
+  "bugs": "https://github.com/losetario/losetario/issues",
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "test:types": "tsdown && vitest run --typecheck.only",
+    "bake": "vitest run src/baked.test.ts -u",
+    "lint": "eslint .",
+    "prepack": "cp ../../README.md ../../LICENSE ../../NOTICE.md .",
+    "prepublishOnly": "node -e \"console.error('No se publica desde la carpeta: publica el .tgz que armó el CI (npm publish ./losetario-<versión>.tgz).'); process.exit(1)\"",
+    "pack:tgz": "tsdown && npm pack",
+    "check:tarball": "node scripts/tarball.mjs",
+    "check:tree": "node scripts/sweep.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "publint": "publint",
+    "attw": "attw --pack . --profile esm-only"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@eslint/js": "10.0.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitest/coverage-v8": "4.1.5",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "publint": "0.3.25",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tsdown": "0.23.13",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "4.1.5"
+  }
+}

@@ -1,0 +1,54 @@
+---
+title: El reverso de la loseta
+description: "losetario/TileBack: el reverso de una loseta y el trazo de su torre."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Back from "../../../examples/reference/tileback.tsx";
+import backSource from "../../../examples/reference/tileback.tsx?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/TileBack"'}</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> mostrar una loseta boca abajo, como la que espera en la bolsa.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={backSource} lang="tsx" title="tileback.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo">
+    <Back />
+  </div>
+</div>
+
+## El reverso
+
+`TileBack`
+
+```ts title="dist/TileBack.d.ts"
+export declare function TileBack({ size }: {
+  size?: number;
+}): import("react/jsx-runtime").JSX.Element;
+```
+
+Un `<svg>` gris con filete doble, cuatro volutas y una torre al centro. `size` es el lado en píxeles: 34 si no lo pasas.
+
+Lo que lo distingue de `TileSvg`:
+
+- **Trae sus colores escritos** como atributos. No usa las variables `--tg-*` ni la clase `tile-glyph`, así que no cambia con el tema. Se ve igual donde no hay hoja de estilos, como un libro electrónico.
+- **Es siempre decorativo**: lleva `aria-hidden="true"` y `focusable="false"`, y no recibe `label`. Si el reverso dice algo («quedan 12 losetas»), escríbelo en el texto de al lado.
+- **No necesita `uid`**: no tiene recortes ni ids.
+- Su `viewBox` es `0 0 100 100`, sin margen para sombra.
+
+## La torre sola
+
+`TOWER`
+
+```ts title="dist/TileBack.d.ts"
+export declare const TOWER = "M33 71 V29 H40 V36 H46 V29 H54 V36 H60 V29 H67 V71 H57 V59 A7 7 0 0 0 43 59 V71 Z";
+```
+
+El trazo de la torre del reverso, en 100 × 100 unidades: tres almenas, dos troneras y una puerta en arco. Va de 33 a 67 de ancho y de 29 a 71 de alto. Úsalo para un ícono o un botón con la misma torre.
+
+`TOWER` sale solo por `losetario/TileBack`. La raíz no lo trae.
+
+Sigue con [Las 24 losetas y sus lados](../tiles/).

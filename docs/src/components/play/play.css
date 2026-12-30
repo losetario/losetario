@@ -1,0 +1,169 @@
+/*
+ * El área de pruebas. Usa los tokens de la lámina (--lamina-*): los colores
+ * de cada tema y el radio de 2 px. El foco es el de todo el sitio
+ * (:focus-visible en lamina.css).
+ *
+ *   controles │ loseta        en pantalla ancha, lado a lado
+ *   ──────────┴───────
+ *   el JSX
+ */
+.play {
+  display: grid;
+  gap: 1.5rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 1.5rem;
+}
+@container (min-width: 36rem) {
+  .play {
+    grid-template-columns: minmax(14rem, 1fr) auto;
+  }
+  .play-codigo {
+    grid-column: 1 / -1;
+  }
+}
+.play-marco {
+  container-type: inline-size;
+}
+
+.play-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+}
+.play-controles > * {
+  margin: 0 !important;
+}
+
+.play-grupo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.play-grupo legend,
+.play-rotulo {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-family: var(--lamina-rotulo);
+  font-weight: 700;
+  font-size: var(--sl-text-sm);
+  letter-spacing: 0.06em;
+  color: var(--lamina-titulo);
+}
+
+.play-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.play-opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 !important;
+  cursor: pointer;
+}
+.play-opcion input {
+  margin: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--lamina-accion);
+}
+
+.play select {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta);
+  background: var(--lamina-superficie);
+  border: 1px solid var(--lamina-borde-control);
+  border-radius: var(--lamina-radio);
+}
+
+.play-boton {
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--lamina-rotulo);
+  font-weight: 700;
+  font-size: var(--sl-text-sm);
+  letter-spacing: 0.06em;
+  color: var(--lamina-fondo);
+  background: var(--lamina-accion);
+  border: 1px solid var(--lamina-accion);
+  border-radius: var(--lamina-radio);
+  cursor: pointer;
+}
+.play-boton:hover {
+  background: var(--lamina-accion-alta);
+  border-color: var(--lamina-accion-alta);
+}
+
+.play-escenario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 !important;
+}
+.play-giro {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  transform-origin: 50% 50%;
+}
+.play-escenario figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: 20rem;
+  text-align: center;
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta-suave);
+}
+.play-datos {
+  font-family: var(--lamina-mono);
+  color: var(--lamina-tinta);
+}
+
+.play-codigo {
+  min-width: 0;
+}
+.play-codigo-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.play-codigo-cabeza .play-rotulo {
+  margin: 0;
+}
+.play-codigo pre {
+  margin: 0 !important;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--lamina-mono);
+  font-size: var(--sl-text-sm);
+  line-height: 1.6;
+  color: var(--lamina-tinta);
+  background: var(--lamina-superficie);
+  border: 1px solid var(--lamina-linea);
+  border-radius: var(--lamina-radio);
+}
+.play-codigo pre code {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+.play-aviso {
+  min-height: 1.75em;
+  margin: 0.5rem 0 0 !important;
+  font-size: var(--sl-text-sm);
+  color: var(--lamina-tinta-suave);
+}

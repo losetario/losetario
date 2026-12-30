@@ -1,0 +1,45 @@
+---
+title: Install
+description: Install losetario and check that it works, with or without React.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import checkSource from "../../../../examples/check-install.mjs?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> losetario installed and working.</p>
+
+```sh
+pnpm add losetario
+```
+
+With npm it is `npm install losetario`. With yarn, `yarn add losetario`.
+
+Check that it arrived. This file runs in Node, without React:
+
+<Code code={checkSource} lang="js" title="check.mjs" />
+
+The edge names (`ciudad`, `camino`, `campo`) are part of the data, so they stay in Spanish.
+
+## What you need
+
+- **Node 22.12 or newer.** That is what the package asks for in `engines`.
+- **React 19, to draw.** The components (`TileSvg`, `TileArt`, `TileBack`) use it. The package does not install it: your project brings it.
+- **Nothing else for the data.** The `losetario/tiles`, `losetario/spots`, `losetario/fields` and `losetario/palette` subpaths do not load React.
+
+The package is ESM only and ships its own TypeScript types.
+
+## What is inside
+
+| Path | What for |
+| --- | --- |
+| `losetario` | Everything public, in one place |
+| `losetario/TileArt` | A tile's drawing and the detail level for its size |
+| `losetario/TileBack` | The back of a tile |
+| `losetario/tiles` | The 24 tiles as data, turns and the grid |
+| `losetario/spots` | Where each figure goes and what is at each point |
+| `losetario/fields` | The outline of each field |
+| `losetario/palette` | The day and night colours |
+
+Next: [Your first tile](first-tile/).

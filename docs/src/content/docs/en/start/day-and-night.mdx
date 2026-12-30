@@ -1,0 +1,45 @@
+---
+title: Day and night
+description: Switch the tile colours with your site's theme, without drawing them again.
+sidebar:
+  order: 3
+---
+
+import { Code } from "@astrojs/starlight/components";
+import DayAndNight from "../../../../examples/day-and-night.en.tsx";
+import source from "../../../../examples/day-and-night.en.tsx?raw";
+import TileFigure from "../../../../components/TileFigure";
+
+<p class="lamina-logro"><strong>What you will get:</strong> tiles that go from day to night along with your site.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={source} lang="tsx" title="day-and-night.en.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <DayAndNight />
+  </div>
+</div>
+
+Switch this page's theme with the selector at the top. The tile follows it.
+
+## How it works
+
+The drawing has no fixed colours: it uses CSS variables such as `--tg-grass` or `--tg-city`. Each theme sets them on the `tile-glyph` class, which every tile carries.
+
+- **`DAY`** and **`NIGHT`** are the two palettes.
+- **`cssVariables(palette)`** turns one into CSS text, ready for a rule.
+
+So the same SVG serves both themes. There is no need to draw it twice.
+
+<TileFigure
+  caption="Tile R by day and by night, with the same markup."
+  items={[
+    { id: "R", theme: "day", note: "DAY" },
+    { id: "R", theme: "night", note: "NIGHT" },
+  ]}
+/>
+
+If the SVG goes where there is no stylesheet, such as an email or an `<img>`, `inlineColors` writes the colours inside it. The [SVG as text](../../guides/svg-as-text/) guide covers that.
+
+Next: [Place a figure](../place-a-figure/).

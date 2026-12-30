@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar un problema de seguridad
+    url: https://github.com/losetario/losetario/security/advisories/new
+    about: Por el canal privado de GitHub, nunca en un issue público. También sirve para reportar algo sobre el código de conducta.
+  - name: Documentación
+    url: https://losetario.github.io/losetario/
+    about: Cómo instalar, usar y dibujar cada loseta.

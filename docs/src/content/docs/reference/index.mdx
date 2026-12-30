@@ -1,0 +1,42 @@
+---
+title: Referencia
+description: Cada nombre público de losetario, con su firma, un ejemplo que funciona y lo que conviene saber.
+sidebar:
+  order: 0
+---
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> encontrar en qué entrada vive un nombre y qué promete.</p>
+
+```ts
+import { TileSvg } from "losetario";          // la raíz: todo junto
+import { anchorOf } from "losetario/spots";   // una entrada: solo lo suyo
+```
+
+El paquete tiene siete entradas de código: la raíz y seis subrutas. Aparte está `losetario/package.json`, que solo trae los datos del paquete. Lo que no sale por una de las siete es interno y puede cambiar sin aviso.
+
+| Entrada | Para qué | Necesita React |
+| --- | --- | --- |
+| [`losetario`](root/) | Todo lo de abajo, menos `TOWER`, más cuatro ayudas para los campos pintados | Sí |
+| [`losetario/TileArt`](tileart/) | Dibujar una [loseta](../project/glossary/), suelta o dentro de tu `<svg>` | Sí |
+| [`losetario/TileBack`](tileback/) | El reverso de la loseta | Sí |
+| [`losetario/tiles`](tiles/) | Las 24 losetas como datos, el [giro](../project/glossary/) y la grilla | No |
+| [`losetario/spots`](spots/) | Dónde va cada [ficha](../project/glossary/) y qué hay en un punto | No |
+| [`losetario/fields`](fields/) | El contorno de cada [campo](../project/glossary/) | No |
+| [`losetario/palette`](palette/) | Los colores de día y de noche | No |
+
+Las cuatro subrutas de datos no importan React. Sirven en un servidor, en un script o en un worker.
+
+<hr class="lamina-borde" />
+
+## Qué más hay aquí
+
+- [Marcado estable](markup/): qué partes del SVG puedes leer como texto sin miedo a una versión menor.
+- [Variables CSS](css-variables/): las 20 variables `--tg-*`, con su valor de día y de noche.
+- [Errores](errors/): los tres códigos de `TilesError`, cada uno con su página.
+- [Problemas frecuentes](troubleshooting/): lo que no lanza error y confunde.
+
+## Cómo leer cada página
+
+Cada nombre trae su firma copiada de los tipos compilados (`dist/*.d.ts`). Debajo va un ejemplo. Lo que se ve como resultado lo calculó el paquete al construir este sitio: no está escrito a mano.
+
+Sigue con [La raíz del paquete](root/).

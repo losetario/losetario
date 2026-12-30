@@ -1,0 +1,53 @@
+---
+title: Medir una vez, dibujar de tabla
+description: Por qué la librería no calcula nada caro al mostrar una loseta, y qué guarda la tabla horneada.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TableRow from "../../../examples/how/measure-once/table-row.tsx";
+import tableRowSource from "../../../examples/how/measure-once/table-row.tsx?raw";
+import { anchorCount } from "../../../lib/numbers";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> saber qué se calcula al diseñar el dibujo y qué se lee al mostrarlo.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={tableRowSource} lang="tsx" title="table-row.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <TableRow />
+  </div>
+</div>
+
+Los tres primeros (`cx`, `cy` y `r`) no se calculan en tu página. Están escritos en una tabla del paquete, y `anchorOf` solo los lee. El tamaño sale de `r` con `figureSize`.
+
+## El levantamiento
+
+Encontrar dónde cabe cada ficha, cada casa y cada mata de pasto es caro. Toma unos segundos para las 24 losetas. Hacerlo en cada página sería absurdo, así que se hace una sola vez.
+
+```
+datos de las losetas ──▶ trazos ──┬──▶ TileArt              (mostrar)
+                                  │
+                                  └──▶ levantamiento ──▶ tabla ──▶ TileArt, anchorOf
+                                        (medir)        (horneada)   (solo leen)
+```
+
+El levantamiento pinta los **mismos trazos que se dibujan** en una grilla de 200 × 200 celdas, de media unidad cada una. Sobre esa grilla busca, por ejemplo, dónde una ficha tapa menos.
+
+Lo que encuentra queda escrito como datos: la tabla horneada. Ahí van el punto y la holgura de las <span class="lamina-mono">{anchorCount()}</span> anclas, giro por giro. También van las casas del pueblo y de la aldea, las manchas, las matas y el paisaje.
+
+## Lo que corre en tu página
+
+`TileArt` lee la tabla y arma los trazos de cada loseta, giro y detalle una sola vez. Las siguientes veces los toma ya armados y solo agrega lo que cambia: el `uid` y los campos pintados.
+
+`anchorOf` es una búsqueda en la tabla. No mide nada.
+
+## Por qué no se desfasa
+
+Si alguien cambia un trazo y no vuelve a hornear, una prueba del paquete falla. Compara la tabla guardada con la que saldría de medir hoy. Así no puede salir un dibujo cuyas anclas se midieron sobre otro.
+
+Las herramientas de medir viven en `tools/` y no salen por ninguna entrada del paquete. Tu proyecto no las carga.
+
+Sigue con [Qué garantizan las anclas](../anchors/).

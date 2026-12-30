@@ -1,0 +1,43 @@
+---
+title: Instalar
+description: Instala losetario y comprueba que responde, con React o sin él.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import checkSource from "../../../examples/check-install.mjs?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> tener losetario instalado y ver que responde.</p>
+
+```sh
+pnpm add losetario
+```
+
+Con npm es `npm install losetario`. Con yarn, `yarn add losetario`.
+
+Comprueba que llegó. Este archivo corre en Node, sin React:
+
+<Code code={checkSource} lang="js" title="comprobar.mjs" />
+
+## Qué necesitas
+
+- **Node 22.12 o más nuevo.** Es lo que pide el paquete en `engines`.
+- **React 19, para dibujar.** Los componentes (`TileSvg`, `TileArt`, `TileBack`) lo usan. El paquete no lo instala: lo pone tu proyecto.
+- **Nada más para los datos.** Las subrutas `losetario/tiles`, `losetario/spots`, `losetario/fields` y `losetario/palette` no cargan React.
+
+El paquete es solo ESM y trae sus tipos de TypeScript.
+
+## Qué trae
+
+| Ruta | Para qué |
+| --- | --- |
+| `losetario` | Todo lo público, en un solo lugar |
+| `losetario/TileArt` | El dibujo de una loseta y el detalle según el tamaño |
+| `losetario/TileBack` | El reverso |
+| `losetario/tiles` | Las 24 losetas como datos, el giro y la grilla |
+| `losetario/spots` | Dónde va cada ficha y qué hay en cada punto |
+| `losetario/fields` | El trazo de cada campo |
+| `losetario/palette` | Los colores de día y de noche |
+
+Sigue con [Tu primera loseta](first-tile/).

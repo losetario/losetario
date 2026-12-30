@@ -1,0 +1,55 @@
+---
+title: Campo desconocido
+description: "unknown-field: pediste a fieldPath un campo que esa loseta no tiene."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../../components/TileFigure";
+import { show } from "../../../../components/reference/show";
+import provoke from "../../../../examples/reference/errors/unknown-field.provoke.ts";
+import provokeSource from "../../../../examples/reference/errors/unknown-field.provoke.ts?raw";
+import avoid from "../../../../examples/reference/errors/unknown-field.avoid.ts";
+import avoidSource from "../../../../examples/reference/errors/unknown-field.avoid.ts?raw";
+
+<p class="lamina-mono"><code>unknown-field</code></p>
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> pedir solo los campos que la loseta tiene.</p>
+
+<Code code={provoke?.message ?? ""} lang="txt" title="El mensaje" />
+
+## Qué pasó
+
+Le pediste a `fieldPath` el contorno de un campo que esa loseta no tiene. Cada loseta tiene sus propios campos: la D tiene `F3` y `F4`; la L, `F5`, `F6` y `F7`. El mensaje nombra la loseta y la etiqueta.
+
+## Cómo se provoca
+
+<Code code={provokeSource} lang="ts" title="unknown-field.provoke.ts" />
+<Code code={show(provoke)} lang="js" title="Lo que atrapa" />
+
+<TileFigure
+  caption="La D y la L. La D tiene dos campos, F3 y F4; la L tiene tres, F5, F6 y F7."
+  items={[
+    { id: "D", note: "F3 · F4" },
+    { id: "L", note: "F5 · F6 · F7" },
+  ]}
+/>
+
+## Por qué lanza
+
+`fieldPath` devuelve un trazo, y no hay trazo vacío que sirva. Dar el contorno de otro campo pintaría el lugar equivocado sin avisar.
+
+Dos casos no lanzan, y conviene saberlo:
+
+- **Las losetas de un solo campo**, y la C, que no tiene, no revisan la etiqueta. Cualquier `label` da el cuadrado entero.
+- **`tints` en `TileArt`** salta en silencio un campo que no existe. No lanza: ese campo no se pinta.
+
+## Cómo se arregla
+
+<Code code={avoidSource} lang="ts" title="unknown-field.avoid.ts" />
+<Code code={show(avoid)} lang="js" title="Lo que devuelve" />
+
+- **Pregunta antes con `fieldLabels`**, que sale por la raíz. Da el conjunto de campos de la loseta.
+- **Las etiquetas no cambian con el giro.** `F3` sigue siendo `F3` en los cuatro giros, y `fieldPath` responde siempre sin girar.
+- **Solo los campos empiezan con `F`.** Una ciudad (`C2`) o un camino (`R1`) no tienen contorno de campo; su silueta la da [`shapeOf`](../../spots/).
+
+Sigue con [Color que falta](../missing-color/).
