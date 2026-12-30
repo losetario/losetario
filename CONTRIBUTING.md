@@ -113,6 +113,180 @@ coordenadas: guarda etiquetas.
 El `CHANGELOG.md` se escribe a mano, en español. Nunca despublicamos una
 versión publicada: si sale mal, la marcamos con `npm deprecate` y publicamos otra.
 
+## Cómo se publica
+
+Publicamos empujando una etiqueta `v*`. Nadie aprueba nada después: la
+etiqueta publica la versión en npm. Por eso un ruleset deja crear esa etiqueta
+solo a quien es admin del repositorio (ver «Preparar la publicación (una
+vez)», más abajo).
+
+1. En un PR, sube la versión en `packages/tiles/package.json` y escribe su
+   entrada en `CHANGELOG.md`.
+2. Cuando el PR entra a `main`, el sitio se despliega solo. Espera a que
+   termine: las imágenes del README apuntan al sitio, y npm no deja cambiar el
+   README de una versión ya publicada.
+3. Crea la etiqueta sobre ese commit de `main` y empújala:
+
+   ```bash
+   git switch main && git pull
+   git tag -a v1.0.0-rc.1 -m "losetario 1.0.0-rc.1"
+   git push origin v1.0.0-rc.1
+   ```
+
+Con eso corre `.github/workflows/release.yml`:
+
+```
+etiqueta v*
+  └─► build    ¿el commit está en main? ¿la etiqueta calza con package.json?
+               ¿están el environment npm y el ruleset de etiquetas?
+               ¿las imágenes del README ya responden en el sitio?
+               pruebas, build, npm pack y lista blanca del .tgz
+  └─► attest   atestación de GitHub del .tgz
+  └─► publish  ¿la etiqueta sigue en este commit? el mismo .tgz, revisado
+               byte a byte, sale con npm publish por
+               OIDC y con el sello de procedencia de npm; después espera a que
+               el registro lo muestre con esa misma integridad
+```
+
+Una versión con guion (`1.0.0-rc.1`) sale con la etiqueta de npm `next`; una
+sin guion (`1.0.0`), con `latest`.
+
+Si algo falla antes de `npm publish`, no se publicó nada: arregla en `main`,
+cancela o borra en *Actions* la corrida vieja de esa versión, borra la
+etiqueta y vuelve a crearla. Si alguien re-ejecuta la corrida vieja, `publish`
+igual se detiene: la etiqueta ya no apunta a su commit. Si falla después de
+`npm publish`, la versión ya está en npm y no se puede reemplazar: volver a
+correr el job no la publica de nuevo (si el registro ya la tiene con la misma
+integridad, solo la revisa), y un arreglo va en una versión nueva.
+
+Lanzado a mano (*Run workflow*) desde `main`, el workflow arma y atesta el
+`.tgz`, pero nunca publica: sirve para ensayar y para comprobar que los
+controles de GitHub están puestos. Desde otra rama falla en `build`, porque el
+commit no está en `main`.
+
+### Lo que cuida la publicación
+
+No hay aprobación manual ni tokens de npm guardados en GitHub. Lo que impide
+que otra cosa publique está, sobre todo, fuera del workflow:
+
+- **En npm**, la relación de confianza del paquete acepta solo
+  `release.yml` de `losetario/losetario`, corriendo en el environment `npm`,
+  con permiso para `npm publish`. Si cambia el nombre del archivo, el
+  repositorio o el environment, npm rechaza la publicación.
+- **En GitHub**, el environment `npm` acepta solo etiquetas `v*`: un job
+  lanzado desde una rama no puede entrar a él.
+- **Un ruleset** deja crear, mover o borrar etiquetas `v*` solo a quien es
+  admin.
+- **En npm, el paquete no acepta tokens:** publicar exige 2FA, y sin tokens
+  solo queda la publicación confiable desde el CI.
+- **`build` falla** si el commit de la etiqueta no está en `main`, o si faltan
+  el environment `npm` (con su política de solo `v*`) o el ruleset de
+  etiquetas. **`publish` falla** si la etiqueta ya no apunta al commit de la
+  corrida.
+
+### Preparar la publicación (una vez)
+
+Esto se hace una sola vez, a mano, con una cuenta admin del repositorio y la
+cuenta dueña del paquete en npm. **El orden importa:** primero GitHub, después
+npm. Una relación de confianza nueva de npm vence si no publica nada en
+2 días, así que la primera etiqueta va antes de ese plazo.
+
+1. **El environment `npm`, solo para etiquetas `v*`:**
+
+   ```bash
+   gh api --method PUT repos/losetario/losetario/environments/npm --input - <<'EOF'
+   {"deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}
+   EOF
+   gh api --method POST repos/losetario/losetario/environments/npm/deployment-branch-policies \
+     -f name='v*' -f type=tag
+   ```
+
+2. **El ruleset de etiquetas `v*`.** Solo el rol admin del repositorio
+   (`RepositoryRole` 5) puede saltárselo:
+
+   ```bash
+   gh api --method POST repos/losetario/losetario/rulesets --input - <<'EOF'
+   {
+     "name": "etiquetas v*",
+     "target": "tag",
+     "enforcement": "active",
+     "conditions": {"ref_name": {"include": ["refs/tags/v*"], "exclude": []}},
+     "rules": [{"type": "creation"}, {"type": "update"}, {"type": "deletion"}],
+     "bypass_actors": [{"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}]
+   }
+   EOF
+   ```
+
+   Después, en *Settings → Rules → Rulesets*, revisa que la lista de quienes
+   pueden saltárselo diga solo «Repository admin».
+
+3. **El ruleset de `main`** (recomendado; `build` no lo exige): sin
+   force-push, sin borrarla y con PR obligatorio.
+
+   ```bash
+   gh api --method POST repos/losetario/losetario/rulesets --input - <<'EOF'
+   {
+     "name": "main",
+     "target": "branch",
+     "enforcement": "active",
+     "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
+     "rules": [
+       {"type": "deletion"},
+       {"type": "non_fast_forward"},
+       {"type": "pull_request", "parameters": {
+         "required_approving_review_count": 0,
+         "dismiss_stale_reviews_on_push": false,
+         "require_code_owner_review": false,
+         "require_last_push_approval": false,
+         "required_review_thread_resolution": false
+       }}
+     ]
+   }
+   EOF
+   ```
+
+4. **Ensaya:** lanza el workflow a mano desde `main` (*Run workflow*). Si
+   `build` pasa el paso «Los controles de GitHub están puestos», GitHub está
+   listo.
+
+5. **La relación de confianza en npm** (pide 2FA y confirma en el navegador;
+   sin `--yes`, para leer lo que va a guardar):
+
+   ```bash
+   npm trust github losetario --repo losetario/losetario --file release.yml --env npm --allow-publish
+   ```
+
+   `--file` lleva solo el nombre del archivo, no la ruta. npm no valida la
+   relación al guardarla: si algo no calza, el error recién sale al publicar.
+
+6. **El paquete sin tokens:** en npmjs.com, en *Settings* del paquete →
+   *Publishing access*, elige «Require two-factor authentication and
+   disallow tokens» y revoca los tokens de publicación que queden en la
+   cuenta. La publicación confiable sigue funcionando con eso.
+
+7. **La primera etiqueta**, antes de 2 días desde el paso 5.
+
+### Comprobar una versión publicada
+
+- En un proyecto que instala `losetario`, `npm audit signatures` revisa la
+  firma del registro y el sello de procedencia.
+- Con el `.tgz` en la mano, la atestación de GitHub se revisa así (cambia
+  `vX.Y.Z` por la versión):
+
+  ```bash
+  gh attestation verify <archivo.tgz> -R losetario/losetario \
+    --signer-workflow losetario/losetario/.github/workflows/release.yml \
+    --source-ref refs/tags/vX.Y.Z \
+    --deny-self-hosted-runners
+  ```
+
+  Con solo `-R`, también pasaría una atestación hecha desde una rama o desde
+  un ensayo a mano: `--source-ref` exige que venga de la etiqueta.
+
+La `1.0.0-rc.0` la publicamos a mano y no trae sello de procedencia de npm
+(está contado en `CHANGELOG.md`). Tampoco tiene etiqueta `v*`, así que para
+su atestación no sirve `--source-ref refs/tags/…`.
+
 ## Regla dura: nada de arte oficial
 
 **Está prohibido calcar, escanear o medir arte oficial de cualquier juego para

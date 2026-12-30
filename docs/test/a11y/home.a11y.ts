@@ -1,5 +1,6 @@
 // axe sobre el sitio construido, en claro y en oscuro: Inicio, Empezar,
-// Galería, una ficha, una página de Referencia, una de Errores y una Guía.
+// Galería, una ficha, una página de Referencia, una de Errores, una Guía y
+// Licencia en inglés (el NOTICE.md en español dentro de una página en inglés).
 // Después, las mismas y las tablas anchas en un teléfono (390 px).
 // Probar va en play.a11y.ts.
 import { expect, test } from "@playwright/test";
@@ -16,6 +17,7 @@ const PAGES = [
   "reference/errors/unknown-tile/",
   "guides/whole-board/",
   "en/gallery/d/",
+  "en/project/license/",
 ];
 
 // En un teléfono una tabla ancha se desplaza de lado: tiene que alcanzarse

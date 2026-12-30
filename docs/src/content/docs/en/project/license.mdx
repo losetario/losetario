@@ -1,0 +1,65 @@
+---
+title: License and credits
+description: GPL-3.0-only in plain words, the repository's NOTICE.md as it is (with a summary in English) and the licenses of the site's typefaces.
+---
+
+import RootDoc from "../../../../components/project/RootDoc.astro";
+
+<p class="lamina-logro"><strong>What you will get:</strong> what the license lets you do, and who each part belongs to.</p>
+
+## The license in plain words
+
+losetario is free software under the GNU General Public License, version 3, and only that version: `GPL-3.0-only`.
+
+- **You can** use it, study its code, change it and share it.
+- **If you hand copies to others**, whole or modified, they go under this same license and with its text.
+- **You keep the notices:** the copyright notice, the license notice and the no-warranty notice.
+- **If you modified it**, you say so, with a date.
+- **What you build from it** and hand to others also goes under GPL 3.0, with access to its source code.
+- **No warranty**, to the extent the law allows.
+
+The `-only` means that version 3 applies, not "any later version".
+
+This summary does not replace the license. If something does not fit, the text of [`LICENSE`](https://github.com/losetario/losetario/blob/main/LICENSE) is what counts. It is not a legal opinion.
+
+## Credits and notices
+
+The repository's [`NOTICE.md`](https://github.com/losetario/losetario/blob/main/NOTICE.md) says who the package belongs to and what it takes from other projects. It is written in Spanish, so here it is in short first. The summary goes through each of its points; the notice itself, shown in full below, is the reference, and `LICENSE` takes precedence over both.
+
+- **What it is.** `losetario`: the 24 tiles of the base game of a tile-laying board game, drawn in SVG with code, with their colours and the place of each figure. It is not an official product. Repository: https://github.com/losetario/losetario
+- **Copyright.** Copyright © 2026 Jc Ayala, except the third-party material named below, which still belongs to its authors.
+- **License.** `GPL-3.0-only`: version 3 of the GNU GPL and only that version. The full text is in `LICENSE`, which travels with the notice. You can use, study, change and share the package under that license's conditions. It comes with no warranty at all, to the extent the law allows (sections 15 to 17 of `LICENSE`).
+- **Handing out copies.** Whoever hands copies to others, whole or modified, has to keep the notice, the copyright notice and the no-warranty notice; hand over the text of `LICENSE`; say so, with a date, if they modified it; license under GPL 3.0 the whole work they built from the package; and give access to its source code (sections 4 to 6 of `LICENSE`). That summary does not replace the license either: if something does not fit, `LICENSE` is what counts.
+- **Why the GPL.** We decided on it on 2026-12-29. The package includes a data table from another project, published under `GPL-3.0-only`. With the same license for the whole package, that table comes in under its own terms, without asking its author for a separate permission.
+- **Third-party material: the cell table from Carcassonne Lab.**
+  - *What it is:* `LAB_LAYOUT` (in the repository, `packages/tiles/src/tiles.ts`; in the package, `dist/tiles.js`). For each of Carcassonne Lab's 24 tile types it says what is in each of its 25 cells (city, road, field, monastery or crossing) and which piece of the tile it belongs to. It is game data, not drawing.
+  - *Where it comes from:* a literal copy of the "Feature layout" column of the "Tile catalog" in `docs/game-url-format.md`, in the Carcassonne Lab project (https://github.com/DavidEGx/carcassonne-lab; its author is listed there as David Escribano García). The 24 rows were compared one by one with that document on 2026-12-30: they are identical and in the same order.
+  - *License:* `GPL-3.0-only`. Checked on 2026-12-29 in its `LICENSE` file, its `package.json` and its README.
+  - *Original copyright notice:* its repository has no copyright line of its own (checked on 2026-12-30), so the notice names the project and its author instead of copying a notice.
+  - *What was changed:* nothing in the data of `LAB_LAYOUT`. `LAB_LETTER` (which letter of this package matches each Lab type, 1 to 24) was put together here, and so was the code that reads the table, rotates it and uses it.
+  - *What its author said:* there is only an informal communication from its author to this project, according to which Carcassonne Lab is open and free code. There is no written record of it: the only source is what this project (losetario) reports, and its date and its medium are not on record. It is not a documented authorization. Permission for another license was never asked: that is why this package uses its license. Beyond that, no authorization is on record.
+- **Well-known algorithms, written here.** Not copied material, but not invented by this package either: the `mulberry32` random generator and the 32-bit FNV-1a hash (in the repository, `packages/tiles/src/fixtures.ts` and `packages/tiles/tools/survey.ts`), and the WCAG 2 contrast formula (`packages/tiles/tools/color.ts`, which does not ship in the package).
+- **Not included: images or art from the game.** Everything is drawn in SVG with code. But the drawing is not independent of that art: an earlier version was adjusted by measuring images of the official art, and the current one keeps things from it. Where each shape comes from, what was redone by a rule of our own and what still follows the earlier drawing is told in full in `PROVENANCE.md` ([Where the drawing comes from](../provenance/)). The notice neither summarizes nor replaces it.
+- **Not included: figures.** The package says where a figure fits, with a polygon of its own; it draws none. That polygon was worked out so that it holds the figure sprites of the platform where the package was born, and the 76:96 ratio of the box came from one of them (`PROVENANCE.md`, §4). The sprites do not ship in the package.
+- **Trademarks.** Carcassonne is a trademark of its owners. This package is not an official product, is not affiliated with Hans im Glück or other owners of the trademark, and is not endorsed by them. It represents the 24 tiles of the base game so that games can be shown, and uses the name only to say which game it matches. The package's license gives no right at all to that trademark. The details are in `TRADEMARKS.md`: the site page [Trademarks and no affiliation](../brand/) shows its Spanish part, and [the file on GitHub](https://github.com/losetario/losetario/blob/main/TRADEMARKS.md) also has an English part at the end.
+- **No lawyer has reviewed the notice** or `PROVENANCE.md`. They are not a legal opinion.
+
+What follows is `NOTICE.md` as it is, in Spanish. The site reads it at build time. The summary above is kept by hand (a test checks that its dates and key figures match the notice), so if the two ever differ, the Spanish notice below is the one to go by.
+
+<RootDoc file="NOTICE.md" shift={1} lang="es-CL" />
+
+## The typefaces of this site
+
+The site serves its three typefaces from its own domain. All three are under the SIL Open Font License 1.1:
+
+- **Fraunces**, by The Fraunces Project Authors.
+- **Source Serif 4**, by The Source Serif 4 Project Authors.
+- **Geist Mono**, by The Geist Project Authors.
+
+Their license texts are in [`docs/licenses/`](https://github.com/losetario/losetario/tree/main/docs/licenses). The code of this site is under `GPL-3.0-only`, like the package.
+
+## The logo
+
+The logo, a tile with a road that bends in an L and a house, is the project's own drawing. It is under the same license as the rest, `GPL-3.0-only`.
+
+Next: [Security](../security/) (in Spanish).

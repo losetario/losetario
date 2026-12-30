@@ -1,11 +1,26 @@
-# Publicación del paquete en npm.
+# Publicación del paquete en npm. Empujar una etiqueta v* publica la versión,
+# sin que nadie apruebe nada a mano.
 #
-#   etiqueta v* ──► build ──► attest ──► publish (npm stage publish, queda en espera)
-#   a mano       ──► build ──► attest      (nunca publish: sirve para ensayar)
+#   etiqueta v* ──► build ──► attest ──► publish (npm publish, queda en el registro)
+#   a mano       ──► build ──► attest      (nunca publish: sirve para ensayar,
+#                                           lanzado desde main)
 #
-#   build    arma el .tgz una sola vez y calcula su integridad
-#   attest   procedencia del .tgz; solo si el repo es público
-#   publish  baja ese mismo .tgz y lo deja en etapa en npm; tú lo apruebas con 2FA
+#   build    revisa que el commit esté en main y que los controles de GitHub
+#            existan, arma el .tgz una sola vez y calcula su integridad
+#   attest   atestación de GitHub del .tgz; solo si el repo es público
+#   publish  revisa que la etiqueta siga en este commit, baja ese mismo .tgz,
+#            lo publica por OIDC con el sello de procedencia de npm y confirma
+#            que el registro tiene esos bytes
+#
+# Como nadie aprueba a mano, lo que cuida la publicación está fuera de este
+# archivo y tiene que existir antes de la primera etiqueta:
+#   - en npm, la relación de confianza solo acepta este archivo (release.yml),
+#     de losetario/losetario, en el environment «npm»;
+#   - en GitHub, el environment «npm» solo acepta etiquetas v*, y un ruleset
+#     deja crear, mover o borrar etiquetas v* solo a quien es admin.
+# build revisa los dos de GitHub y se detiene si falta alguno. Los comandos
+# para armarlos, en orden, están en CONTRIBUTING.md («Preparar la publicación
+# (una vez)»).
 #
 # Sin caché de dependencias en ningún job: lo que se publica no puede depender
 # de algo que dejó otra corrida. Y id-token: write solo en attest y publish.
@@ -31,6 +46,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      name: ${{ steps.pack.outputs.name }}
       version: ${{ steps.pack.outputs.version }}
       filename: ${{ steps.pack.outputs.filename }}
       integrity: ${{ steps.pack.outputs.integrity }}
@@ -60,6 +76,72 @@ jobs:
             echo "::error::La etiqueta es $GITHUB_REF_NAME, pero package.json dice $version."
             exit 1
           fi
+
+      # Sin aprobación manual, el environment «npm» y el ruleset de etiquetas
+      # son lo único que frena una publicación que no debía salir. Si faltan,
+      # GitHub crea el environment solo y sin reglas al primer uso, y la
+      # etiqueta publicaría igual. Por eso aquí se lee la API (solo GET) y se
+      # detiene todo si falta algo:
+      #
+      #   environments/npm                      existe, con política propia
+      #   …/deployment-branch-policies          solo la etiqueta «v*»
+      #   rulesets (target tag, activo)         cubre refs/tags/v* y frena
+      #                                         crear, mover y borrar
+      #
+      # Quién puede saltarse el ruleset no se ve sin ser admin: eso se revisa
+      # a mano al armarlo (CONTRIBUTING.md).
+      - name: Los controles de GitHub están puestos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GET con el token del job y, si no alcanza, sin token (el repo es
+          # público). Deja el cuerpo en api.json; falla si no responde 200.
+          api() {
+            local code
+            code="$(curl -s -o api.json -w '%{http_code}' --max-time 20 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/$1" || true)"
+            if [ "$code" != 200 ]; then
+              code="$(curl -s -o api.json -w '%{http_code}' --max-time 20 \
+                -H 'Accept: application/vnd.github+json' \
+                "https://api.github.com/repos/$GITHUB_REPOSITORY/$1" || true)"
+            fi
+            if [ "$code" != 200 ]; then
+              echo "::error::GET $1 respondió $code."
+              return 1
+            fi
+          }
+          howto="Ármalo antes de publicar: CONTRIBUTING.md, «Preparar la publicación (una vez)»."
+
+          api environments/npm || { echo "::error::No está el environment «npm». $howto"; exit 1; }
+          if ! jq -e '.deployment_branch_policy.custom_branch_policies == true and .deployment_branch_policy.protected_branches == false' api.json > /dev/null; then
+            echo "::error::El environment «npm» no limita desde dónde se entra (falta la política propia). $howto"
+            exit 1
+          fi
+
+          api environments/npm/deployment-branch-policies || exit 1
+          if ! jq -e '(.branch_policies | length) >= 1 and all(.branch_policies[]; .type == "tag" and .name == "v*")' api.json > /dev/null; then
+            echo "::error::El environment «npm» tiene que aceptar solo la etiqueta «v*». Tiene: $(jq -c '[.branch_policies[] | {name, type}]' api.json). $howto"
+            exit 1
+          fi
+
+          api 'rulesets?includes_parents=true&per_page=100' || exit 1
+          ok=0
+          for id in $(jq -r '.[] | select(.target == "tag" and .enforcement == "active") | .id' api.json); do
+            api "rulesets/$id" || exit 1
+            if jq -e '
+                ((.conditions.ref_name.include // []) | any(. == "refs/tags/v*" or . == "~ALL"))
+                and ([.rules[].type] | index("creation") and index("update") and index("deletion"))
+              ' api.json > /dev/null; then
+              echo "Ruleset de etiquetas: $(jq -r '.name' api.json) (id $id)"
+              ok=1
+            fi
+          done
+          if [ "$ok" != 1 ]; then
+            echo "::error::No hay un ruleset activo que frene crear, mover y borrar etiquetas v*. $howto"
+            exit 1
+          fi
+          echo "environment «npm» (solo v*) y ruleset de etiquetas: puestos."
 
       # El README viaja dentro del paquete y sus imágenes apuntan al sitio
       # (https://losetario.github.io/losetario/…). Si el sitio todavía no las
@@ -104,6 +186,7 @@ jobs:
         run: |
           npm pack --json > pack.json
           filename="$(jq -r '.[0].filename' pack.json)"
+          name="$(jq -r '.[0].name' pack.json)"
           version="$(jq -r '.[0].version' pack.json)"
           npm_integrity="$(jq -r '.[0].integrity' pack.json)"
           integrity="sha512-$(openssl dgst -sha512 -binary "$filename" | openssl base64 -A)"
@@ -114,6 +197,7 @@ jobs:
           echo "$integrity  $filename" > integrity.txt
           {
             echo "filename=$filename"
+            echo "name=$name"
             echo "version=$version"
             echo "integrity=$integrity"
           } >> "$GITHUB_OUTPUT"
@@ -170,14 +254,26 @@ jobs:
     # Solo con etiqueta v*. Lanzado a mano (workflow_dispatch) nunca publica.
     if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    environment: npm
+    # Incluye la espera a que el registro muestre la versión: en el peor caso,
+    # unos 16 min (ver «La versión quedó en el registro»).
+    timeout-minutes: 25
+    # El environment «npm» solo acepta etiquetas v*, y la relación de confianza
+    # de npm exige este mismo environment: sin él, el token OIDC no sirve.
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/${{ needs.build.outputs.name }}/v/${{ needs.build.outputs.version }}
     permissions:
-      id-token: write # publicación confiable en npm, sin tokens guardados
+      id-token: write # publicación confiable en npm y sello de procedencia, sin tokens guardados
     steps:
       # Sin checkout y sin instalar dependencias: solo el .tgz que armó build.
-      # Node 24.23.0 fijo: trae npm 11.21, que entiende «npm stage»; no se hace
-      # npm i -g. Igual se revisa la versión de npm antes de publicar.
+      # Node 24.23.0 fijo: trae npm 11.21; no se hace npm i -g. Igual se revisa
+      # la versión de npm antes de publicar.
+      #
+      # Sin registry-url a propósito: con registry-url, setup-node escribe un
+      # .npmrc con «_authToken=${NODE_AUTH_TOKEN}» y un token de relleno, y npm
+      # puede tomarlo por credencial y no hacer el canje OIDC. Aquí no hay
+      # .npmrc, ni NODE_AUTH_TOKEN, ni NPM_TOKEN: la única credencial es el
+      # token de corta vida que npm canjea con la identidad OIDC del job.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.23.0"
@@ -197,23 +293,141 @@ jobs:
           actual="sha512-$(openssl dgst -sha512 -binary "$FILENAME" | openssl base64 -A)"
           [ "$actual" = "$EXPECTED" ] || { echo "::error::El .tgz no es el que armó build."; exit 1; }
 
-      # Publicación confiable (OIDC), sin tokens. Queda en etapa: tú bajas esa
-      # etapa, comparas su hash con el de build y recién ahí apruebas con 2FA.
-      # Una versión con guion (1.0.0-rc.1) va a la etiqueta next, no a latest.
-      - name: npm stage publish
+      # Re-ejecutar una corrida vieja usa el GITHUB_SHA y el .tgz de entonces.
+      # Si la etiqueta se borró y se volvió a crear en otro commit, esos bytes
+      # ya no son los de la etiqueta: se detiene. git ls-remote lee el repo
+      # público sin token; en una etiqueta anotada vale la línea «^{}», que es
+      # el commit al que apunta.
+      - name: La etiqueta sigue en este commit
+        run: |
+          refs="$(git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY.git")"
+          peeled="$(awk -v r="refs/tags/$GITHUB_REF_NAME^{}" '$2 == r { print $1 }' <<< "$refs")"
+          direct="$(awk -v r="refs/tags/$GITHUB_REF_NAME" '$2 == r { print $1 }' <<< "$refs")"
+          commit="${peeled:-$direct}"
+          if [ "$commit" != "$GITHUB_SHA" ]; then
+            echo "::error::La etiqueta $GITHUB_REF_NAME apunta hoy a «${commit:-nada}», no a $GITHUB_SHA. Esta corrida es de una etiqueta que ya no existe: lanza la de la etiqueta nueva."
+            exit 1
+          fi
+
+      # Publicación confiable (OIDC), sin tokens. La versión queda pública al
+      # tiro: no hay etapa ni aprobación.
+      #
+      #   ¿ya está en el registro?
+      #     404                    ──► npm publish
+      #     200, misma integridad  ──► no se publica otra vez (re-ejecución)
+      #     200, otra integridad   ──► falla: esa versión ya es otra cosa
+      #
+      # --provenance a propósito, aunque con publicación confiable npm lo pone
+      # solo: así, si el sello no se puede firmar, npm falla antes de publicar
+      # en vez de publicar sin sello. Una versión con guion (1.0.0-rc.1) va a
+      # la etiqueta next; sin guion, a latest.
+      - name: npm publish
+        id: publish
         working-directory: paquete
         env:
           FILENAME: ${{ needs.build.outputs.filename }}
+          NAME: ${{ needs.build.outputs.name }}
           VERSION: ${{ needs.build.outputs.version }}
+          EXPECTED: ${{ needs.build.outputs.integrity }}
         run: |
           npm_version="$(npm --version)"
           echo "npm $npm_version"
-          major="${npm_version%%.*}"
-          minor="${npm_version#*.}"; minor="${minor%%.*}"
-          if [ "$major" -lt 11 ] || { [ "$major" -eq 11 ] && [ "$minor" -lt 21 ]; }; then
-            echo "::error::npm $npm_version no trae «npm stage publish»: hace falta 11.21 o más nuevo."
+          IFS=. read -r major minor patch <<< "${npm_version%%-*}"
+          if [ "$major" -lt 11 ] || { [ "$major" -eq 11 ] && { [ "$minor" -lt 5 ] || { [ "$minor" -eq 5 ] && [ "$patch" -lt 1 ]; }; }; }; then
+            echo "::error::npm $npm_version no sabe publicar por OIDC: hace falta 11.5.1 o más nuevo."
             exit 1
           fi
+
+          # El nombre no lleva scope (@algo/), así que va tal cual en la URL.
+          # Si curl ni siquiera llega, el código queda en 000 y cae en el «*».
+          code="$(curl -s -o registry.json -w '%{http_code}' --max-time 30 \
+            "https://registry.npmjs.org/$NAME/$VERSION" || true)"
+          case "$code" in
+            404) ;;
+            200)
+              found="$(jq -r '.dist.integrity // empty' registry.json)"
+              if [ "$found" = "$EXPECTED" ]; then
+                echo "$NAME@$VERSION ya está en el registro con esta misma integridad; no se publica otra vez."
+                echo "already=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              echo "::error::$NAME@$VERSION ya está en el registro con otra integridad ($found). Una versión publicada no se reemplaza: sube la versión."
+              exit 1
+              ;;
+            *)
+              echo "::error::El registro respondió $code al preguntar por $NAME@$VERSION."
+              exit 1
+              ;;
+          esac
+
           tag_args=()
           case "$VERSION" in *-*) tag_args=(--tag next) ;; esac
-          npm stage publish "./$FILENAME" "${tag_args[@]}"
+          npm publish "./$FILENAME" --provenance "${tag_args[@]}"
+
+      # El registro puede tardar unos minutos en mostrar una versión nueva (la
+      # primera vez, más). Se pregunta hasta 20 veces, con 30 s entre una y
+      # otra, y se exige:
+      #   - la integridad que armó build (los mismos bytes),
+      #   - el sello de procedencia de npm (SLSA v1),
+      #   - la etiqueta (next o latest) apuntando a esta versión; esto no se
+      #     exige si la versión ya estaba publicada (re-ejecución): para
+      #     entonces otra versión pudo mover la etiqueta, y eso no es un error.
+      # Peor caso: 20 vueltas de dos curl de 10 s, más 19 esperas de 30 s,
+      # unos 16 min.
+      - name: La versión quedó en el registro
+        env:
+          NAME: ${{ needs.build.outputs.name }}
+          VERSION: ${{ needs.build.outputs.version }}
+          EXPECTED: ${{ needs.build.outputs.integrity }}
+          ALREADY: ${{ steps.publish.outputs.already }}
+        run: |
+          dist_tag=latest
+          case "$VERSION" in *-*) dist_tag=next ;; esac
+          check_tag=1
+          if [ "$ALREADY" = true ]; then check_tag=0; fi
+          integrity="" provenance="" tagged=""
+          for attempt in $(seq 1 20); do
+            if curl -fsS --max-time 10 -o version.json "https://registry.npmjs.org/$NAME/$VERSION"; then
+              integrity="$(jq -r '.dist.integrity // empty' version.json)"
+              provenance="$(jq -r '.dist.attestations.provenance.predicateType // empty' version.json)"
+              if [ -n "$integrity" ] && [ "$integrity" != "$EXPECTED" ]; then
+                echo "::error::El registro tiene $NAME@$VERSION con otra integridad: $integrity (build armó $EXPECTED)."
+                exit 1
+              fi
+            fi
+            if curl -fsS --max-time 10 -o tags.json "https://registry.npmjs.org/-/package/$NAME/dist-tags"; then
+              tagged="$(jq -r --arg t "$dist_tag" '.[$t] // empty' tags.json)"
+            fi
+            if [ "$integrity" = "$EXPECTED" ] && [ -n "$provenance" ] && { [ "$check_tag" = 0 ] || [ "$tagged" = "$VERSION" ]; }; then
+              break
+            fi
+            echo "Intento $attempt: integridad=${integrity:-(nada)} procedencia=${provenance:-(nada)} $dist_tag=${tagged:-(nada)}."
+            if [ "$attempt" -lt 20 ]; then
+              echo "Espero 30 s."
+              sleep 30
+            fi
+          done
+
+          fail=0
+          if [ "$integrity" != "$EXPECTED" ]; then
+            echo "::error::$NAME@$VERSION no aparece en el registro con la integridad esperada ($EXPECTED)."
+            fail=1
+          fi
+          if [ "$provenance" != "https://slsa.dev/provenance/v1" ]; then
+            echo "::error::$NAME@$VERSION no muestra el sello de procedencia de npm (vino «${provenance:-nada}»)."
+            fail=1
+          fi
+          if [ "$tagged" != "$VERSION" ]; then
+            if [ "$check_tag" = 1 ]; then
+              echo "::error::La etiqueta $dist_tag apunta a «${tagged:-nada}», no a $VERSION."
+              fail=1
+            else
+              echo "::notice::Ya estaba publicada; la etiqueta $dist_tag apunta hoy a «${tagged:-nada}»."
+            fi
+          fi
+          [ "$fail" = 0 ] || exit 1
+          {
+            echo "Publicado: $NAME@$VERSION ($dist_tag)"
+            echo "Integridad: $integrity"
+            echo "Procedencia: $provenance"
+          } >> "$GITHUB_STEP_SUMMARY"

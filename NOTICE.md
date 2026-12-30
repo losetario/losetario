@@ -54,10 +54,12 @@ pedirle a su autor un permiso aparte.
 - **Qué se cambió:** nada en los datos de `LAB_LAYOUT`. `LAB_LETTER` (qué
   letra de este paquete corresponde a cada tipo 1–24 de Lab) se armó aquí, lo
   mismo que el código que lee la tabla, la gira y la usa.
-- **Lo que dijo su autor:** según contamos, su autor nos dijo que
-  Carcassonne Lab es código abierto y libre; fecha y medio no constan. Nunca
-  se le pidió permiso para otra licencia: por eso este paquete usa la suya. Fuera de eso, no consta ninguna
-  autorización.
+- **Lo que dijo su autor:** solo hay una comunicación informal suya a este
+  proyecto, según la cual Carcassonne Lab es código abierto y libre. No hay
+  registro escrito de ella: la única fuente es lo que cuenta este proyecto
+  (losetario), y su fecha y su medio no constan. No es una autorización
+  documentada. Nunca se le pidió permiso para otra licencia: por eso este
+  paquete usa la suya. Fuera de eso, no consta ninguna autorización.
 
 ### Algoritmos conocidos, escritos aquí
 

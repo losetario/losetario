@@ -74,7 +74,7 @@ by measuring images of the game's official art. Version 0.4, the one
 published here, was redone from written rules of its own, but it
 keeps the parts of 0.2 that PROVENANCE.md lists, including six road strokes
 copied unchanged. Some rules were written knowing the result, and some choices
-were made by eye after looking at the original tiles: the crossroads houses
+were made by eye after looking at the original tiles. The crossroads houses
 were picked to resemble the earlier drawing. Each tile has the same edges and
 motifs as the game's, so it can be recognized. It was drawn by an AI model (Claude, by Anthropic). We
 commissioned it and made the calls. The full account:

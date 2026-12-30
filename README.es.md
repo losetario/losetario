@@ -75,7 +75,7 @@ midiendo imágenes del arte oficial del juego. La 0.4, que es la que se
 publica, se rehízo con reglas propias escritas, pero conserva de la 0.2 lo que
 lista PROVENANCE.md, entre ello seis trazos de camino copiados tal cual.
 Algunas reglas se escribieron sabiendo el resultado, y algunas decisiones se
-tomaron a ojo después de mirar las losetas originales: las casas del cruce se
+tomaron a ojo después de mirar las losetas originales. Las casas del cruce se
 eligieron para parecerse al dibujo anterior. Cada loseta tiene los mismos lados
 y motivos que la del juego, para que se reconozca. Lo
 dibujó un modelo de IA (Claude, de Anthropic) por encargo nuestro, y las

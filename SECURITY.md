@@ -33,6 +33,19 @@ llega actualizando a esa.
   (medir y hornear el dibujo) solo corren en desarrollo y no salen en el
   paquete publicado.
 
+## Cómo sale cada versión
+
+Publicamos cada versión nueva desde el CI de este repositorio. Una etiqueta
+`v*` sobre un commit de `main` la publica en npm con publicación confiable
+(OIDC): el CI no usa tokens de npm, y npm le pone su sello de procedencia, que
+dice de qué commit y de qué workflow salió. Ese sello es lo que puedes
+comprobar tú: una versión sin él no salió de nuestro CI. Míralo en la página
+del paquete en npm o con `npm audit signatures` en tu proyecto. Cómo se arma
+todo está en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+La `1.0.0-rc.0` es la excepción: la publicamos a mano y no trae ese sello. Sí
+trae una atestación de GitHub (lo cuenta `CHANGELOG.md`).
+
 ---
 
 # Security (English)
@@ -50,3 +63,12 @@ Only we can see it.
 optional peer dependency you install yourself). It makes **no network
 requests** and sends no data anywhere. It only builds SVG and data in memory.
 The tools in `tools/` run during development only and are not published.
+
+**How releases are published.** We publish every new release from this
+repository's CI: a `v*` tag on a commit in `main` publishes it to npm through
+trusted publishing (OIDC). The CI uses no npm tokens, and npm adds its
+provenance statement, which records the commit and workflow it came from. That
+statement is what you can check: a release without it did not come from our
+CI. Look for it on the package's npm page or run `npm audit signatures`.
+`1.0.0-rc.0` is the exception: we published it by hand, so it has no npm
+provenance, only a GitHub attestation (see `CHANGELOG.md`).
