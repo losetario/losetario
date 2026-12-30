@@ -4,6 +4,35 @@ Este archivo se escribe a mano. Cada versión dice qué cambió y, si cambió el
 dibujo, qué losetas se ven distintas. Las reglas de versión están al final de
 la entrada 1.0.0-rc.0.
 
+## 1.0.0-rc.1 — 2026-12-30
+
+Es la primera versión que publica el CI, sin que nadie la apruebe a mano. El
+código y el dibujo no cambian: la carpeta `dist/` es byte a byte la de la
+rc.0. Si usas la rc.0, no tienes que hacer nada para pasar a esta.
+
+### Qué cambia
+
+- **El `README.md` que viaja en el paquete.** Trae el logo, y el párrafo que
+  cuenta de dónde sale el dibujo quedó separado en dos frases. Es lo que
+  muestra la página del paquete en npm.
+- **El `NOTICE.md` que viaja en el paquete.** Cambia cómo está escrito lo de
+  la tabla de Carcassonne Lab, no lo que dice: lo único que hay es una
+  comunicación informal de su autor, sin registro escrito, y eso no es una
+  autorización documentada.
+- Nada más. Las 604 huellas de marcado son las mismas.
+
+### Cómo se publica
+
+Sale de la etiqueta git `v1.0.0-rc.1`. El CI la publica con publicación
+confiable (OIDC), sin tokens, y npm le pone su **sello de procedencia**
+(*provenance*), que dice de qué commit y de qué workflow salió. Puedes
+comprobarlo con `npm audit signatures` en un proyecto que la instale. Cómo
+funciona está en `CONTRIBUTING.md` («Cómo se publica»).
+
+Va con la etiqueta de npm `next`: `losetario@next` instala esta versión.
+`losetario` a secas (`latest`) sigue instalando la rc.0 hasta que salga la
+1.0.0.
+
 ## 1.0.0-rc.0 — 2026-12-30
 
 Es la primera versión pública, y es candidata a 1.0. La publicamos con la

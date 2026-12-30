@@ -1,6 +1,6 @@
 {
   "name": "losetario",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0-rc.1",
   "description": "SVG + React drawings of the 24 base-game tiles, for use with the Carcassonne board game. Unofficial, not affiliated with Hans im Glück.",
   "license": "GPL-3.0-only",
   "author": "Jc Ayala",
