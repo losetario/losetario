@@ -45,7 +45,7 @@ for (const theme of ["light", "dark"] as const) {
 // Las dos páginas con más prosa corrida: Las anclas, y De dónde sale el
 // dibujo, que es la que más aprieta (muchas palabras cortas: «la J, la K»).
 for (const path of ["how/anchors/", "project/provenance/"]) {
-  test(`la prosa va en Source Serif 4 a 17 px y la línea no pasa de 70 caracteres: /${path}`, async ({ page }) => {
+  test(`la prosa va en Source Serif 4 a 17 px y la línea ronda los 65 caracteres: /${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
@@ -83,9 +83,12 @@ for (const path of ["how/anchors/", "project/provenance/"]) {
     expect(perLine.length).toBeGreaterThan(10);
     const sorted = [...perLine].sort((a, b) => a - b);
     const median = sorted[Math.floor(sorted.length / 2)]!;
-    // La línea típica entre 58 y 68; ninguna sobre 70 (la medida, en lamina.css).
+    // La línea típica entre 58 y 68 (la medida, en lamina.css). La más larga
+    // apunta a 70, con dos de holgura: un renglón de letras angostas («la J,
+    // la K») se pasa por una, y el mismo texto no corta igual en macOS que en
+    // el Linux del CI (ahí da 71 donde aquí da 70).
     expect(median).toBeGreaterThanOrEqual(58);
     expect(median).toBeLessThanOrEqual(68);
-    expect(Math.max(...perLine)).toBeLessThanOrEqual(70);
+    expect(Math.max(...perLine)).toBeLessThanOrEqual(72);
   });
 }

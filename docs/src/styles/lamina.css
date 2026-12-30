@@ -188,7 +188,7 @@ h1#_top {
   font-size: var(--sl-text-body);
 }
 /*
- * La medida: ninguna línea pasa de 70 caracteres. «ch» es el ancho del
+ * La medida: la línea más larga apunta a 70 caracteres. «ch» es el ancho del
  * cero, más ancho que una letra media de Source Serif 4, así que va en «em».
  * La línea típica cabe holgada; las que aprietan son las de muchas palabras
  * cortas («la J, la K y la V», en De dónde sale el dibujo). A 17 px, medido
@@ -199,7 +199,8 @@ h1#_top {
  *   31em       63          74               4
  *   30em       62          70               0   ← esta
  *
- * test/a11y/home.a11y.ts lo vuelve a medir en Las anclas y en esa página.
+ * test/a11y/home.a11y.ts lo vuelve a medir en Las anclas y en esa página,
+ * con dos caracteres de holgura: el Linux del CI corta una línea en 71.
  */
 .sl-markdown-content :where(p, li) {
   max-width: 30em;
