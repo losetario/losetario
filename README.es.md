@@ -44,14 +44,29 @@ export default function FirstTile() {
 
 `uid` tiene que ser único en la página: nombra el recorte de la loseta.
 
+Ese archivo es TSX. Necesita un proyecto que compile JSX (Next.js, Vite) y
+React 19 con `react-dom`. En un script de Node sin JSX, usa `createElement` y
+`react-dom/server`:
+
+```js
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { TileSvg, tileById, inlineColors, DAY } from "losetario";
+
+const svg = renderToStaticMarkup(createElement(TileSvg, { t: tileById("D"), uid: "d", size: 160 }));
+console.log(inlineColors(svg, DAY));
+```
+
 ## Qué más hace
 
 - **Día y noche.** El dibujo usa solo variables CSS `--tg-*`. Defínelas con
   `cssVariables(DAY)` o `cssVariables(NIGHT)`.
 - **Dónde va cada ficha.** `anchorOf(id, turn, label)` da el punto de la ficha
   en una ciudad, un camino, un campo o un monasterio, para cada giro, y
-  `figureBox` da la caja donde dibujarla. Una ficha en esa caja no tapa nada
-  construido de la loseta (el monje va en la puerta de su iglesia).
+  `figureBox` da la caja donde dibujarla. Una ficha que cabe en la envolvente
+  (el polígono de la plantilla, en la guía «Dibujar tu propia ficha») no tapa
+  nada construido de la loseta; llenar la caja entera no basta. El monje va
+  en la puerta de su iglesia.
 - **Tres niveles de detalle.** `full`, `mini` y `micro`. `detailFor(px)` elige
   según el tamaño con que se ve la loseta, y así un tablero entero pesa poco.
 - **SVG como texto.** Dibuja con `react-dom/server`, e `inlineColors(svg, DAY)`
@@ -63,6 +78,7 @@ export default function FirstTile() {
 ## Para saber más
 
 - Sitio y referencia: https://losetario.github.io/losetario/
+- Preguntas y errores (no de seguridad): https://github.com/losetario/losetario/issues
 - Código: https://github.com/losetario/losetario
 - Cambios: https://github.com/losetario/losetario/blob/main/CHANGELOG.md
 - Errores: cada `TilesError` trae un `code` estable, y su mensaje termina con

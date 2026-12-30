@@ -90,10 +90,10 @@ describe("lo que prometen los ejemplos", () => {
       [10.5, 23.5],
     ];
     for (const [x, y] of rombo) expect(depthOf(ENVELOPE.standing, x, y), `rombo (${x}, ${y})`).toBeGreaterThanOrEqual(0.5);
-    // El disco acostado: la elipse de centro (20, 20) y radios 15,5 y 7.
+    // El óvalo acostado: la elipse de centro (20, 20) y radios 15,5 y 7.
     for (let k = 0; k < 360; k++) {
       const t = (k / 360) * 2 * Math.PI;
-      expect(depthOf(ENVELOPE.lying, 20 + 15.5 * Math.cos(t), 20 + 7 * Math.sin(t)), `disco a ${k}°`).toBeGreaterThanOrEqual(0.5);
+      expect(depthOf(ENVELOPE.lying, 20 + 15.5 * Math.cos(t), 20 + 7 * Math.sin(t)), `óvalo a ${k}°`).toBeGreaterThanOrEqual(0.5);
     }
   });
 

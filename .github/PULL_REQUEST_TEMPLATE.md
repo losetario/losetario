@@ -9,7 +9,8 @@
 ## Lista
 
 - [ ] No calqué, escaneé ni medí arte oficial de ningún juego.
-- [ ] `pnpm test`, `pnpm typecheck` y `pnpm lint` pasan.
+- [ ] `pnpm --filter losetario test:coverage` (con su mínimo de cobertura), `pnpm typecheck` y `pnpm lint` pasan.
+- [ ] Si cambié el sitio o los ejemplos: corrí lo de «Si cambias el sitio o los ejemplos» en `CONTRIBUTING.md`.
 - [ ] Si cambió el dibujo: corrí `pnpm bake` y regeneré las huellas a propósito, en el mismo commit.
 - [ ] Si cambió el dibujo o la API: lo anoté en `CHANGELOG.md` (ver la regla de versiones en `CONTRIBUTING.md`).
 - [ ] Acepto que mi aporte se publique bajo GPL-3.0-only.

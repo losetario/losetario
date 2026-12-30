@@ -1,8 +1,8 @@
 // La loseta con el lugar de cada ficha marcado.
 //
 // Cada ancla (anchorOf) se marca con una figura abstracta, dibujada dentro de
-// la caja que da la librería (figureBox): un rombo si va de pie, un disco
-// aplastado si va acostada (el granjero). No es un meeple: es la forma más
+// la caja que da la librería (figureBox): un rombo si va de pie, un óvalo
+// si va acostada (el granjero). No es un meeple: es la forma más
 // simple que cabe en la envolvente.
 //
 //   ┌──────────┐
@@ -44,7 +44,7 @@ function figurePath(box: { x: number; y: number; width: number; height: number }
   const cx = x + w / 2;
   const cy = y + hgt / 2;
   if (!lying) return `M${cx} ${y}L${x + w} ${cy}L${cx} ${y + hgt}L${x} ${cy}Z`;
-  // Acostada: un disco aplastado, del ancho de la caja y un tercio de su alto.
+  // Acostada: un óvalo, del ancho de la caja y un tercio de su alto.
   const rx = w / 2;
   const ry = hgt / 3;
   return `M${x} ${cy}A${rx} ${ry} 0 1 0 ${x + w} ${cy}A${rx} ${ry} 0 1 0 ${x} ${cy}Z`;

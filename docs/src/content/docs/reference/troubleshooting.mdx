@@ -34,9 +34,9 @@ Ninguno de estos lanza un `TilesError`. Por eso cuestan: la página se ve mal y 
   </div>
 </div>
 
-**Qué ves.** Un cuadrado negro, o una loseta con capas sin color.
+**Qué ves.** Un cuadrado negro, o una loseta con algunas capas negras y otras sin borde.
 
-**Por qué.** El dibujo no trae colores: escribe cada uno como `var(--tg-…)`. Si ningún elemento que contiene la loseta define esas variables, el navegador no tiene con qué pintar.
+**Por qué.** El dibujo no trae colores: escribe cada uno como `var(--tg-…)`. Si ningún elemento que contiene la loseta define esas variables, el navegador no tiene con qué pintar: un relleno sin su variable sale negro y un trazo sin su variable no se dibuja.
 
 **Cómo se arregla.** Define la paleta con `cssVariables(DAY)` en una regla que alcance a la loseta. Lo normal es `.tile-glyph`, la clase de `TileSvg`. Si dibujas `TileArt` en tu propio `<svg>`, ponle esa clase o define las variables en un elemento que lo contenga. Para un SVG que sale de la página, usa `inlineColors`. Más en [Los colores de día y de noche](../palette/).
 

@@ -37,6 +37,8 @@ try {
 
 El código es lo estable. El texto del mensaje puede cambiar entre versiones: no lo compares.
 
+El tipo del código es `TilesError["code"]`: `"unknown-tile" | "unknown-field" | "missing-color"`. El paquete no lo exporta aparte.
+
 ## Lo que no lanza
 
 Casi nada público falla por un dato raro. `anchorOf`, `elementAt`, `drawnAt`, `shapeOf` y `fromLab` dan `null`. `labelAt` da `""`. `toTurn` lleva cualquier giro a uno válido. Un campo que no existe en `tints` no se pinta.
@@ -45,7 +47,7 @@ Lo que no lanza error pero igual confunde está en [Problemas frecuentes](../tro
 
 ## Las direcciones
 
-Cada mensaje enlaza a `https://losetario.github.io/losetario/en/reference/errors/<código>/`. Esas direcciones son contrato en toda la 1.x. Van bajo `/en/` porque el mensaje está en inglés; mientras no estén traducidas, ahí se ve la página en español con un aviso.
+Cada mensaje enlaza a `https://losetario.github.io/losetario/en/reference/errors/<código>/`. Esas direcciones son contrato en toda la 1.x. Van bajo `/en/` porque el mensaje está en inglés, y esas tres páginas están en inglés.
 
 Una falla del dibujo por dentro, como un trazo que no se sabe leer, no es un error de uso. Esa sigue siendo un `Error` común, sin código.
 

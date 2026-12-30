@@ -80,8 +80,26 @@ const day = theme("lamina-dia", "light", {
   punct: "#4a4134",
 });
 
+// El idioma de cada bloque (el «Copiar», el rótulo de la terminal). En /en/
+// salía en español por dos razones:
+//
+//   1. Starlight saca el idioma del primer tramo de la dirección de la página,
+//      y aquí el sitio vive bajo /losetario/: ese tramo nunca es «en». Aquí
+//      miramos el tramo que sigue a la base, o la carpeta del archivo.
+//   2. Starlight deja sus textos en español como los de por defecto y, para
+//      «en», solo pasa los que trae src/content/i18n/en.json. Ese archivo los
+//      trae.
+const BASE_EN = "/losetario/en/";
+const DOCS_EN = "/src/content/docs/en/";
+
+function blockLang({ file }) {
+  const where = file.url && file.url.protocol !== "file:" ? file.url.pathname : (file.path ?? "").replace(/\\/g, "/");
+  return where.startsWith(BASE_EN) || where.includes(DOCS_EN) ? "en" : "es-CL";
+}
+
 export default defineEcConfig({
   themes: [night, day],
+  getBlockLocale: blockLang,
   // Las líneas largas se doblan: un ejemplo se lee entero, sin barra de desplazamiento.
   defaultProps: { wrap: true, preserveIndent: true },
   styleOverrides: {

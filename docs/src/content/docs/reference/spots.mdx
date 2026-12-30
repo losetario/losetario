@@ -26,7 +26,7 @@ Esta entrada no dibuja ni importa React. Dice dónde va una ficha; la ficha la d
 
 <figure class="lamina-figura">
   <Spots id="D" size={200} names="text" label="auto" />
-  <figcaption>Las anclas de la D. Cada figura llena la caja que da <code>figureBox</code>: un rombo de pie, un disco acostado.</figcaption>
+  <figcaption>Las anclas de la D. Cada figura marca la caja que da <code>figureBox</code>: un rombo de pie, un óvalo acostado. Es una muestra del tamaño de la caja, no una ficha: la tuya va dentro de la envolvente.</figcaption>
 </figure>
 
 ## El ancla de un elemento
@@ -48,7 +48,7 @@ El [ancla](../../project/glossary/) del elemento `label` en la loseta **ya girad
 - **Hay un ancla propia por giro.** Las torres y los árboles quedan siempre derechos, así que lo que estorba cambia al girar. No gires tú el punto del giro 0.
 - **No lanza.** Una loseta que no existe o una etiqueta que no es suya dan `null`.
 
-De un ancla prometemos lo que garantiza, no sus coordenadas. Una ficha dibujada en su caja cabe en la loseta y no tapa nada construido. Las coordenadas pueden moverse en una versión menor. Guarda la etiqueta, nunca el punto.
+De un ancla prometemos lo que garantiza, no sus coordenadas. Una ficha que cabe en la envolvente, dibujada en su caja tal cual, no tapa nada construido. La envolvente es el polígono que publica [Dibujar tu propia ficha](../../guides/draw-your-figure/); la caja entera no basta, porque en algunas anclas sus esquinas tocan algo construido. Las coordenadas pueden moverse en una versión menor. Guarda la etiqueta, nunca el punto.
 
 ## La caja de la ficha
 
@@ -67,7 +67,7 @@ export declare function figureBox(anchor: Anchor, pose: FigurePose, scale?: numb
 
 `poseOf` dice si la ficha va de pie o acostada: las de campo (`F…`) van acostadas y las demás de pie.
 
-`figureBox` da la caja donde se dibuja la ficha: centrada en el ancla y nunca a menos de 3 unidades del borde. Dibuja tu ficha llenando esa caja, sin escalas propias. La guía [Dibujar tu propia ficha](../../guides/draw-your-figure/) cuenta qué forma cabe adentro.
+`figureBox` da la caja donde se dibuja la ficha: centrada en el ancla y nunca a menos de 3 unidades del borde. Pon tu ficha en esa caja sin escalas propias, dibujada dentro de la plantilla que publica [Dibujar tu propia ficha](../../guides/draw-your-figure/).
 
 `scale` agranda la ficha desde el centro y la vuelve a acotar al borde. Con `scale` mayor que 1 la garantía no vale: la ficha agrandada puede tapar parte del dibujo.
 

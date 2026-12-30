@@ -1,9 +1,10 @@
 // La barra lateral entera, según el mapa del sitio.
 //
-// Cada entrada nombra la página por su slug: Starlight toma la etiqueta del
-// título de la página, en el idioma que se está viendo. Si la página falta,
-// el build falla. Por eso cada slug de aquí tiene su página, aunque sea una
-// que diga «en construcción».
+// Cada entrada nombra la página por su slug: en español, Starlight toma la
+// etiqueta del título de la página. En inglés la etiqueta va aquí, en
+// `translations`, porque la mayoría de las páginas todavía no tiene versión
+// en inglés y, sin esto, la barra lateral de /en/ salía en español. Si la
+// página falta, el build falla. Por eso cada slug de aquí tiene su página.
 //
 // Las rutas van en inglés: quedan para siempre y el código ya está en inglés.
 // La Galería se arma sola con lo que haya en src/content/docs/gallery/.
@@ -12,63 +13,63 @@ const group = (label, en, items, extra = {}) => ({ label, translations: { en }, 
 
 export const sidebar = [
   group("Empezar", "Get started", [
-    { slug: "start" },
-    { slug: "start/first-tile" },
-    { slug: "start/day-and-night" },
-    { slug: "start/place-a-figure" },
+    { slug: "start", translations: { en: "Install" } },
+    { slug: "start/first-tile", translations: { en: "Your first tile" } },
+    { slug: "start/day-and-night", translations: { en: "Day and night" } },
+    { slug: "start/place-a-figure", translations: { en: "Place a figure" } },
   ]),
   group("Guías", "Guides", [
-    { slug: "guides" },
-    { slug: "guides/nextjs" },
-    { slug: "guides/vite" },
-    { slug: "guides/svg-as-text" },
-    { slug: "guides/whole-board" },
-    { slug: "guides/paint-fields" },
-    { slug: "guides/under-the-pointer" },
-    { slug: "guides/themes" },
-    { slug: "guides/draw-your-figure" },
-    { slug: "guides/accessibility" },
-    { slug: "guides/carcassonne-lab" },
+    { slug: "guides", translations: { en: "Guides" } },
+    { slug: "guides/nextjs", translations: { en: "Next.js and Server Components" } },
+    { slug: "guides/vite", translations: { en: "Vite" } },
+    { slug: "guides/svg-as-text", translations: { en: "SVG as text" } },
+    { slug: "guides/whole-board", translations: { en: "A whole board" } },
+    { slug: "guides/paint-fields", translations: { en: "Paint fields" } },
+    { slug: "guides/under-the-pointer", translations: { en: "What is under the pointer" } },
+    { slug: "guides/themes", translations: { en: "Themes and variables" } },
+    { slug: "guides/draw-your-figure", translations: { en: "Draw your own figure" } },
+    { slug: "guides/accessibility", translations: { en: "Accessibility: name each tile" } },
+    { slug: "guides/carcassonne-lab", translations: { en: "Read Carcassonne Lab games" } },
   ]),
   group("Galería", "Gallery", [{ autogenerate: { directory: "gallery" } }], { collapsed: true }),
-  group("Probar", "Try it", [{ slug: "play" }]),
+  group("Probar", "Try it", [{ slug: "play", translations: { en: "Try it" } }]),
   group("Referencia", "Reference", [
-    { slug: "reference" },
+    { slug: "reference", translations: { en: "Reference" } },
     group("Entradas", "Entry points", [
-      { slug: "reference/root" },
-      { slug: "reference/tileart" },
-      { slug: "reference/tileback" },
-      { slug: "reference/tiles" },
-      { slug: "reference/spots" },
-      { slug: "reference/fields" },
-      { slug: "reference/palette" },
+      { slug: "reference/root", translations: { en: "The package root" } },
+      { slug: "reference/tileart", translations: { en: "The tile component" } },
+      { slug: "reference/tileback", translations: { en: "The back of a tile" } },
+      { slug: "reference/tiles", translations: { en: "The 24 tiles and their edges" } },
+      { slug: "reference/spots", translations: { en: "Where each figure goes" } },
+      { slug: "reference/fields", translations: { en: "The outline of each field" } },
+      { slug: "reference/palette", translations: { en: "Day and night colours" } },
     ]),
-    { slug: "reference/markup" },
-    { slug: "reference/css-variables" },
+    { slug: "reference/markup", translations: { en: "Stable markup" } },
+    { slug: "reference/css-variables", translations: { en: "CSS variables" } },
     group("Errores", "Errors", [
-      { slug: "reference/errors" },
-      { slug: "reference/errors/unknown-tile" },
-      { slug: "reference/errors/unknown-field" },
-      { slug: "reference/errors/missing-color" },
+      { slug: "reference/errors", translations: { en: "Errors" } },
+      { slug: "reference/errors/unknown-tile", translations: { en: "Unknown tile" } },
+      { slug: "reference/errors/unknown-field", translations: { en: "Unknown field" } },
+      { slug: "reference/errors/missing-color", translations: { en: "Missing colour" } },
     ]),
-    { slug: "reference/troubleshooting" },
+    { slug: "reference/troubleshooting", translations: { en: "Troubleshooting" } },
   ]),
   group("Cómo está hecho", "How it is made", [
-    { slug: "how" },
-    { slug: "how/measure-once" },
-    { slug: "how/anchors" },
-    { slug: "how/56-and-72" },
-    { slug: "how/village" },
-    { slug: "how/ids" },
+    { slug: "how", translations: { en: "How it is made" } },
+    { slug: "how/measure-once", translations: { en: "Measure once, draw from a table" } },
+    { slug: "how/anchors", translations: { en: "What anchors guarantee" } },
+    { slug: "how/56-and-72", translations: { en: "Why 56 and 72 px" } },
+    { slug: "how/village", translations: { en: "The village" } },
+    { slug: "how/ids", translations: { en: "Ids that never clash" } },
   ]),
   group("Proyecto", "Project", [
-    { slug: "project" },
-    { slug: "project/provenance" },
-    { slug: "project/brand" },
-    { slug: "project/license" },
-    { slug: "project/security" },
-    { slug: "project/contributing" },
-    { slug: "project/changelog" },
-    { slug: "project/glossary" },
+    { slug: "project", translations: { en: "Project" } },
+    { slug: "project/provenance", translations: { en: "Where the drawing comes from" } },
+    { slug: "project/brand", translations: { en: "Trademarks and no affiliation" } },
+    { slug: "project/license", translations: { en: "License and credits" } },
+    { slug: "project/security", translations: { en: "Security" } },
+    { slug: "project/contributing", translations: { en: "Contributing" } },
+    { slug: "project/changelog", translations: { en: "Changes" } },
+    { slug: "project/glossary", translations: { en: "Glossary" } },
   ]),
 ];

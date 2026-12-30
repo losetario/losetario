@@ -21,13 +21,13 @@ import Spots from "../../../components/Spots";
   </div>
 </div>
 
-La ficha de este ejemplo es un rombo. Puedes dibujar la tuya: basta con que quepa en la caja.
+La ficha de este ejemplo es un rombo, dibujado en la plantilla de la ficha de pie. Puedes dibujar la tuya: basta con que quepa en la envolvente, el polígono que publica [Dibujar tu propia ficha](../../guides/draw-your-figure/). La caja entera no basta: en algunas anclas, sus esquinas tocan algo construido.
 
 ## Pieza por pieza
 
 - **`anchorOf("D", 0, "C2")`** da el punto de apoyo del elemento `C2` en la loseta girada. Si la loseta no tiene ese elemento, da `null`.
 - **`poseOf("C2")`** dice si la ficha va de pie o acostada. Los granjeros, los de campo (`F…`), van acostados.
-- **`figureBox(ancla, pose)`** da la caja `{ x, y, width, height }`, en unidades de la loseta (de 0 a 100). Cabe entera en la loseta.
+- **`figureBox(ancla, pose)`** da la caja `{ x, y, width, height }`, en unidades de la loseta (de 0 a 100). Cabe entera en la loseta. Un `<svg>` anidado con el `viewBox` de la plantilla la llena sin cuentas.
 - **`TileArt`** dibuja la loseta dentro de tu propio `<svg>`, en 100 × 100 unidades.
 
 ## Cada elemento tiene su lugar

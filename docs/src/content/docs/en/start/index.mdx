@@ -11,12 +11,14 @@ import checkSource from "../../../../examples/check-install.mjs?raw";
 <p class="lamina-logro"><strong>What you will get:</strong> losetario installed and working.</p>
 
 ```sh
-pnpm add losetario
+pnpm add losetario@next
 ```
 
-With npm it is `npm install losetario`. With yarn, `yarn add losetario`.
+With npm it is `npm install losetario@next`. With yarn, `yarn add losetario@next`.
 
-Check that it arrived. This file runs in Node, without React:
+Until 1.0.0 is out, ask for the release candidate with `@next`, as the README says. It is the one that comes from our CI with its npm provenance statement. Plain `losetario` still installs `1.0.0-rc.0`, which has none.
+
+Check that it works. This file runs in Node, without React:
 
 <Code code={checkSource} lang="js" title="check.mjs" />
 
@@ -28,7 +30,7 @@ The edge names (`ciudad`, `camino`, `campo`) are part of the data, so they stay 
 - **React 19, to draw.** The components (`TileSvg`, `TileArt`, `TileBack`) use it. The package does not install it: your project brings it.
 - **Nothing else for the data.** The `losetario/tiles`, `losetario/spots`, `losetario/fields` and `losetario/palette` subpaths do not load React.
 
-The package is ESM only and ships its own TypeScript types.
+The package is ESM only and ships its own TypeScript types. We test the types with TypeScript 5.9, in strict mode. The code targets ES2022, and in the browser it only uses SVG and CSS variables. We test the site in Chromium; other browsers have no tests of their own.
 
 ## What is inside
 

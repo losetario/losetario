@@ -30,3 +30,15 @@ npm start
 ```
 
 Este ejemplo instala `losetario` desde el `.tgz`, no desde el workspace.
+
+## Contra el paquete publicado
+
+Si copiaste esta carpeta fuera del repo, no necesitas el `.tgz`. Cambia en
+`package.json` la dependencia `"losetario": "file:./losetario.tgz"` por la
+versión de npm, o instálala directo:
+
+```sh
+npm install losetario@next
+npm run build
+npm start
+```

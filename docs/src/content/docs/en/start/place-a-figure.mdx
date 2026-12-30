@@ -21,13 +21,13 @@ import Spots from "../../../../components/Spots";
   </div>
 </div>
 
-The figure in this example is a diamond. You can draw your own: it only has to fit in the box.
+The figure in this example is a diamond, drawn in the standing figure's template. You can draw your own: it only has to fit in the envelope, the polygon published in [Draw your own figure](../../guides/draw-your-figure/) (in Spanish for now). The whole box is not enough: on some anchors, its corners touch something built.
 
 ## Piece by piece
 
 - **`anchorOf("D", 0, "C2")`** gives the resting point of feature `C2` on the turned tile. If the tile has no such feature, it gives `null`.
 - **`poseOf("C2")`** says whether the figure stands or lies down. Farmers, the ones on fields (`F…`), lie down.
-- **`figureBox(anchor, pose)`** gives the box `{ x, y, width, height }`, in tile units (0 to 100). It fits entirely inside the tile.
+- **`figureBox(anchor, pose)`** gives the box `{ x, y, width, height }`, in tile units (0 to 100). It fits entirely inside the tile. A nested `<svg>` with the template's `viewBox` fills it with no maths.
 - **`TileArt`** draws the tile inside your own `<svg>`, in 100 × 100 units.
 
 ## Every feature has its place

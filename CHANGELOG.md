@@ -4,6 +4,21 @@ Este archivo se escribe a mano. Cada versión dice qué cambió y, si cambió el
 dibujo, qué losetas se ven distintas. Las reglas de versión están al final de
 la entrada 1.0.0-rc.0.
 
+## Sin publicar
+
+Solo documentación. El código y el dibujo no cambian.
+
+- **La garantía de las anclas se mide sobre la envolvente, no sobre la caja.**
+  La promesa de la 1.0 (más abajo, en la rc.0) dice «una ficha que cabe en su
+  caja». La garantía, y la prueba que la cuida, valen para una ficha que cabe
+  en la **envolvente**: el polígono de la plantilla de «Dibujar tu propia
+  ficha», dentro de la caja de `figureBox`. Llenar la caja entera no basta: en
+  algunas anclas sus esquinas tocan algo construido. El README, la referencia
+  y «Poner una ficha» ya lo dicen así.
+- **Cuándo sale la 1.0.0.** Cuando la versión candidata lleve 14 días sin
+  incidentes en los sitios que ya la usan. Hasta entonces, `losetario@next`
+  instala la última candidata.
+
 ## 1.0.0-rc.1 — 2026-12-30
 
 Es la primera versión que publica el CI, sin que nadie la apruebe a mano. El
@@ -36,9 +51,10 @@ Va con la etiqueta de npm `next`: `losetario@next` instala esta versión.
 ## 1.0.0-rc.0 — 2026-12-30
 
 Es la primera versión pública, y es candidata a 1.0. La publicamos con la
-etiqueta de npm `next`. Como es la única versión real del paquete, npm dejó
-también `latest` apuntando a ella: hoy `losetario` y `losetario@next`
-instalan lo mismo.
+etiqueta de npm `next`. Como era la única versión real del paquete, npm dejó
+también `latest` apuntando a ella: al publicarse, `losetario` y
+`losetario@next` instalaban lo mismo. Desde la rc.1, `next` apunta a la
+última candidata.
 
 En npm aparece además una versión `0.0.0-stage`. Es un marcador vacío que npm
 creó al registrar el nombre; no es una versión de la librería.

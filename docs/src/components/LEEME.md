@@ -25,7 +25,7 @@ lo genera el build desde la librería, en `src/styles/generated/tiles.css`).
 4. **Enlaces relativos o con `import.meta.env.BASE_URL`.** El sitio vive en
    `/losetario/`: un `href="/algo"` a secas sale roto (la prueba lo detecta).
 5. **Nada de meeples.** Para mostrar una ficha usa `Spots` (un rombo o un
-   disco dentro de la caja que da la librería).
+   óvalo dentro de la caja que da la librería).
 
 ## Rutas de importación
 
@@ -149,7 +149,7 @@ import TileFigure from "../components/TileFigure";
 ## `Spots`: la loseta con sus anclas
 
 Marca cada ancla (`anchorOf`) con una figura abstracta dentro de la caja que
-da `figureBox`: un rombo si va de pie, un disco aplastado si va acostada
+da `figureBox`: un rombo si va de pie, un óvalo si va acostada
 (los campos, `F…`). Lee las etiquetas de la grilla de la loseta y salta las
 que no tienen ancla (el caserío `X0` de los cruces).
 

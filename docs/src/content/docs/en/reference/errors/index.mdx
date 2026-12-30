@@ -1,0 +1,54 @@
+---
+title: Errors
+description: The three TilesError codes, what causes each one and where its page is.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import unknownTile from "../../../../../examples/reference/errors/unknown-tile.provoke.en.ts";
+
+<p class="lamina-logro"><strong>What you will get:</strong> recognise an error from the package and reach the page that explains it.</p>
+
+<Code code={unknownTile?.message ?? ""} lang="txt" title="An error from the package, as it arrives" />
+
+Every usage error from the package is a `TilesError`, with a code. The message is in English, it is short, and it ends with the address of its code's page.
+
+## The three codes
+
+| Code | What happened | Thrown by |
+| --- | --- | --- |
+| [`unknown-tile`](unknown-tile/) | A letter that is not a tile (A to X) | `tileById`, `layoutOf`, `fieldPath` |
+| [`unknown-field`](unknown-field/) | A field that tile does not have | `fieldPath` |
+| [`missing-color`](missing-color/) | A colour the palette does not have, while writing it into the SVG | `inlineColors` |
+
+## Decide by the code
+
+```ts
+import { tileById, TilesError, type TileId } from "losetario/tiles";
+
+const letter = "d";
+try {
+  tileById(letter as TileId);
+} catch (error) {
+  if (error instanceof TilesError && error.code === "unknown-tile") {
+    console.log(`"${letter}" is not a tile`);
+  }
+}
+```
+
+The code is what stays stable. The text of the message can change between versions: do not compare it.
+
+The type of the code is `TilesError["code"]`: `"unknown-tile" | "unknown-field" | "missing-color"`. The package has no separate export for it.
+
+## What does not throw
+
+Almost nothing public fails on odd input. `anchorOf`, `elementAt`, `drawnAt`, `shapeOf` and `fromLab` give `null`. `labelAt` gives `""`. `toTurn` turns any rotation into a valid one. A field in `tints` that does not exist is not painted.
+
+What does not throw but still confuses is in [Troubleshooting](../troubleshooting/) (in Spanish for now).
+
+## The addresses
+
+Every message links to `https://losetario.github.io/losetario/en/reference/errors/<code>/`. Those addresses are part of the contract for the whole 1.x series.
+
+A failure inside the drawing, such as a path that cannot be read, is not a usage error. That one is still a plain `Error`, with no code.
+
+Next: [Unknown tile](unknown-tile/).

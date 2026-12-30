@@ -162,6 +162,6 @@ export declare class TilesError extends Error {
 
 Todo error de uso del paquete es un `TilesError`. Funcionan `instanceof TilesError` e `instanceof Error`. Decide por `code`: el texto del mensaje puede cambiar entre versiones.
 
-El mensaje va en inglés y termina con la dirección de la página que explica ese código. Hay tres códigos, cada uno con su página en [Errores](../errors/). El tipo `TilesErrorCode` no sale por ninguna entrada: compara contra el texto del código.
+El mensaje va en inglés y termina con la dirección de la página que explica ese código. Hay tres códigos, cada uno con su página en [Errores](../errors/). El tipo `TilesErrorCode` no sale por ninguna entrada, así que no lo puedes importar: compara contra el texto del código y, si necesitas el tipo, escribe `TilesError["code"]`.
 
 Sigue con [Dónde va cada ficha](../spots/).

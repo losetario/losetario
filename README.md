@@ -43,14 +43,29 @@ export default function FirstTile() {
 
 `uid` must be unique on the page: it names the tile's clip path.
 
+That file is TSX. It needs a project that compiles JSX (Next.js, Vite) and
+React 19 with `react-dom`. In a plain Node script there is no JSX: use
+`createElement` and `react-dom/server` instead.
+
+```js
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { TileSvg, tileById, inlineColors, DAY } from "losetario";
+
+const svg = renderToStaticMarkup(createElement(TileSvg, { t: tileById("D"), uid: "d", size: 160 }));
+console.log(inlineColors(svg, DAY));
+```
+
 ## What else it does
 
 - **Day and night.** The drawing uses only `--tg-*` CSS variables. Set them
   with `cssVariables(DAY)` or `cssVariables(NIGHT)`.
 - **Where each figure goes.** `anchorOf(id, turn, label)` gives the spot for a
   figure on a city, road, field or monastery, for every turn, and `figureBox`
-  gives the box to draw it in. A figure in that box covers nothing built on
-  the tile (the monk stands at the door of its church).
+  gives the box to draw it in. A figure that stays inside the envelope (the
+  template polygon in the guide «Draw your own figure») covers nothing built
+  on the tile; filling the whole box is not enough. The monk stands at the
+  door of its church.
 - **Three levels of detail.** `full`, `mini` and `micro`. `detailFor(px)`
   picks one from the size the tile is shown at, so a whole board stays light.
 - **SVG as text.** Render with `react-dom/server`, and `inlineColors(svg, DAY)`
@@ -61,7 +76,12 @@ export default function FirstTile() {
 
 ## Learn more
 
-- Site and reference: https://losetario.github.io/losetario/
+Most of the documentation is in Spanish for now. Get started, the error
+pages, License and the summary of Provenance are in English. The type
+comments your editor shows (`dist/*.d.ts`) are in Spanish too.
+
+- Site and reference: https://losetario.github.io/losetario/en/
+- Questions and bugs (not security): https://github.com/losetario/losetario/issues
 - Source: https://github.com/losetario/losetario
 - Changes: https://github.com/losetario/losetario/blob/main/CHANGELOG.md
 - Errors: every `TilesError` has a stable `code`, and its message ends with

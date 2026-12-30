@@ -25,12 +25,38 @@ El paquete vive en `packages/tiles`. Desde la raíz tienes atajos para lo de
 todos los días:
 
 ```bash
-pnpm test         # las pruebas (vitest)
-pnpm typecheck    # tipos (tsc --noEmit)
-pnpm lint         # eslint
-pnpm build        # compila a packages/tiles/dist (tsdown)
+pnpm test         # las pruebas (vitest), unos 45 s
+pnpm typecheck    # tipos (tsc --noEmit), unos segundos
+pnpm lint         # eslint, unos segundos
+pnpm build        # compila a packages/tiles/dist (tsdown), unos segundos
 pnpm test:types   # compila y corre las pruebas de tipos de test/types
 ```
+
+El CI no corre `pnpm test` a secas: corre las pruebas con cobertura y exige
+un mínimo (`packages/tiles/vitest.config.ts`: 98 % de sentencias, 94 % de
+ramas, 99 % de funciones y 99 % de líneas). Un PR que pasa `pnpm test` puede
+quedar rojo por cobertura. Antes de abrirlo, corre:
+
+```bash
+pnpm --filter losetario test:coverage   # unos 2 minutos
+```
+
+### Si cambias el sitio o los ejemplos
+
+El CI también arma el sitio (`docs/`) y prueba los ejemplos de `examples/`.
+El sitio usa el paquete compilado, así que primero va el build:
+
+```bash
+pnpm --filter losetario build
+pnpm --filter losetario-docs check    # astro check, unos 15 s
+pnpm --filter losetario-docs build    # el sitio, unos 10 s
+pnpm --filter losetario-docs test     # vitest, unos segundos
+pnpm --filter losetario-docs exec playwright install chromium   # una vez
+pnpm --filter losetario-docs test:a11y                          # accesibilidad
+```
+
+Los ejemplos de `examples/` se prueban contra el `.tgz` (ver más abajo
+`pnpm pack:tgz`), desde la raíz: `node examples/check.mjs`.
 
 Para revisar el paquete tal como se publica, entra a `packages/tiles` y córrelos
 en este orden:
@@ -129,9 +155,12 @@ vez)», más abajo).
 
    ```bash
    git switch main && git pull
-   git tag -a v1.0.0-rc.1 -m "losetario 1.0.0-rc.1"
-   git push origin v1.0.0-rc.1
+   git tag -a vX.Y.Z -m "losetario X.Y.Z"
+   git push origin vX.Y.Z
    ```
+
+   Cambia `X.Y.Z` por la versión de `packages/tiles/package.json`. Una
+   etiqueta que ya existe no se vuelve a crear: cada versión lleva la suya.
 
 Con eso corre `.github/workflows/release.yml`:
 
@@ -146,6 +175,8 @@ etiqueta v*
                byte a byte, sale con npm publish por
                OIDC y con el sello de procedencia de npm; después espera a que
                el registro lo muestre con esa misma integridad
+  └─► release  la release de GitHub, con la entrada de CHANGELOG.md y el
+               mismo .tgz (el único job que escribe en el repo)
 ```
 
 Una versión con guion (`1.0.0-rc.1`) sale con la etiqueta de npm `next`; una

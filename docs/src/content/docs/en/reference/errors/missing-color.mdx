@@ -1,0 +1,46 @@
+---
+title: Missing colour
+description: "missing-color: inlineColors found a variable in the SVG that the palette does not have."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../../../components/reference/show";
+import provoke from "../../../../../examples/reference/errors/missing-color.provoke.en.ts";
+import provokeSource from "../../../../../examples/reference/errors/missing-color.provoke.en.ts?raw";
+import avoid from "../../../../../examples/reference/errors/missing-color.avoid.en.ts";
+import avoidSource from "../../../../../examples/reference/errors/missing-color.avoid.en.ts?raw";
+
+<p class="lamina-mono"><code>missing-color</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> write the colours into the SVG without missing any.</p>
+
+<Code code={provoke?.message ?? ""} lang="txt" title="The message" />
+
+## What happened
+
+`inlineColors` replaces each `var(--name)` in the SVG with its colour, taken from the palette. It found one the palette does not have. The message names the missing variable.
+
+## How to cause it
+
+<Code code={provokeSource} lang="ts" title="missing-color.provoke.en.ts" />
+<Code code={show(provoke)} lang="js" title="What it catches" />
+
+It happens in two cases:
+
+- **The SVG carries a variable of your own**, such as a field painted with `fill: "var(--player-red)"`. On the page it works, because your stylesheet defines it. `inlineColors` does not know it.
+- **The palette is incomplete**: a hand-made object missing some of the 20 variables.
+
+## Why it throws
+
+`inlineColors` exists for places with no stylesheet: an `<img>`, an email, an `.svg` file. There, a leftover `var(` has nothing to define it, so the fill that uses it comes out black or the stroke is not drawn. Better to find out when the file is made than to see it later.
+
+## How to fix it
+
+<Code code={avoidSource} lang="ts" title="missing-color.avoid.en.ts" />
+<Code code={show(avoid)} lang="js" title="What it returns" />
+
+- **Write out the colour of your painted fields**, `"#c0392b"` rather than a variable, when the SVG goes to a file.
+- **Pass a complete palette.** Use `DAY` or `NIGHT` as they are, or a copy with the same 20 names. The list is in [CSS variables](../../css-variables/) (in Spanish for now).
+- **If the SVG carries variables of your own**, replace them with their colour yourself before calling `inlineColors`.
+
+Next: [Troubleshooting](../../troubleshooting/) (in Spanish for now).

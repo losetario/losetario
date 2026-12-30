@@ -49,7 +49,7 @@ export declare function TileArt({ t, turn: anyTurn, uid, tints, detail, houses: 
 Dibuja la loseta en un `<g>`, en 100 × 100 unidades, para ponerla dentro de un `<svg>` tuyo: un tablero, una lámina, una jugada.
 
 - **`t`** es un objeto de `BASE_TILES`, tal cual. Pídelo con `tileById`: no armes copias.
-- **`turn`** gira en sentido horario. Acepta cualquier número y lo lleva a 0, 90, 180 o 270.
+- **`turn`** gira en sentido horario. En los tipos es `Turn` (0, 90, 180 o 270), así que TypeScript no acepta un `number` cualquiera. En ejecución lleva cualquier número a uno de esos cuatro. Si el giro te llega de afuera como número, pásalo por `toTurn(n)`.
 - **`uid`** tiene que ser único en la página. Con dos iguales, una loseta se recorta con la forma de la otra ([la demostración](../troubleshooting/)).
 - **`detail`** vale `"full"` si no lo pasas. En un tablero, pásale `detailFor(px)`.
 - **`tints`** pinta campos enteros. `TileSvg` no lo tiene: para pintar, usa `TileArt`.

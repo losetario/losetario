@@ -14,6 +14,9 @@ import { TileArt, tileById, detailFor, cssVariables, DAY, type TileId, type Turn
 /** El tamaño con que se VE cada casilla en pantalla, en píxeles. */
 const CELL_PX = 48;
 
+/** El aire para la sombra del canto, que se sale 3 unidades a la derecha y 4 hacia abajo. */
+const SHADOW = 4;
+
 // Fila por fila: [letra, giro horario].
 export const BOARD: [TileId, Turn][][] = [
   [["W", 90], ["H", 180], ["V", 180], ["P", 90]],
@@ -24,14 +27,16 @@ export const BOARD: [TileId, Turn][][] = [
 export default function Board() {
   const rows = BOARD.length;
   const columns = BOARD[0].length;
+  const width = columns * 100 + SHADOW;
+  const height = rows * 100 + SHADOW;
   return (
     <>
       <style>{`.mesa { ${cssVariables(DAY)} }`}</style>
       <svg
         className="mesa"
-        viewBox={`0 0 ${columns * 100} ${rows * 100}`}
-        width={columns * CELL_PX}
-        height={rows * CELL_PX}
+        viewBox={`0 0 ${width} ${height}`}
+        width={(width * CELL_PX) / 100}
+        height={(height * CELL_PX) / 100}
         role="img"
         aria-label="Tablero de 4 por 3 losetas unidas por caminos y ciudades"
       >

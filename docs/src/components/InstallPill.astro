@@ -1,7 +1,10 @@
 ---
 // El comando de instalación del Inicio, en línea con «Empezar»:
 //
-//   [ pnpm add losetario  ⧉ ]   [ EMPEZAR → ]   Ver la galería · Probar
+//   [ pnpm add losetario@next  ⧉ ]   [ EMPEZAR → ]   Ver la galería · Probar
+//
+// Va con @next mientras dure la serie candidata (rc): es la que trae el sello
+// de procedencia de npm. Al salir la 1.0.0 vuelve a ser `pnpm add losetario`.
 //
 // El botón de copiar se ve siempre (no solo al pasar el puntero). El aviso
 // «Copiado.» va en un role="status" para que un lector de pantalla lo diga.
@@ -12,7 +15,7 @@ interface Props {
   lang?: "es" | "en";
 }
 
-const { command = "pnpm add losetario", lang = "es" } = Astro.props;
+const { command = "pnpm add losetario@next", lang = "es" } = Astro.props;
 const words =
   lang === "en"
     ? { copy: "Copy the install command", done: "Copied.", fail: "Could not copy. Select the text." }

@@ -31,7 +31,7 @@ El dibujo escribe cada color como `var(--tg-…)`. Alguien tiene que definir esa
 - **En una página**, con una regla CSS. `cssVariables` escribe la paleta lista para pegar. Las variables se heredan, así que sirven en `.tile-glyph` o en cualquier elemento que contenga las losetas.
 - **Fuera de una página**, como un `<img>` o un correo, con `inlineColors`. Escribe los colores dentro del SVG.
 
-Una variable sin definir deja esa capa sin color. Si faltan todas, la loseta sale negra: lo muestra [Problemas frecuentes](../troubleshooting/).
+Si falta una variable, el relleno que la usa sale negro y el trazo que la usa no se dibuja. Si faltan todas, la loseta sale negra: lo muestra [Problemas frecuentes](../troubleshooting/).
 
 ## Los nombres son contrato
 

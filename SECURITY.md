@@ -21,7 +21,8 @@ ayuda mucho.
 ## Versiones con arreglos
 
 Solo la **última versión 1.x** publicada. Si usas una anterior, el arreglo
-llega actualizando a esa.
+llega actualizando a esa. Mientras no salga la 1.0.0, solo la **última
+versión candidata** (la que instala `losetario@next`).
 
 ## Qué hace el paquete (y qué no)
 
@@ -57,7 +58,9 @@ Only we can see it.
 
 **Response time.** You'll get a first reply within **5 business days**.
 
-**Supported versions.** Only the **latest 1.x** release gets fixes.
+**Supported versions.** Only the **latest 1.x** release gets fixes. Until
+1.0.0 is out, only the **latest release candidate** (what `losetario@next`
+installs).
 
 **What the package does.** It has **no runtime dependencies** (React is an
 optional peer dependency you install yourself). It makes **no network

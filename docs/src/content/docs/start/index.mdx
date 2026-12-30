@@ -11,12 +11,14 @@ import checkSource from "../../../examples/check-install.mjs?raw";
 <p class="lamina-logro"><strong>Qué vas a lograr:</strong> tener losetario instalado y ver que responde.</p>
 
 ```sh
-pnpm add losetario
+pnpm add losetario@next
 ```
 
-Con npm es `npm install losetario`. Con yarn, `yarn add losetario`.
+Con npm es `npm install losetario@next`. Con yarn, `yarn add losetario@next`.
 
-Comprueba que llegó. Este archivo corre en Node, sin React:
+Mientras no salga la 1.0.0, pide la versión candidata con `@next`, como dice el README. Es la que sale de nuestro CI con su sello de procedencia de npm. `losetario` a secas instala todavía la `1.0.0-rc.0`, que no lo trae.
+
+Comprueba que responde. Este archivo corre en Node, sin React:
 
 <Code code={checkSource} lang="js" title="comprobar.mjs" />
 
@@ -26,7 +28,7 @@ Comprueba que llegó. Este archivo corre en Node, sin React:
 - **React 19, para dibujar.** Los componentes (`TileSvg`, `TileArt`, `TileBack`) lo usan. El paquete no lo instala: lo pone tu proyecto.
 - **Nada más para los datos.** Las subrutas `losetario/tiles`, `losetario/spots`, `losetario/fields` y `losetario/palette` no cargan React.
 
-El paquete es solo ESM y trae sus tipos de TypeScript.
+El paquete es solo ESM y trae sus tipos de TypeScript. Los tipos los probamos con TypeScript 5.9, en modo estricto. El código sale en ES2022 y en el navegador solo usa SVG y variables CSS. El sitio lo probamos en Chromium; otros navegadores no tienen pruebas propias.
 
 ## Qué trae
 

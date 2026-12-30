@@ -27,3 +27,14 @@ npm start
 Este ejemplo instala `losetario` desde el `.tgz`, igual que lo haría cualquiera desde npm. No usa el código del workspace.
 
 `node ../check.mjs` corre este ejemplo y el de Next, y revisa lo que dibujan.
+
+## Contra el paquete publicado
+
+Si copiaste esta carpeta fuera del repo, no necesitas el `.tgz`. Cambia en
+`package.json` la dependencia `"losetario": "file:./losetario.tgz"` por la
+versión de npm, o instálala directo:
+
+```sh
+npm install losetario@next
+npm start
+```

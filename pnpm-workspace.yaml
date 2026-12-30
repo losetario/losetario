@@ -1,3 +1,15 @@
 packages:
   - "packages/*"
   - "docs"
+
+# Ninguna versión entra al lockfile antes de llevar 7 días publicada
+# (10080 minutos). Es la misma regla que el cooldown de 7 días de
+# .github/dependabot.yml: Dependabot la pasa a pnpm como minimumReleaseAge y,
+# con la caché vacía de su runner, revisa TODAS las entradas del lockfile,
+# directas y transitivas. Si una sola tiene menos de 7 días, falla con
+# ERR_PNPM_NO_MATURE_MATCHING_VERSION y no abre ningún PR.
+#
+# Con esto, un `pnpm add` o `pnpm update` local rechaza lo mismo que
+# rechazaría Dependabot. `pnpm install` con el lockfile al día no resuelve
+# nada nuevo y sigue pasando. Si cambias un número, cambia el otro.
+minimumReleaseAge: 10080

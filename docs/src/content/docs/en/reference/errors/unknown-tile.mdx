@@ -1,0 +1,45 @@
+---
+title: Unknown tile
+description: "unknown-tile: you asked for a tile with a letter that is not between A and X."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../../../components/reference/show";
+import provoke from "../../../../../examples/reference/errors/unknown-tile.provoke.en.ts";
+import provokeSource from "../../../../../examples/reference/errors/unknown-tile.provoke.en.ts?raw";
+import avoid from "../../../../../examples/reference/errors/unknown-tile.avoid.en.ts";
+import avoidSource from "../../../../../examples/reference/errors/unknown-tile.avoid.en.ts?raw";
+
+<p class="lamina-mono"><code>unknown-tile</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> see why there was no tile, and ask for it safely.</p>
+
+<Code code={provoke?.message ?? ""} lang="txt" title="The message" />
+
+## What happened
+
+You passed `tileById`, `layoutOf` or `fieldPath` a letter that is not a tile. Tiles go from `"A"` to `"X"`, upper case and one character long. The message names the letter that arrived; if it was not a string, it names its type (`"number"`, `"undefined"`).
+
+## How to cause it
+
+<Code code={provokeSource} lang="ts" title="unknown-tile.provoke.en.ts" />
+<Code code={show(provoke)} lang="js" title="What it catches" />
+
+## Why it throws
+
+These three functions have no useful empty answer. Returning the tile or the grid of another letter would be worse: the error would surface further away, without naming the letter.
+
+The other functions do not throw on a bad letter. `anchorOf`, `elementAt`, `drawnAt` and `shapeOf` give `null`, and `labelAt` gives `""`.
+
+## How to fix it
+
+<Code code={avoidSource} lang="ts" title="unknown-tile.avoid.en.ts" />
+<Code code={show(avoid)} lang="js" title="What it returns" />
+
+- **Check with `isTileId`** anything that comes from outside: a URL, a form, a database. If it says `false`, do not call `tileById`.
+- **Upper-case the letter** if your source writes it in lower case. `"d"` is not a tile; `"D"` is.
+- **If the letter comes from Carcassonne Lab**, translate it with [`fromLab`](../../tiles/) (in Spanish for now). Lab numbers its tiles from 1 to 24.
+
+With TypeScript, the `TileId` type already warns you if you type a letter by hand that does not exist. The error shows up when the letter arrives at run time.
+
+Next: [Unknown field](../unknown-field/).

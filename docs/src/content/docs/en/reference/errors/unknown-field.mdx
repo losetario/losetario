@@ -1,0 +1,55 @@
+---
+title: Unknown field
+description: "unknown-field: you asked fieldPath for a field that tile does not have."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../../../components/TileFigure";
+import { show } from "../../../../../components/reference/show";
+import provoke from "../../../../../examples/reference/errors/unknown-field.provoke.en.ts";
+import provokeSource from "../../../../../examples/reference/errors/unknown-field.provoke.en.ts?raw";
+import avoid from "../../../../../examples/reference/errors/unknown-field.avoid.en.ts";
+import avoidSource from "../../../../../examples/reference/errors/unknown-field.avoid.en.ts?raw";
+
+<p class="lamina-mono"><code>unknown-field</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> ask only for the fields the tile has.</p>
+
+<Code code={provoke?.message ?? ""} lang="txt" title="The message" />
+
+## What happened
+
+You asked `fieldPath` for the outline of a field that tile does not have. Each tile has its own fields: D has `F3` and `F4`; L has `F5`, `F6` and `F7`. The message names the tile and the label.
+
+## How to cause it
+
+<Code code={provokeSource} lang="ts" title="unknown-field.provoke.en.ts" />
+<Code code={show(provoke)} lang="js" title="What it catches" />
+
+<TileFigure
+  caption="Tiles D and L. D has two fields, F3 and F4; L has three, F5, F6 and F7."
+  items={[
+    { id: "D", note: "F3 · F4" },
+    { id: "L", note: "F5 · F6 · F7" },
+  ]}
+/>
+
+## Why it throws
+
+`fieldPath` returns a path, and no empty path would be of any use. Giving the outline of another field would paint the wrong place without warning.
+
+Two cases do not throw, and they are worth knowing:
+
+- **Tiles with a single field**, and C, which has none, do not check the label. Any `label` gives the whole square.
+- **`tints` on `TileArt`** silently skips a field that does not exist. It does not throw: that field is simply not painted.
+
+## How to fix it
+
+<Code code={avoidSource} lang="ts" title="unknown-field.avoid.en.ts" />
+<Code code={show(avoid)} lang="js" title="What it returns" />
+
+- **Ask first with `fieldLabels`**, exported from the root. It gives the set of the tile's fields.
+- **Labels do not change with the turn.** `F3` is still `F3` on all four turns, and `fieldPath` always answers for the unturned tile.
+- **Only fields start with `F`.** A city (`C2`) or a road (`R1`) has no field outline; its shape comes from [`shapeOf`](../../spots/) (in Spanish for now).
+
+Next: [Missing colour](../missing-color/).

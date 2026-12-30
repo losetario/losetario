@@ -30,7 +30,7 @@ It is a component with no state and no hooks. It runs the same as a Server Compo
 - **`uid`** keeps this tile's internal ids apart. It must be unique on the page.
 - **`size`** is the side in pixels. It includes the margin for the shadow.
 - **`label`** gives it a name: the SVG becomes an image with `role="img"`. Without `label`, it is decorative.
-- **`cssVariables(DAY)`** writes the colours as CSS variables. Without them, the tile has no colour.
+- **`cssVariables(DAY)`** writes the colours as CSS variables. Without them, the tile comes out black: a fill without its variable is black, and a stroke without its variable is not drawn.
 
 ## Turning it
 
