@@ -31,6 +31,7 @@ export default function Board() {
   const height = rows * 100 + SHADOW;
   return (
     <>
+      {/* "mesa" es una clase tuya: cualquier nombre sirve, solo tiene que envolver las losetas. */}
       <style>{`.mesa { ${cssVariables(DAY)} }`}</style>
       <svg
         className="mesa"

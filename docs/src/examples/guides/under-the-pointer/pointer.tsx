@@ -19,6 +19,8 @@ export function tilePoint(clientX: number, clientY: number, box: { left: number;
 
 const ID: TileId = "L";
 const TURN: Turn = 0;
+// El <div> que escucha el puntero mide lo mismo que el SVG: tilePoint mide el div.
+const SIZE = 200;
 
 export default function Pointer() {
   const [under, setUnder] = useState<string | null>(null);
@@ -31,8 +33,8 @@ export default function Pointer() {
   return (
     <div>
       <style>{`.puntero .tile-glyph { ${cssVariables(DAY)} }`}</style>
-      <div className="puntero" onPointerMove={onMove} onPointerLeave={() => setUnder(null)} style={{ width: 200, height: 200 }}>
-        <TileSvg t={tileById(ID)} turn={TURN} uid="puntero-l" size={200} label="Ciudad al norte, cruce de caminos al este, sur y oeste" />
+      <div className="puntero" onPointerMove={onMove} onPointerLeave={() => setUnder(null)} style={{ width: SIZE, height: SIZE }}>
+        <TileSvg t={tileById(ID)} turn={TURN} uid="puntero-l" size={SIZE} label="Ciudad al norte, cruce de caminos al este, sur y oeste" />
       </div>
       <p aria-live="polite">{under ? `Bajo el puntero: ${under}` : "Pasa el puntero sobre la loseta."}</p>
     </div>

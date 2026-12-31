@@ -1,5 +1,5 @@
 // The first example: one tile, in colour, with its `uid` and an accessible name.
-// Same code as first-tile.tsx; only the label changes.
+// It is tile D at 160 px, in the day colours.
 import { TileSvg, tileById, cssVariables, DAY } from "losetario";
 
 export default function FirstTile() {

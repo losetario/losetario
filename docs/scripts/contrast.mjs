@@ -8,6 +8,9 @@
 //   src/styles/lamina.css  ─┼─► un mapa de variables por tema ─► cada par ─► razón
 //   ec.config.mjs          ─┘   (se resuelven los var() en cadena)
 //
+// Los bloques de código llevan un tema propio y oscuro en los dos modos: sus
+// colores se miden contra el fondo del bloque.
+//
 // El texto pide 4,5:1. Los controles, el foco y los bordes que dicen «aquí
 // hay algo que se toca» piden 3:1 (WCAG 1.4.11). La línea decorativa no entra:
 // es solo adorno.
@@ -138,7 +141,6 @@ export const PAIRS = [
   ["rótulo del botón primario", "--sl-color-black", "--lamina-accion", TEXT],
   ["página actual en la barra lateral", "--sl-color-text-invert", "--sl-color-text-accent", TEXT],
   ["botón de Probar al pasar el puntero", "--lamina-fondo", "--lamina-accion-alta", TEXT],
-  ["aviso de copiado del código", "--lamina-fondo", "--lamina-titulo", TEXT],
   ["buscador: texto / fondo del diálogo", "--sl-color-gray-2", "--sl-color-black", TEXT],
   ["buscador: título de resultado / fondo", "--sl-color-white", "--sl-color-black", TEXT],
   ["buscador: ayuda del campo / fondo", "--sl-color-gray-3", "--sl-color-black", TEXT],
@@ -158,19 +160,25 @@ export const PAIRS = [
   ["borde de la advertencia", "--sl-color-orange", "--sl-color-orange-low", 1], // adorno: la caja se lee por su fondo
 ];
 
-/** Los colores del tema de Expressive Code: cada token contra su bloque y la página. */
+/**
+ * Los colores del tema de los bloques de código. El tema es uno solo (Monokai,
+ * oscuro) y se ve igual de día y de noche, así que cada color se mide contra
+ * el fondo del bloque, que es donde de verdad se pinta, y no contra la página.
+ */
 async function codePairs() {
   const { default: ec } = await import(pathToFileURL(join(DOCS, "ec.config.mjs")).href);
   return ec.themes.flatMap((t) => {
-    const theme = t.type === "dark" ? "night" : "day";
     const bg = t.colors["editor.background"];
-    const page = resolve(themeVars(theme), "var(--sl-color-bg)");
+    const bar = t.colors["titleBar.activeBackground"];
     const fgs = new Map([["texto", t.colors["editor.foreground"]], ["número de línea", t.colors["editorLineNumber.foreground"]]]);
     for (const tok of t.tokenColors) fgs.set(`sintaxis ${tok.scope[0]}`, tok.settings.foreground);
-    return [...fgs].flatMap(([what, fg]) => [
-      { theme, what: `código: ${what} / bloque`, fg, bg, min: TEXT },
-      { theme, what: `código: ${what} / página`, fg, bg: page, min: TEXT },
-    ]);
+    const rows = [...fgs].map(([what, fg]) => ({ what: `código: ${what} / bloque`, fg, bg, min: TEXT }));
+    rows.push({ what: "código: título / barra", fg: t.colors["titleBar.activeForeground"], bg: bar, min: TEXT });
+    rows.push({ what: "código: título / pestaña", fg: t.colors["tab.activeForeground"], bg: t.colors["tab.activeBackground"], min: TEXT });
+    rows.push({ what: "código: borde del botón de copiar", fg: ec.styleOverrides.frames.inlineButtonBorder, bg, min: UI });
+    rows.push({ what: "código: foco", fg: t.colors.focusBorder, bg, min: UI });
+    rows.push({ what: "código: aviso de copiado", fg: ec.styleOverrides.frames.tooltipSuccessForeground, bg: ec.styleOverrides.frames.tooltipSuccessBackground, min: TEXT });
+    return ["day", "night"].flatMap((theme) => rows.map((r) => ({ theme, ...r })));
   });
 }
 

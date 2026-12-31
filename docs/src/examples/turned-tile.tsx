@@ -1,3 +1,4 @@
+// La misma D girada 90° en sentido horario: la ciudad pasa al este, y el label lo dice.
 import { TileSvg, tileById, cssVariables, DAY } from "losetario";
 
 export default function TurnedTile() {

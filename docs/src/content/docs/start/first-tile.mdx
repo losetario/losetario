@@ -26,10 +26,11 @@ Es un componente sin estado ni hooks. Corre igual como Server Component.
 
 ## Pieza por pieza
 
-- **`tileById("D")`** trae la loseta D del catálogo. Las letras van de la A a la X.
+- **`tileById("D")`** trae la loseta D del catálogo. Las letras van de la A a la X; cuál es cuál lo muestra la [Galería](../../gallery/).
 - **`uid`** distingue los id internos de esta loseta. Tiene que ser único en la página.
 - **`size`** es el lado en píxeles. Incluye el margen de la sombra.
 - **`label`** le da nombre: el SVG pasa a ser una imagen con `role="img"`. Sin `label`, queda decorativo.
+- **`.tile-glyph`** es la clase que `TileSvg` pone en su `<svg>`. La regla del `<style>` le da ahí los colores.
 - **`cssVariables(DAY)`** escribe los colores como variables CSS. Sin ellos, la loseta sale negra: un relleno sin su variable sale negro y un trazo sin su variable no se dibuja.
 
 ## Girarla

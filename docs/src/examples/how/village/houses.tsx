@@ -21,6 +21,7 @@ export default function Houses() {
         {HOUSES.map(({ houses, label }) => (
           <svg key={houses} className="tile-glyph" viewBox="-4 -4 112 112" width={180} height={180} role="img" aria-label={label}>
             <TileArt t={tileById("C")} uid={`aldea-${houses}`} detail="full" houses={houses} />
+            {/* La ficha de pie de «Poner una ficha»: la caja de figureBox con la plantilla de 38 × 48. Solo marca dónde queda el caballero. */}
             <svg x={box.x} y={box.y} width={box.width} height={box.height} viewBox="0 0 38 48">
               <path d="M21.5 5.5L32.5 23.5L21.5 41.5L10.5 23.5Z" fill="#1e3a5f" stroke="#f7efdf" strokeWidth={1} strokeLinejoin="round" />
             </svg>

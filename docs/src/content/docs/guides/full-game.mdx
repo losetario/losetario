@@ -1,0 +1,94 @@
+---
+title: Una partida completa
+description: Una partida simulada de principio a fin, con el tablero que crece jugada a jugada y las fichas en sus anclas.
+sidebar:
+  order: 11
+# Sin la columna «En esta página»: el tablero necesita ese ancho.
+tableOfContents: false
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Game from "../../../examples/guides/full-game/game.tsx";
+import gameSource from "../../../examples/guides/full-game/game.tsx?raw";
+import Snapshot from "../../../examples/guides/full-game/game-board.tsx";
+import boardSource from "../../../examples/guides/full-game/game-board.tsx?raw";
+import simulationSource from "../../../examples/guides/full-game/simulation.ts?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> ver cómo calzan todas las piezas en un uso real: un estado que cambia y un tablero que lo dibuja.</p>
+
+Esta es una partida de 72 losetas entre dos jugadores. Avanza de a una jugada o déjala correr.
+
+<div class="lamina-demo not-content">
+  <Game client:visible />
+</div>
+
+No cuenta puntos ni sabe de quién es una ciudad: eso lo hace un motor de reglas, y losetario no trae uno. Lo que ves es lo que sí hace la librería: dibujar cada loseta en su casilla, con el detalle justo, y decir dónde va cada ficha.
+
+## Las tres piezas
+
+Una aplicación que usa losetario tiene estas tres partes, y conviene tenerlas separadas:
+
+| Archivo | Qué hace | Qué usa de losetario |
+| --- | --- | --- |
+| `simulation.ts` | Decide la partida: qué loseta va en qué casilla. | Solo datos: `edges`, `count`, `rotateEdges`, `anchorOf` |
+| `game-board.tsx` | Dibuja un momento de la partida. | `TileArt`, `detailFor`, `figureBox`, `poseOf`, `cssVariables` |
+| `game.tsx` | Guarda en qué jugada vas y pone los botones. | Nada |
+
+En tu aplicación, la primera parte ya existe: es tu servidor, tu motor o una partida guardada. Las otras dos son las que escribes con losetario.
+
+## 1. El estado: una lista de jugadas
+
+Una jugada dice qué loseta, con qué giro, en qué casilla, quién la puso y dónde dejó una ficha. La partida entera es una lista de jugadas.
+
+<Code code={simulationSource} lang="ts" title="simulation.ts" />
+
+Lo que conviene mirar:
+
+- **`touching`** es la regla de calce. `rotateEdges(tile.edges, turn)` da los cuatro lados ya girados, en orden norte, este, sur y oeste. Dos losetas vecinas calzan si el lado de una es igual al lado opuesto de la otra.
+- **`shuffledBag`** arma la bolsa con `count`: cada loseta trae cuántas copias hay en el juego. Son 72 en total.
+- **`figurePlaces`** pregunta qué lugares de la loseta tienen ancla. `layoutOf(id, turn)` da las etiquetas de la loseta y `anchorOf` devuelve `null` en las que no reciben ficha.
+- **La semilla** hace que la partida se repita. La misma semilla da las mismas jugadas, en el servidor y en el navegador.
+
+Este archivo no importa React y no dibuja nada.
+
+## 2. El dibujo: una función del estado
+
+`GameBoard` recibe las jugadas y devuelve un `<svg>`. No guarda nada: las mismas jugadas dan el mismo tablero.
+
+<Code code={boardSource} lang="tsx" title="game-board.tsx" />
+
+Este es el tablero de la misma partida en la jugada 29, dibujado al construir esta página, sin JavaScript en el navegador:
+
+<div class="lamina-demo not-content">
+  <Snapshot />
+</div>
+
+Lo que conviene mirar:
+
+- **Un solo `<svg>`.** Cada loseta es un `TileArt` dentro de un `<g>` corrido a su casilla. El `viewBox` empieza en la casilla más al noroeste, que puede tener coordenadas negativas.
+- **`frame`** fija el tamaño con la partida entera. Sin él, el tablero cambiaría de tamaño con cada loseta nueva.
+- **`width`** es el ancho que el tablero puede ocupar. De ahí sale el tamaño de cada casilla, y **`detailFor(cellPx)`** elige el detalle para ese tamaño. En un teléfono las casillas miden unos 40 px y cada loseta baja sola a `micro`.
+- **Un `uid` por casilla**, sacado de su posición. Así dos losetas iguales no comparten recortes.
+- **La ficha** va en un `<svg>` anidado del tamaño de `figureBox`. `poseOf` dice si va de pie o acostada: acostada en los campos, de pie en lo demás.
+
+## 3. El tiempo: un número
+
+El componente de arriba guarda la semilla y cuántas losetas hay en la mesa. El tablero, la frase y las fichas que quedan salen de esos dos números.
+
+<Code code={gameSource} lang="tsx" title="game.tsx" />
+
+Lo que conviene mirar:
+
+- **`useMemo`** calcula la partida una vez por semilla. Avanzar una jugada no la recalcula: solo corta la lista en otro punto.
+- **`setStep((current) => current + 1)`** usa el valor actual, no el que había cuando se creó el botón. Así el intervalo de «Reproducir» nunca cuenta con un número viejo.
+- **`ResizeObserver`** mide el ancho real de la mesa y se lo pasa al tablero. Por eso el detalle es el correcto en un teléfono y en un monitor. Hasta que mide, y en el tablero fijo de más arriba, el `max-width: 100%` del `<svg>` evita que se salga de la página.
+- **`role="status"`** hace que un lector de pantalla anuncie cada jugada. El tablero lleva su propio nombre en `aria-label`.
+- Este archivo es el único que corre en el navegador. En Next.js lleva `"use client"` en la primera línea; los otros dos pueden quedarse en el servidor.
+
+## Llevarlo a tu aplicación
+
+1. Cambia `simulation.ts` por tu fuente real de jugadas. Mientras entregues la misma forma (`id`, `turn`, `x`, `y`, `player`, `figure`), `GameBoard` no cambia.
+2. Cambia el peón de `FIGURE` por tu ficha. [Dibujar tu propia ficha](../draw-your-figure/) trae la plantilla y dice qué forma cabe.
+3. Para marcar de quién es un campo, mira [Pintar campos](../paint-fields/). Para saber qué hay bajo un clic, [Qué hay bajo el puntero](../under-the-pointer/).
+
+Sigue con la [Referencia](../../reference/).

@@ -28,8 +28,7 @@ React 19 es opcional (va como `peerDependency`). Lo necesitas para los component
 
 ```tsx
 // El primer ejemplo: una loseta con color, con su `uid` y con nombre accesible.
-// Este mismo archivo es el que muestran el README y el sitio, y el que compila
-// la prueba de humo: si deja de funcionar, se nota en los tres lados.
+// Es la D a 160 px, con los colores de día.
 import { TileSvg, tileById, cssVariables, DAY } from "losetario";
 
 export default function FirstTile() {

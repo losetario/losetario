@@ -25,7 +25,7 @@ Cambia el tema de esta página con el selector de arriba. La loseta cambia con �
 
 ## Cómo funciona
 
-El dibujo no trae colores fijos: usa variables CSS como `--tg-grass` o `--tg-city`. Cada tema las define sobre la clase `tile-glyph`, que llevan todas las losetas.
+El dibujo no trae colores fijos: usa variables CSS como `--tg-grass` o `--tg-city`. Cada tema las define sobre la clase `tile-glyph`, que `TileSvg` pone en su `<svg>`. Si dibujas `TileArt` dentro de tu propio `<svg>`, ponle tú esa clase o define las variables en un elemento que lo contenga.
 
 - **`DAY`** y **`NIGHT`** son las dos paletas.
 - **`cssVariables(paleta)`** las vuelve texto CSS, listo para una regla.

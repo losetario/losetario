@@ -16,6 +16,8 @@ const PLAYED: [number, number][] = [
 ];
 
 const CELL_PX = 80;
+// El aire para la sombra del canto, que se sale 3 unidades a la derecha y 4 hacia abajo.
+const SHADOW = 4;
 
 export default function FromLab() {
   // Lo que no es una loseta de Lab se salta en vez de romper el dibujo.
@@ -23,7 +25,7 @@ export default function FromLab() {
   return (
     <>
       <style>{`.desde-lab { ${cssVariables(DAY)} }`}</style>
-      <svg className="desde-lab" viewBox={`0 0 ${tiles.length * 100} 100`} width={tiles.length * CELL_PX} height={CELL_PX} role="img" aria-label={`Losetas leídas de Carcassonne Lab: ${tiles.map(({ id, turn }) => `${id} a ${turn}°`).join(", ")}`}>
+      <svg className="desde-lab" viewBox={`0 0 ${tiles.length * 100 + SHADOW} ${100 + SHADOW}`} width={((tiles.length * 100 + SHADOW) * CELL_PX) / 100} height={((100 + SHADOW) * CELL_PX) / 100} role="img" aria-label={`Losetas leídas de Carcassonne Lab: ${tiles.map(({ id, turn }) => `${id} a ${turn}°`).join(", ")}`}>
         {tiles.map(({ id, turn }, i) => (
           <g key={i} transform={`translate(${i * 100} 0)`}>
             <TileArt t={tileById(id)} turn={turn} uid={`lab-${i}`} detail={detailFor(CELL_PX)} />

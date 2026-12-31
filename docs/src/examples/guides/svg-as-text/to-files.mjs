@@ -2,8 +2,10 @@
 //
 //   node to-files.mjs   →   loseta-R.svg y loseta-R.png en esta carpeta
 //
-// Sin JSX: createElement corre en Node tal cual. El .png lo hace sharp, que
-// instalas aparte (npm install sharp). Casi ninguna red social acepta SVG.
+// Necesita: npm install losetario@next react react-dom sharp
+//
+// Sin JSX: createElement corre en Node tal cual. El .png lo hace sharp.
+// Casi ninguna red social acepta SVG.
 import { writeFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
