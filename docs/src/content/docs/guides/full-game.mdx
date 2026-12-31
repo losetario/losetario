@@ -81,7 +81,7 @@ Lo que conviene mirar:
 
 - **`useMemo`** calcula la partida una vez por semilla. Avanzar una jugada no la recalcula: solo corta la lista en otro punto.
 - **`setStep((current) => current + 1)`** usa el valor actual, no el que había cuando se creó el botón. Así el intervalo de «Reproducir» nunca cuenta con un número viejo.
-- **`ResizeObserver`** mide el ancho real de la mesa y se lo pasa al tablero. Por eso el detalle es el correcto en un teléfono y en un monitor.
+- **`ResizeObserver`** mide el ancho real de la mesa y se lo pasa al tablero. Por eso el detalle es el correcto en un teléfono y en un monitor. Hasta que mide, y en el tablero fijo de más arriba, el `max-width: 100%` del `<svg>` evita que se salga de la página.
 - **`role="status"`** hace que un lector de pantalla anuncie cada jugada. El tablero lleva su propio nombre en `aria-label`.
 - Este archivo es el único que corre en el navegador. En Next.js lleva `"use client"` en la primera línea; los otros dos pueden quedarse en el servidor.
 

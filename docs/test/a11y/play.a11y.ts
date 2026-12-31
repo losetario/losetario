@@ -5,6 +5,11 @@ import { axeViolations } from "./axe";
 
 const tile = (page: import("@playwright/test").Page) => page.locator('.play-escenario svg[role="img"]');
 
+// La página llega dibujada desde el servidor y recién después React la toma.
+// Hasta ese momento una tecla o un clic no cambian nada. Astro saca el
+// atributo `ssr` de la isla cuando ya está viva: se espera eso antes de tocar.
+const alive = (page: import("@playwright/test").Page) => expect(page.locator("astro-island[ssr]:has(.play-marco)")).toHaveCount(0);
+
 for (const theme of ["light", "dark"] as const) {
   for (const path of ["play/", "play/?t=R&turn=90&detail=micro&palette=night", "project/provenance/", "project/glossary/"]) {
     test(`axe: /${path} (${theme})`, async ({ page }) => {
@@ -26,6 +31,7 @@ test("play: lee el estado de la URL al cargar", async ({ page }) => {
 test("play: con el teclado se gira y la URL y el nombre siguen", async ({ page }) => {
   await page.goto("play/");
   await expect(tile(page)).toHaveAttribute("aria-label", "Ciudad al norte, camino de este a oeste");
+  await alive(page);
   const zero = page.getByRole("radio", { name: "0°", exact: true });
   await zero.focus();
   await page.keyboard.press("ArrowRight");
@@ -43,6 +49,7 @@ test("play: copiar el JSX deja el código en el portapapeles", async ({ page, co
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("play/?t=W");
   await expect(tile(page)).toHaveAttribute("aria-label", /.+/);
+  await alive(page);
   await page.getByRole("button", { name: "Copiar JSX" }).click();
   await expect(page.locator(".play-aviso")).toHaveText("Copiado.");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -67,6 +74,7 @@ test("play: el giro se anima 180 ms, y nada si se pidió calma", async ({ page }
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("play/");
   await expect(tile(page)).toHaveAttribute("aria-label", /.+/);
+  await alive(page);
   await turn();
   await expect(page).toHaveURL(/\?turn=90$/);
   expect(await giros()).toEqual([180]);

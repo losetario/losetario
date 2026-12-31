@@ -49,6 +49,8 @@ export function GameBoard({ moves, frame = moves, width = 720 }: Props) {
         viewBox={`${minX * 100} ${minY * 100} ${units.width} ${units.height}`}
         width={(units.width * cellPx) / 100}
         height={(units.height * cellPx) / 100}
+        // Si la página es más angosta que `width`, el dibujo se achica en vez de salirse.
+        style={{ maxWidth: "100%", height: "auto" }}
         role="img"
         aria-label={`Tablero con ${moves.length} losetas`}
       >
