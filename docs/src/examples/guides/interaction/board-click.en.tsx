@@ -7,8 +7,11 @@
 //
 // What you pick is highlighted whole with shapeOf: the outline of that city,
 // that road or that field inside its tile.
+//
+// elementAt looks at the ground. If the click lands on something built (a house,
+// a tower, the square of a crossroads), drawnAt answers "block" and the text says so.
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
-import { TileArt, tileById, elementAt, shapeOf, cssVariables, DAY, type TileId, type Turn } from "losetario";
+import { TileArt, tileById, elementAt, drawnAt, shapeOf, cssVariables, DAY, type TileId, type Turn } from "losetario";
 
 // Row by row: [letter, clockwise turn]. Each side matches its neighbour.
 const BOARD: [TileId, Turn][][] = [
@@ -23,7 +26,7 @@ const SHADOW = 4;
 const WIDTH = COLUMNS * 100 + SHADOW;
 const HEIGHT = ROWS * 100 + SHADOW;
 
-type Pick = { column: number; row: number; label: string | null };
+type Pick = { column: number; row: number; label: string | null; built: boolean };
 
 /**
  * Turns a point on the screen into a cell and a point inside its tile.
@@ -40,6 +43,9 @@ export function boardPoint(clientX: number, clientY: number, box: { left: number
 
 const NAMES: Record<string, string> = { C: "a city", R: "a road", F: "a field", M: "a monastery" };
 
+// What is at a point of a cell: the ground element and whether something is built on top.
+const lookAt = (id: TileId, turn: Turn, x: number, y: number) => ({ label: elementAt(id, turn, x, y), built: drawnAt(id, turn, x, y) === "block" });
+
 export default function BoardClick() {
   const [pick, setPick] = useState<Pick | null>(null);
 
@@ -47,7 +53,7 @@ export default function BoardClick() {
     const point = boardPoint(event.clientX, event.clientY, event.currentTarget.getBoundingClientRect());
     if (!point) return setPick(null);
     const [id, turn] = BOARD[point.row][point.column];
-    setPick({ column: point.column, row: point.row, label: elementAt(id, turn, point.x, point.y) });
+    setPick({ column: point.column, row: point.row, ...lookAt(id, turn, point.x, point.y) });
   }
 
   // With the keyboard there is no point: Enter or Space pick the centre of the cell.
@@ -55,7 +61,7 @@ export default function BoardClick() {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
     const [id, turn] = BOARD[row][column];
-    setPick({ column, row, label: elementAt(id, turn, 50, 50) });
+    setPick({ column, row, ...lookAt(id, turn, 50, 50) });
   }
 
   const picked = pick && BOARD[pick.row][pick.column];
@@ -82,7 +88,7 @@ export default function BoardClick() {
       </svg>
       <p role="status">
         {pick && picked
-          ? `Cell (${pick.column + 1}, ${pick.row + 1}): tile ${picked[0]} turned ${picked[1]}°. There is ${pick.label ? `${NAMES[pick.label[0]]} (${pick.label})` : "something without a label"} there.`
+          ? `Cell (${pick.column + 1}, ${pick.row + 1}): tile ${picked[0]} turned ${picked[1]}°. ${pick.built ? "On something built. Under it there is" : "There is"} ${pick.label ? `${NAMES[pick.label[0]]} (${pick.label})` : "something without a label"}${pick.built ? "" : " there"}.`
           : "Click a tile, or reach it with Tab and press Enter."}
       </p>
     </div>

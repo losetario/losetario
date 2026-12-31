@@ -32,7 +32,12 @@ test("elegir: un clic dice la casilla y lo que hay ahí, y lo resalta", async ({
   const box = (await board.boundingBox())!;
   await page.mouse.click(box.x + (box.width * 150) / 304, box.y + (box.height * 150) / 204);
   await expect(status).toContainText("Casilla (2, 2): loseta L girada 0°");
+  // Ahí está la plaza del cruce: el texto avisa que es algo construido.
+  await expect(status).toContainText("Sobre algo construido. Debajo hay");
   await expect(board.locator("path[fill-opacity]")).toHaveCount(1);
+  // Un punto de puro camino, más abajo en la misma loseta: sin aviso.
+  await page.mouse.click(box.x + (box.width * 150) / 304, box.y + (box.height * 185) / 204);
+  await expect(status).toContainText("Ahí hay un camino (R3)");
 });
 
 test("elegir: con el teclado se llega a una casilla y Enter la elige", async ({ page }) => {

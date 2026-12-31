@@ -5,7 +5,7 @@
 //                    the rest            ──► "full"
 //
 // TileSvg already chooses on its own with detailFor(size). Here we ask by
-// hand so that the code shows the sum.
+// hand so that the code shows the calculation.
 //
 // `size` includes the shadow margin: the tile takes 100 of the 112 units of
 // the <svg>. That is why we ask for size = px × 112 / 100: that way the tile

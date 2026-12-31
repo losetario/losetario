@@ -26,7 +26,7 @@ The three functions take the letter, the turn and a point in tile units, from 0 
 ## Three different questions
 
 - **`elementAt`** answers with the drawing: the label of the feature seen there. It looks at the ground, so under a tower its city is still there.
-- **`drawnAt`** says what kind of thing is seen: `city`, `road`, `field` or `block`. `block` is something built on top, like a tower or the church.
+- **`drawnAt`** says what kind of thing is seen: `city`, `road`, `field` or `block`. `block` is something built on top, like a tower, the church or the square of a crossroads.
 - **`labelAt`** answers with the 5 × 5 grid used for scoring. Its cells are square.
 
 At points 2 and 3 the grid and the drawing do not agree. The wall is curved and the cell is not. To answer a click, use `elementAt`.
