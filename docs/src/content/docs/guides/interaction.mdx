@@ -47,6 +47,7 @@ Haz clic en una loseta. El texto dice la casilla y lo que hay en ese punto, y es
 
 - **`boardPoint`** hace la cuenta en dos pasos. Primero pasa el clic a unidades del tablero, donde cada casilla mide 100. Después saca la casilla (dividir por 100) y el punto dentro de ella (lo que sobra).
 - **`elementAt(id, turn, x, y)`** responde qué hay en ese punto de esa loseta, ya girada. Es la misma función de [Qué hay bajo el puntero](../under-the-pointer/).
+- **`drawnAt(id, turn, x, y)`** avisa si en ese punto hay algo construido encima: una casa, una torre o la plaza de un cruce. `elementAt` mira el suelo, así que sobre la plaza responde con el camino o el campo más cercano. Prueba con el centro de la loseta de abajo al medio.
 - **Un solo `onClick`**, en el `<svg>`. No hace falta un manejador por loseta.
 - **Con el teclado** cada casilla es un botón: se llega con Tab y se elige con Enter o Espacio. Como no hay punto, se pregunta por el centro de la casilla.
 - **`pointerEvents="none"`** en el resaltado: así un clic sobre lo ya elegido sigue llegando al tablero.

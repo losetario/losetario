@@ -37,7 +37,7 @@ Cada nombre de una subruta es el mismo objeto por las dos vías. `anchorOf` de l
 
 La raíz carga los componentes, y los componentes importan React. En Node, importar la raíz sin React instalado falla al cargar, aunque solo uses `anchorOf`. Si no dibujas, importa desde `losetario/tiles`, `losetario/spots`, `losetario/fields` o `losetario/palette`: ninguna de esas cuatro toca React.
 
-En un sitio que se empaqueta (Vite, Next.js) importa menos. El paquete declara `"sideEffects": false`, así que el empaquetador puede dejar fuera lo que no usas.
+En un sitio que se empaqueta (Vite, Next.js) esa elección pesa menos. El paquete declara `"sideEffects": false`, así que el empaquetador puede dejar fuera lo que no usas.
 
 ## Los campos de una loseta
 

@@ -40,6 +40,10 @@ Solo documentación. El código y el dibujo no cambian.
   completa muestra ahora la bolsa con `TileBack`.
 - **La referencia dice de qué archivo sale cada firma** y desde dónde se
   importa: `dist/meeple.d.ts` no se importa como `losetario/meeple`.
+- **El tablero con clic avisa cuando hay algo construido.** `elementAt` mira
+  el suelo: sobre la plaza de un cruce responde con el camino o el campo más
+  cercano. El ejemplo pregunta también a `drawnAt` y lo dice. Las guías
+  «Girar y hacer clic» y «Qué hay bajo el puntero» lo explican.
 - **Cuándo sale la 1.0.0.** Cuando la versión candidata lleve 14 días sin
   incidentes en los sitios que ya la usan. Hasta entonces, `losetario@next`
   instala la última candidata.

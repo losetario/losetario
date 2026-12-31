@@ -7,8 +7,11 @@
 //
 // Lo elegido se resalta entero con shapeOf: la silueta de esa ciudad, ese
 // camino o ese campo dentro de su loseta.
+//
+// elementAt mira el suelo. Si el clic cae sobre algo construido (una casa, una
+// torre, la plaza de un cruce), drawnAt responde "block" y el texto lo avisa.
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
-import { TileArt, tileById, elementAt, shapeOf, cssVariables, DAY, type TileId, type Turn } from "losetario";
+import { TileArt, tileById, elementAt, drawnAt, shapeOf, cssVariables, DAY, type TileId, type Turn } from "losetario";
 
 // Fila por fila: [letra, giro horario]. Cada lado calza con su vecino.
 const BOARD: [TileId, Turn][][] = [
@@ -23,7 +26,7 @@ const SHADOW = 4;
 const WIDTH = COLUMNS * 100 + SHADOW;
 const HEIGHT = ROWS * 100 + SHADOW;
 
-type Pick = { column: number; row: number; label: string | null };
+type Pick = { column: number; row: number; label: string | null; built: boolean };
 
 /**
  * Pasa un punto de la pantalla a una casilla y a un punto dentro de su loseta.
@@ -40,6 +43,9 @@ export function boardPoint(clientX: number, clientY: number, box: { left: number
 
 const NAMES: Record<string, string> = { C: "una ciudad", R: "un camino", F: "un campo", M: "un monasterio" };
 
+// Qué hay en un punto de una casilla: el elemento del suelo y si encima hay algo construido.
+const lookAt = (id: TileId, turn: Turn, x: number, y: number) => ({ label: elementAt(id, turn, x, y), built: drawnAt(id, turn, x, y) === "block" });
+
 export default function BoardClick() {
   const [pick, setPick] = useState<Pick | null>(null);
 
@@ -47,7 +53,7 @@ export default function BoardClick() {
     const point = boardPoint(event.clientX, event.clientY, event.currentTarget.getBoundingClientRect());
     if (!point) return setPick(null);
     const [id, turn] = BOARD[point.row][point.column];
-    setPick({ column: point.column, row: point.row, label: elementAt(id, turn, point.x, point.y) });
+    setPick({ column: point.column, row: point.row, ...lookAt(id, turn, point.x, point.y) });
   }
 
   // Con el teclado no hay punto: Enter o Espacio eligen el centro de la casilla.
@@ -55,7 +61,7 @@ export default function BoardClick() {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
     const [id, turn] = BOARD[row][column];
-    setPick({ column, row, label: elementAt(id, turn, 50, 50) });
+    setPick({ column, row, ...lookAt(id, turn, 50, 50) });
   }
 
   const picked = pick && BOARD[pick.row][pick.column];
@@ -82,7 +88,7 @@ export default function BoardClick() {
       </svg>
       <p role="status">
         {pick && picked
-          ? `Casilla (${pick.column + 1}, ${pick.row + 1}): loseta ${picked[0]} girada ${picked[1]}°. Ahí hay ${pick.label ? `${NAMES[pick.label[0]]} (${pick.label})` : "algo sin etiqueta"}.`
+          ? `Casilla (${pick.column + 1}, ${pick.row + 1}): loseta ${picked[0]} girada ${picked[1]}°. ${pick.built ? "Sobre algo construido. Debajo hay" : "Ahí hay"} ${pick.label ? `${NAMES[pick.label[0]]} (${pick.label})` : "algo sin etiqueta"}.`
           : "Haz clic en una loseta, o llega a ella con Tab y aprieta Enter."}
       </p>
     </div>

@@ -1,7 +1,7 @@
 // La guía «Girar y hacer clic»: lo que su texto promete, comprobado.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { elementAt, rotateEdges, shapeOf, tileById, toTurn, type TileId, type Turn } from "losetario";
+import { drawnAt, elementAt, rotateEdges, shapeOf, tileById, toTurn, type TileId, type Turn } from "losetario";
 import BoardClick, { boardPoint } from "../src/examples/guides/interaction/board-click";
 import TurnButton from "../src/examples/guides/interaction/turn-button";
 import Highlight from "../src/examples/guides/interaction/highlight";
@@ -69,6 +69,21 @@ describe("board-click.tsx", () => {
       expect(label, `${id} ${turn}°`).toMatch(/^[CRFM]\d+$/);
       expect(shapeOf(id, label!), `silueta de ${label} en ${id}`).not.toBeNull();
     }
+  });
+});
+
+describe("lo construido bajo el clic", () => {
+  it("la plaza de un cruce es algo construido, y el suelo de abajo cambia con el punto exacto", () => {
+    // Por eso el ejemplo pregunta también a drawnAt: sobre la plaza, elementAt
+    // responde con el camino o el campo más cercano.
+    const around: [number, number][] = [[50, 50], [50, 49.5], [49.9, 49.9]];
+    for (const [x, y] of around) expect(drawnAt("L", 0, x, y), `${x},${y}`).toBe("block");
+    expect(new Set(around.map(([x, y]) => elementAt("L", 0, x, y))).size).toBeGreaterThan(1);
+  });
+
+  it("un punto de puro camino no es algo construido", () => {
+    expect(drawnAt("L", 0, 50, 85)).toBe("road");
+    expect(elementAt("L", 0, 50, 85)).toBe("R3");
   });
 });
 

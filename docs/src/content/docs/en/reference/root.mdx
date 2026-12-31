@@ -37,7 +37,7 @@ Each name from a subpath is the same object both ways. `anchorOf` from the root 
 
 The root loads the components, and the components import React. In Node, importing the root without React installed fails on load, even if you only use `anchorOf`. If you do not draw, import from `losetario/tiles`, `losetario/spots`, `losetario/fields` or `losetario/palette`: none of those four touches React.
 
-On a site that gets bundled (Vite, Next.js), it imports less. The package declares `"sideEffects": false`, so the bundler can leave out what you do not use.
+On a site that gets bundled (Vite, Next.js), the choice matters less. The package declares `"sideEffects": false`, so the bundler can leave out what you do not use.
 
 ## The fields of a tile
 

@@ -47,6 +47,7 @@ Click a tile. The text says the cell and what is at that point, and that feature
 
 - **`boardPoint`** does the maths in two steps. First it turns the click into board units, where each cell is 100. Then it gets the cell (divide by 100) and the point inside it (the remainder).
 - **`elementAt(id, turn, x, y)`** answers what is at that point of that tile, already turned. It is the same function as in [What is under the pointer](../under-the-pointer/).
+- **`drawnAt(id, turn, x, y)`** tells you whether something is built on top at that point: a house, a tower or the square of a crossroads. `elementAt` looks at the ground, so on the square it answers with the nearest road or field. Try the centre of the bottom middle tile.
 - **A single `onClick`**, on the `<svg>`. There is no need for one handler per tile.
 - **With the keyboard** each cell is a button: you reach it with Tab and pick it with Enter or Space. As there is no point, it asks about the centre of the cell.
 - **`pointerEvents="none"`** on the highlight: that way a click on what is already picked still reaches the board.
