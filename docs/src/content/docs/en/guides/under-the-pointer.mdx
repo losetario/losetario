@@ -1,0 +1,48 @@
+---
+title: What is under the pointer
+description: Turn a point on the screen into tile units and ask what is there with labelAt, elementAt and drawnAt.
+sidebar:
+  order: 6
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Probe from "../../../../examples/guides/under-the-pointer/probe.en.tsx";
+import probeSource from "../../../../examples/guides/under-the-pointer/probe.en.tsx?raw";
+import pointerSource from "../../../../examples/guides/under-the-pointer/pointer.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> knowing which feature of the tile is under a point, without working out the shape yourself.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={probeSource} lang="tsx" title="probe.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Probe />
+  </div>
+</div>
+
+The three functions take the letter, the turn and a point in tile units, from 0 to 100.
+
+## Three different questions
+
+- **`elementAt`** answers with the drawing: the label of the feature seen there. It looks at the ground, so under a tower its city is still there.
+- **`drawnAt`** says what kind of thing is seen: `city`, `road`, `field` or `block`. `block` is something built on top, like a tower or the church.
+- **`labelAt`** answers with the 5 × 5 grid used for scoring. Its cells are square.
+
+At points 2 and 3 the grid and the drawing do not agree. The wall is curved and the cell is not. To answer a click, use `elementAt`.
+
+## Odd data
+
+A point outside the tile answers for the nearest edge. With a coordinate that is not a number, or a letter that is not a tile, `elementAt` and `drawnAt` give `null` and `labelAt` gives `""`. None of the three throws.
+
+## With a real pointer
+
+This page loads no JavaScript, so here is the code without drawing it. It is a client component:
+
+<Code code={pointerSource} lang="tsx" title="pointer.tsx" />
+
+`tilePoint` does the maths. `TileSvg` uses `viewBox="-4 -4 112 112"`: the tile takes 100 of those 112 units and the rest is the shadow. That is why it multiplies by 112 and subtracts 4.
+
+If you draw your own board with `TileArt`, the maths changes: subtract the cell's corner and divide by its side. The complete example is in [Turn and click](../interaction/).
+
+Next: [Turn and click](../interaction/).

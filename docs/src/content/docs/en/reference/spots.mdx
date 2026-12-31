@@ -1,0 +1,160 @@
+---
+title: Where each figure goes
+description: "losetario/spots: the anchor of each feature, the figure's box and what is drawn at each point."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Spots from "../../../../components/Spots";
+import { show } from "../../../../components/reference/show";
+import anchorData from "../../../../examples/reference/spots-anchor.en.ts";
+import anchorSource from "../../../../examples/reference/spots-anchor.en.ts?raw";
+import pointData from "../../../../examples/reference/spots-point.en.ts";
+import pointSource from "../../../../examples/reference/spots-point.en.ts?raw";
+import deprecatedData from "../../../../examples/reference/spots-deprecated.en.ts";
+import deprecatedSource from "../../../../examples/reference/spots-deprecated.en.ts?raw";
+import Shape from "../../../../examples/reference/spots-shape.en.tsx";
+import shapeSource from "../../../../examples/reference/spots-shape.en.tsx?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/spots"'}</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> put a figure in its place and know what is under a point of the tile.</p>
+
+<Code code={anchorSource} lang="ts" title="spots-anchor.ts" />
+<Code code={show(anchorData)} lang="js" title="What it returns" />
+
+This entry point does not draw and does not import React. It says where a figure goes; you draw the figure.
+
+<figure class="lamina-figura">
+  <Spots id="D" size={200} names="text" label="auto" lang="en" />
+  <figcaption>The anchors of tile D. Each shape marks the box that <code>figureBox</code> gives: a diamond when standing, an oval when lying. It is a sample of the box's size, not a figure: yours goes inside the envelope.</figcaption>
+</figure>
+
+## The anchor of a feature
+
+`anchorOf(id, turn, label)` and `Anchor`
+
+```ts title="dist/spots.d.ts"
+export type Anchor = {
+  cx: number;
+  cy: number;
+  r: number;
+};
+export declare function anchorOf(id: TileId, turn: Turn, label: string): Anchor | null;
+```
+
+The [anchor](../../project/glossary/) of feature `label` on the **already turned** tile: its centre `cx, cy` in tile units (0 to 100) and its [clearance](../../project/glossary/) `r`.
+
+- **`r` is not a radius.** It is the clearance the figure's size comes from. Do not draw a circle with it: pass it to `figureBox`.
+- **There is an anchor of its own for each turn.** Towers and trees always stay upright, so what is in the way changes with the turn. Do not turn the point of turn 0 yourself.
+- **It does not throw.** A tile that does not exist or a label that is not its own give `null`.
+
+About an anchor we promise what it guarantees, not its coordinates. A figure that fits in the envelope, drawn in its box as it is, covers nothing built. The envelope is the polygon published in [Draw your own figure](../../guides/draw-your-figure/); the whole box is not enough, because on some anchors its corners touch something built. The coordinates can move in a minor version. Save the label, never the point.
+
+## The figure's box
+
+`figureBox(anchor, pose, scale?)` and `poseOf(label)`
+
+The blocks on this page come from three files of the package (`spots`, `meeple` and `drawn`). Everything is imported from `losetario/spots`.
+
+```ts title="dist/meeple.d.ts"
+export type FigurePose = "standing" | "lying";
+export declare const poseOf: (label: string) => FigurePose;
+export declare function figureBox(anchor: Anchor, pose: FigurePose, scale?: number): {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+```
+
+`poseOf` says whether the figure stands or lies: the ones on a field (`F…`) lie down and the rest stand.
+
+`figureBox` gives the box where the figure is drawn: centred on the anchor and never less than 3 units from the edge. Put your figure in that box with no scaling of your own, drawn inside the template published in [Draw your own figure](../../guides/draw-your-figure/).
+
+`scale` enlarges the figure from the centre and clamps it to the edge again. With `scale` greater than 1 the guarantee does not hold: the enlarged figure can cover part of the drawing.
+
+## The figure's size
+
+`figureSize(r, pose)`, `figureSpan(size, pose)`, `holdFor(size, pose)` and `FIGURE_SIZE`
+
+```ts title="dist/meeple.d.ts"
+export declare const FIGURE_SIZE: {
+  readonly min: 26;
+  readonly max: 34;
+};
+export declare function figureSize(r: number, pose: FigurePose): number;
+export declare const holdFor: (size: number, pose: FigurePose) => number;
+export declare const figureSpan: (size: number, pose: FigurePose) => readonly [width: number, height: number];
+```
+
+- **`figureSize`** gives the figure's size for a clearance: its height if it stands. It stays between `FIGURE_SIZE.min` and `FIGURE_SIZE.max`, 26 and 34 units.
+- **`figureSpan`** gives the width and height of the box for a size. Standing, the ratio is 76:96; lying, square. That ratio is a contract throughout 1.x.
+- **`holdFor`** does the sum the other way round: the clearance that gives exactly that size.
+
+You hardly ever need them: `figureBox` already uses them. They are useful if you draw figures outside a tile, such as a legend.
+
+## What is at a point
+
+`labelAt`, `elementAt`, `drawnAt` and `Cls`
+
+```ts title="dist/spots.d.ts"
+export declare function labelAt(id: TileId, turn: Turn, cx: number, cy: number): string;
+```
+
+```ts title="dist/drawn.d.ts"
+export type Cls = "city" | "road" | "field" | "block";
+export declare function drawnAt(id: TileId, anyTurn: Turn, anyX: number, anyY: number): Cls | null;
+export declare function elementAt(id: TileId, turn: Turn, x: number, y: number): string | null;
+```
+
+<Code code={pointSource} lang="ts" title="spots-point.ts" />
+<Code code={show(pointData)} lang="js" title="What it returns" />
+
+All three take a point of the turned tile, in units from 0 to 100. They tell you what is under the pointer.
+
+- **`elementAt`** gives the label of the feature **drawn** at that point, looking at the ground: under a tower its city is still there. It gives `null` where there is no labelled feature.
+- **`drawnAt`** gives what shows: `"city"`, `"road"`, `"field"` or `"block"`, which is something built on top (a tower, the church, the shield). The wall is not a class: it answers the city or the field underneath it.
+- **`labelAt`** reads the 5 × 5 grid of `layoutOf`, not the drawing. Near a curved wall it may not match `elementAt`.
+
+A point outside the tile answers for the nearest edge. With a coordinate that is not a number, or a tile that does not exist, `elementAt` and `drawnAt` give `null` and `labelAt` gives `""`. None of them throws. The guide [What is under the pointer](../../guides/under-the-pointer/) uses it on a board.
+
+## The silhouette of a feature
+
+`shapeOf(id, label)`
+
+```ts title="dist/drawn.d.ts"
+export declare function shapeOf(id: TileId, label: string): string | null;
+```
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={shapeSource} lang="tsx" title="spots-shape.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Shape />
+  </div>
+</div>
+
+The shape of feature `label` on the **unturned** tile, as an SVG path. It comes in rows of 2 × 2 unit cells, always in the form `M{x} {y}h{width}v2h-{width}z`. It gives `null` if the tile has no such feature. Each road of a junction has its own silhouette.
+
+## The old names
+
+`meepleBox`, `meepleSize`, `meepleSpan`, `MEEPLE_SIZE` and `MeeplePose`
+
+```ts title="dist/meeple.d.ts"
+export type MeeplePose = FigurePose;
+export declare const MEEPLE_SIZE: {
+  readonly min: 26;
+  readonly max: 34;
+};
+export declare const meepleSize: typeof figureSize;
+export declare const meepleSpan: (size: number, pose: FigurePose) => readonly [width: number, height: number];
+export declare const meepleBox: typeof figureBox;
+```
+
+<Code code={deprecatedSource} lang="ts" title="spots-deprecated.ts" />
+<Code code={show(deprecatedData)} lang="js" title="What it returns" />
+
+They are aliases of the `figure*` names: the same value, not a copy. They are marked as deprecated (`@deprecated`), so your editor strikes them through. They stay alive throughout 1.x. Replace them with `figureBox`, `figureSize`, `figureSpan`, `FIGURE_SIZE` and `FigurePose` when you can.
+
+Next: [The outline of each field](../fields/).

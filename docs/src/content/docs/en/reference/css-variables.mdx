@@ -1,0 +1,49 @@
+---
+title: CSS variables
+description: The 20 --tg-* variables of the drawing, with their day and night values, generated from the library's palette.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ColorTable from "../../../../components/reference/ColorTable";
+import { cssVariables, DAY, NIGHT } from "losetario/palette";
+
+<p class="lamina-logro"><strong>What you will get:</strong> know what each variable paints and what it is worth by day and by night.</p>
+
+```tsx
+import { cssVariables, DAY, NIGHT } from "losetario/palette";
+
+const css = `
+  .tile-glyph { ${cssVariables(DAY)} }
+  [data-theme="dark"] .tile-glyph { ${cssVariables(NIGHT)} }
+`;
+```
+
+<ColorTable lang="en" />
+
+This table is built when the site is built, from `DAY` and `NIGHT`: it is not written by hand. The last column counts in how many of the 24 tiles each variable appears, unturned and at full detail.
+
+The three variables with transparency (`--tg-shade`, `--tg-frame` and `--tg-depth`) sit on two backgrounds, light and dark, so you can see how much they let through.
+
+## How they are used
+
+The drawing writes each colour as `var(--tg-…)`. Someone has to define those variables:
+
+- **On a page**, with a CSS rule. `cssVariables` writes the palette ready to paste. Variables are inherited, so they work on `.tile-glyph` or on any element that contains the tiles.
+- **Outside a page**, such as an `<img>` or an e-mail, with `inlineColors`. It writes the colours inside the SVG.
+
+If a variable is missing, the fill that uses it comes out black and the stroke that uses it is not drawn. If all of them are missing, the tile comes out black: [Troubleshooting](../troubleshooting/) shows it.
+
+## The names are a contract
+
+The 20 names do not change throughout 1.x. The values, on the other hand, should not be copied into your CSS: ask `DAY` and `NIGHT` for them. That way a tone adjustment in a new version reaches you without touching anything.
+
+Do not add variables of your own to the SVG either if you are then going to pass it through `inlineColors`: it throws [`missing-color`](../errors/missing-color/).
+
+## The two palettes as text
+
+What `cssVariables` gives, as it is, for each palette.
+
+<Code code={cssVariables(DAY)} lang="css" title="cssVariables(DAY)" />
+<Code code={cssVariables(NIGHT)} lang="css" title="cssVariables(NIGHT)" />
+
+Next: [Errors](../errors/).

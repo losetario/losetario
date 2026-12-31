@@ -4,18 +4,29 @@
 // que mide la caja (figureSpan) en unidades de la loseta (de 0 a 100).
 import { FIGURE_SIZE, figureSpan } from "losetario";
 
-const round = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
+type Lang = "es" | "en";
 
-export default function FigureSizes() {
+// Los rótulos en los dos idiomas del sitio. En español el decimal va con coma.
+const TEXT = {
+  es: { size: "Tamaño", standing: "De pie (ancho × alto)", lying: "Acostada (ancho × alto)" },
+  en: { size: "Size", standing: "Standing (width × height)", lying: "Lying (width × height)" },
+} as const;
+
+export default function FigureSizes({ lang = "es" }: { lang?: Lang }) {
+  const text = TEXT[lang];
+  const round = (n: number) => {
+    const rounded = String(Math.round(n * 10) / 10);
+    return lang === "es" ? rounded.replace(".", ",") : rounded;
+  };
   const sizes: number[] = [];
   for (let size = FIGURE_SIZE.min; size <= FIGURE_SIZE.max; size += 2) sizes.push(size);
   return (
     <table>
       <thead>
         <tr>
-          <th>Tamaño</th>
-          <th>De pie (ancho × alto)</th>
-          <th>Acostada (ancho × alto)</th>
+          <th>{text.size}</th>
+          <th>{text.standing}</th>
+          <th>{text.lying}</th>
         </tr>
       </thead>
       <tbody>

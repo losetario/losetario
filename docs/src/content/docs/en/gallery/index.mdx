@@ -1,0 +1,20 @@
+---
+title: Gallery
+description: The 24 tiles of the base game, each with its own sheet.
+sidebar:
+  order: 0
+---
+
+import GalleryGrid from "../../../../components/gallery/GalleryGrid.astro";
+import { tileTotal } from "../../../../lib/numbers";
+import { BASE_TILES } from "losetario";
+
+<p class="lamina-logro"><strong>What you will get:</strong> find any of the {BASE_TILES.length} tiles and open its sheet.</p>
+
+<GalleryGrid />
+
+Next to each letter is how many the base game has. Below it are its sides, in the order north, east, south and west: `C` is city, `R` road and `F` field. In all there are <span class="lamina-mono">{tileTotal()}</span> tiles.
+
+Each sheet shows the large tile, its four turns, the tile by night and in its three details. It also shows where each figure goes, the label grid and the JSX ready to copy.
+
+Next: [Tile A](a/) or [Your first tile](../start/first-tile/).

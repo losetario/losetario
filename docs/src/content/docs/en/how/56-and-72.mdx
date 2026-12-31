@@ -1,0 +1,70 @@
+---
+title: Why 56 and 72 px
+description: The two cuts between full, mini and micro, and what drops out of sight below each one.
+sidebar:
+  order: 3
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Cuts from "../../../../examples/how/56-and-72/cuts.en.tsx";
+import cutsSource from "../../../../examples/how/56-and-72/cuts.en.tsx?raw";
+import TileFigure from "../../../../components/TileFigure";
+import MarkupWeight from "../../../../components/guides/MarkupWeight";
+import { MINI_BELOW_PX, MICRO_BELOW_PX, detailFor } from "losetario";
+
+<p class="lamina-logro"><strong>What you will get:</strong> which detail each size gets, and when to ask for it yourself.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={cutsSource} lang="tsx" title="cuts.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Cuts />
+  </div>
+</div>
+
+The two cuts are constants of the package: `MICRO_BELOW_PX` is <span class="lamina-mono">{MICRO_BELOW_PX}</span> and `MINI_BELOW_PX` is <span class="lamina-mono">{MINI_BELOW_PX}</span>. `detailFor(px)` applies them.
+
+## The upper cut: mini
+
+Below <span class="lamina-mono">{MINI_BELOW_PX} px</span>, the fine detail measures one pixel or less. That is the tufts, the patches, the pebbles, the battlements, the dotted wall walk, the arrow slits, the shadows and the highlights. You cannot see it, and it only adds weight.
+
+`mini` is the same tile without all that. The houses, the towers, the trees and the roads are the same, in the same place.
+
+## The lower cut: micro
+
+Below <span class="lamina-mono">{MICRO_BELOW_PX} px</span> the same happens to the houses: they measure a few pixels. The town turns into a weave of roofs and the knight gets lost in it.
+
+`micro` is `mini` with the city changed for a village: a few bigger houses and a clearing where the figure goes. [The village](../village/) tells the story.
+
+<TileFigure
+  size={160}
+  caption="Tile R at 160 px in the three details: full, mini and micro."
+  items={[
+    { id: "R", detail: "full", note: "full" },
+    { id: "R", detail: "mini", note: "mini" },
+    { id: "R", detail: "micro", note: "micro" },
+  ]}
+/>
+
+At this size you can see the three differences. At the size they are used at, the missing detail would no longer show.
+
+## The size that counts
+
+`px` is the side at which the tile is **seen**. If the board is drawn at one size and CSS shrinks it, the final size is what counts.
+
+With `TileSvg` there is a catch. Its `size` includes the shadow margin: the tile takes 100 of 112 units. With `size={60}` the tile shows at about 54 px, but `detailFor(60)` gives <code>{detailFor(60)}</code>. If you want the exact cut, ask for the detail yourself:
+
+```tsx
+<TileSvg t={t} uid="d" size={60} detail={detailFor((60 * 100) / 112)} />
+```
+
+If the same drawing is going to be seen at two sizes, choose by the smaller one.
+
+## What each one weighs
+
+The 24 tiles on their four turns, measured when this page was built:
+
+<MarkupWeight lang="en" />
+
+Next: [The village](../village/).

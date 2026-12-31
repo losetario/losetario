@@ -1,0 +1,65 @@
+---
+title: Draw your own figure
+description: The envelope template, to draw figures that fit on every anchor without covering anything built.
+sidebar:
+  order: 9
+---
+
+import { Code } from "@astrojs/starlight/components";
+import OwnFigure from "../../../../examples/guides/draw-your-figure/own-figure.en.tsx";
+import ownFigureSource from "../../../../examples/guides/draw-your-figure/own-figure.en.tsx?raw";
+import EnvelopeTemplate, { Vertices } from "../../../../components/guides/EnvelopeTemplate";
+import FigureSizes from "../../../../components/guides/FigureSizes";
+import { FIGURE_SIZE } from "losetario";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a figure with your drawing, placed on every anchor of the tile, at just the right size.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={ownFigureSource} lang="tsx" title="own-figure.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <OwnFigure />
+  </div>
+</div>
+
+The standing [figure](../../project/glossary/) is a diamond and the lying one is an oval. Both fit in their envelope.
+
+## The template
+
+The envelope is a seven-sided polygon inside the figure's box. There is one per pose. Draw your figure inside the polygon:
+
+<EnvelopeTemplate pose="standing" lang="en" />
+
+<EnvelopeTemplate pose="lying" lang="en" />
+
+The measurements are in cells of the box: x to the right, y downwards. The vertices, clockwise:
+
+- Standing, 38 × 48 box: <Vertices pose="standing" />
+- Lying, 40 × 40 box: <Vertices pose="lying" />
+
+## How it goes on the tile
+
+`figureBox(anchor, pose)` gives the box in tile units. It has the same ratio as the template: 76:96 standing, square lying. That is why a nested `<svg>` with the template's `viewBox`, the size of the box, is enough.
+
+`poseOf(label)` picks the pose: fields (`F…`) lie down and the rest stand. The box ratio does not change in all of 1.x.
+
+## What size it comes out
+
+The size goes from <span class="lamina-mono">{FIGURE_SIZE.min}</span> to <span class="lamina-mono">{FIGURE_SIZE.max}</span> tile units. Each anchor's [clearance](../../project/glossary/) decides it. Some sizes and their box, read from `figureSpan`:
+
+<FigureSizes lang="en" />
+
+## What it guarantees
+
+A figure that fits in the envelope, with the box as it is, touches nothing built. No towers, no gate, no keep, no shield, no church, no village, no farm. The monk is the exception: he goes in the door of his church.
+
+A test in the package checks this on every anchor, turn by turn. It is measured on a half-unit grid, so at the edge it may shift by half a cell. The details, in [What anchors guarantee](../../how/anchors/).
+
+If the figure goes outside the polygon, or you enlarge it with `scale`, the guarantee no longer holds.
+
+## Where the shape comes from
+
+The polygon is our own, but it did not come out of nowhere. Its vertices were searched for as a small convex polygon that holds the figures of the platform where the package was born. It is sized so those figures fit. [Where the drawing comes from](../../project/provenance/) tells the whole story.
+
+Next: [Accessibility: name each tile](../accessibility/).

@@ -22,7 +22,7 @@ import avoidSource from "../../../../../examples/reference/errors/missing-color.
 
 ## How to cause it
 
-<Code code={provokeSource} lang="ts" title="missing-color.provoke.en.ts" />
+<Code code={provokeSource} lang="ts" title="missing-color.provoke.ts" />
 <Code code={show(provoke)} lang="js" title="What it catches" />
 
 It happens in two cases:
@@ -36,11 +36,11 @@ It happens in two cases:
 
 ## How to fix it
 
-<Code code={avoidSource} lang="ts" title="missing-color.avoid.en.ts" />
+<Code code={avoidSource} lang="ts" title="missing-color.avoid.ts" />
 <Code code={show(avoid)} lang="js" title="What it returns" />
 
 - **Write out the colour of your painted fields**, `"#c0392b"` rather than a variable, when the SVG goes to a file.
-- **Pass a complete palette.** Use `DAY` or `NIGHT` as they are, or a copy with the same 20 names. The list is in [CSS variables](../../css-variables/) (in Spanish for now).
+- **Pass a complete palette.** Use `DAY` or `NIGHT` as they are, or a copy with the same 20 names. The list is in [CSS variables](../../css-variables/).
 - **If the SVG carries variables of your own**, replace them with their colour yourself before calling `inlineColors`.
 
-Next: [Troubleshooting](../../troubleshooting/) (in Spanish for now).
+Next: [Troubleshooting](../../troubleshooting/).

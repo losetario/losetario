@@ -1,0 +1,83 @@
+---
+title: Glossary
+description: The words of the site in Spanish and in English, with the name they have in the code.
+---
+
+import "../../../../components/project/project.css";
+
+<p class="lamina-logro"><strong>What you will get:</strong> what each word of the site means and what it is called in the code.</p>
+
+Each term goes in English, then in Spanish and finally with its name in the code. To link one, use its anchor, which is the Spanish word: `glossary/#ancla`.
+
+<dl class="lamina-glosario">
+  <dt id="loseta">Tile · <span lang="es">loseta</span></dt>
+  <dd>A square piece of the game. The package draws the 24 types of the base game, from A to X: 72 tiles counting the copies. `BASE_TILES`, `tileById`.</dd>
+
+  <dt id="giro">Turn · <span lang="es">giro</span></dt>
+  <dd>How far the tile is turned, clockwise: 0, 90, 180 or 270 degrees. `turn`, `TURNS`.</dd>
+
+  <dt id="lado">Edge · <span lang="es">lado</span></dt>
+  <dd>What touches each side of the tile: city, road or field. They go in the order north, east, south and west. `edges`, `rotateEdges`.</dd>
+
+  <dt id="ciudad">City · <span lang="es">ciudad</span></dt>
+  <dd>The walled part of a tile. Its labels start with C.</dd>
+
+  <dt id="camino">Road · <span lang="es">camino</span></dt>
+  <dd>The roads of the tile. Their labels start with R.</dd>
+
+  <dt id="campo">Field · <span lang="es">campo</span></dt>
+  <dd>The grass of the tile, split up by roads and cities. Their labels start with F. `fieldPath` gives the outline of each one.</dd>
+
+  <dt id="monasterio">Monastery · <span lang="es">monasterio</span></dt>
+  <dd>The building in the centre of some tiles. Its label is M1. `monastery`.</dd>
+
+  <dt id="cruce">Crossroads · <span lang="es">cruce</span></dt>
+  <dd>The centre where three or four roads meet. Its label is X0 and it has no anchor.</dd>
+
+  <dt id="escudo">Shield · <span lang="es">escudo</span></dt>
+  <dd>The mark some cities carry. `hasShield`.</dd>
+
+  <dt id="etiqueta">Label · <span lang="es">etiqueta</span></dt>
+  <dd>The name of each feature of the tile: C1, R2, F3, M1, X0. It is what you should keep, never the coordinates. `labelAt`.</dd>
+
+  <dt id="grilla">Grid · <span lang="es">grilla</span></dt>
+  <dd>The 5 × 5 grid of cells that says which feature is in each part of the tile. It is used to count points; near the edges it does not match the drawing. `layoutOf`.</dd>
+
+  <dt id="ancla">Anchor · <span lang="es">ancla</span></dt>
+  <dd>The point where a figure rests on a feature, already in the tile's turn. It brings its centre and its clearance. `anchorOf`.</dd>
+
+  <dt id="holgura">Clearance · <span lang="es">holgura</span></dt>
+  <dd>How much free space there is around an anchor. The size of the figure comes from it. It is the anchor's `r`; `figureSize`, `holdFor`.</dd>
+
+  <dt id="ficha">Figure · <span lang="es">ficha</span></dt>
+  <dd>What you put on the tile. The library does not draw it: it tells you where it fits and how big it is. The figures on this site are a diamond or an oval.</dd>
+
+  <dt id="caja">Figure box · <span lang="es">caja de la ficha</span></dt>
+  <dd>The rectangle where a figure is drawn: 76 wide by 96 high if it stands, square if it lies. `figureBox`, `figureSpan`.</dd>
+
+  <dt id="pose">Standing, lying · <span lang="es">de pie, acostada</span></dt>
+  <dd>How the figure is placed. On a field, lying; on everything else, standing. `poseOf`.</dd>
+
+  <dt id="tinte">Tint · <span lang="es">tinte</span></dt>
+  <dd>The colour a field is painted with, for example a player's. `tints`, `FieldTint`.</dd>
+
+  <dt id="detalle">Detail · <span lang="es">detalle</span></dt>
+  <dd>How much fine stroke the drawing carries: full, mini or micro (`full`, `mini`, `micro`). `detailFor(px)` chooses it by size.</dd>
+
+  <dt id="pueblo">Town · <span lang="es">pueblo</span></dt>
+  <dd>The city full of houses. It is what full and mini detail carry. `houses="town"`.</dd>
+
+  <dt id="aldea">Village · <span lang="es">aldea</span></dt>
+  <dd>A few bigger houses. It is what micro detail carries. `houses="village"`.</dd>
+
+  <dt id="paleta">Palette · <span lang="es">paleta</span></dt>
+  <dd>The colours of the tile, by day or by night. They travel as `--tg-*` CSS variables. `DAY`, `NIGHT`, `cssVariables`, `inlineColors`.</dd>
+
+  <dt id="reverso">Back · <span lang="es">reverso</span></dt>
+  <dd>The back face of the tile. `TileBack`.</dd>
+
+  <dt id="uid">Uid · <span lang="es">uid</span></dt>
+  <dd>What tells the internal ids of one tile apart from those of another. It has to be unique on the page. `uid`, `tileUid`.</dd>
+</dl>
+
+Next: [Try it](../../play/), and look at each word on a real tile.

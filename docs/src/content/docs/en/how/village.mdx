@@ -1,0 +1,57 @@
+---
+title: The village
+description: Why the city changes its houses when the tile shows small, and how to ask for the village with all the detail.
+sidebar:
+  order: 4
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Houses from "../../../../examples/how/village/houses.en.tsx";
+import housesSource from "../../../../examples/how/village/houses.en.tsx?raw";
+import { MICRO_BELOW_PX } from "losetario";
+
+<p class="lamina-logro"><strong>What you will get:</strong> what changes between the town and the village, and when to ask for each one.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={housesSource} lang="tsx" title="houses.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Houses />
+  </div>
+</div>
+
+## Town and village
+
+- **The town** [pueblo] (`town`) fills the city with separate houses, in three sizes.
+- **The village** [aldea] (`village`) has a few bigger houses, and leaves a clearing where the knight stands. Where two houses do not fit, it has none.
+
+Below <span class="lamina-mono">{MICRO_BELOW_PX} px</span> the houses of the town measure a few pixels. Together they form a weave of roofs and the figure gets lost. The village can be read at that size.
+
+## What does not change
+
+Only the houses change. The wall, the towers, the shield, the roads and the trees are the same. So is the anchor of each figure: `anchorOf` knows nothing about houses or detail.
+
+On the tiles where the village has no houses, the city is left with its ground in view. The wall, the towers and the shield already say that it is a city.
+
+## Detail chooses, houses decides
+
+The detail already chooses some houses: the village in `micro`, the town in `full` and in `mini`. With `houses` you ask for them separately:
+
+| | `houses="town"` | `houses="village"` |
+| --- | --- | --- |
+| `detail="full"` | full | the village with the fine detail |
+| `detail="mini"` | mini | same as micro |
+| `detail="micro"` | same as mini | micro |
+
+The top right cell is the only one that detail alone does not give. It is the one in the example: all the fine strokes, with the village.
+
+It helps where the tile is small but the fine strokes still show, like a large printed table. Also on an enlarged board where you want to find the knight quickly.
+
+```tsx
+<TileArt t={t} turn={turn} uid={uid} detail="full" houses="village" />
+```
+
+`detailFor` counts screen pixels. For paper, you decide.
+
+Next: [Ids that never clash](../ids/).

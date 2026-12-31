@@ -2,7 +2,7 @@
 // Las flechas a la loseta anterior y a la siguiente, en el cuerpo de la ficha.
 // Son enlaces relativos: «../c/» desde /gallery/d/.
 import type { TileId } from "losetario";
-import { neighbors, slugOf } from "./gallery";
+import { langOf, neighbors, slugOf } from "./gallery";
 import "./gallery.css";
 
 interface Props {
@@ -10,9 +10,13 @@ interface Props {
 }
 
 const { prev, next } = neighbors(Astro.props.id);
+const text =
+  langOf(Astro.url.pathname) === "en"
+    ? { nav: "Other tiles", tile: "Tile", gallery: "Gallery" }
+    : { nav: "Otras losetas", tile: "Loseta", gallery: "Galería" };
 ---
 
-<nav class="galeria-vecinas" aria-label="Otras losetas">
-  {prev ? <a href={`../${slugOf(prev)}/`} rel="prev"><span aria-hidden="true">← </span>Loseta {prev}</a> : <a href="../">Galería</a>}
-  {next ? <a href={`../${slugOf(next)}/`} rel="next">Loseta {next}<span aria-hidden="true"> →</span></a> : <a href="../">Galería</a>}
+<nav class="galeria-vecinas" aria-label={text.nav}>
+  {prev ? <a href={`../${slugOf(prev)}/`} rel="prev"><span aria-hidden="true">← </span>{text.tile} {prev}</a> : <a href="../">{text.gallery}</a>}
+  {next ? <a href={`../${slugOf(next)}/`} rel="next">{text.tile} {next}<span aria-hidden="true"> →</span></a> : <a href="../">{text.gallery}</a>}
 </nav>

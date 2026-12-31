@@ -1,0 +1,54 @@
+---
+title: Paint fields
+description: Paint a field of the tile in a player's colour, and trace its outline.
+sidebar:
+  order: 5
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Tinted from "../../../../examples/guides/paint-fields/tinted.en.tsx";
+import tintedSource from "../../../../examples/guides/paint-fields/tinted.en.tsx?raw";
+import EveryField from "../../../../examples/guides/paint-fields/every-field.en.tsx";
+import everyFieldSource from "../../../../examples/guides/paint-fields/every-field.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a field painted in its owner's colour, under the roads and the wall.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={tintedSource} lang="tsx" title="tinted.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Tinted />
+  </div>
+</div>
+
+A [tint](../../project/glossary/) is a field and its fill: `{ label: "F3", fill: "#c0392bb3" }`. The colour goes under the roads, the wall and what is built. With a semi-transparent fill, the grass still shows.
+
+`TileSvg` does not take `tints`. To paint, draw `TileArt` inside your `<svg>`, as in the example.
+
+## Field labels
+
+Fields are called `F` and a number, as in the tile's grid. `fieldLabels(t)` tells you which ones it has. When you turn the tile, each field keeps its name.
+
+## Every field, and an outline
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={everyFieldSource} lang="tsx" title="every-field.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <EveryField />
+  </div>
+</div>
+
+- **`usableTints(t, tints)`** returns what really gets painted. It skips a field the tile does not have. If a field comes twice, the first one wins.
+- **`tintPathOf(t, turn, label)`** gives the field's outline with the tile already turned. Use it to trace it on top or for an area to click on. With a field that does not exist it gives `null`.
+- **`fieldPath(id, label)`** gives the same outline with the tile unturned. With a field that does not exist it throws a `TilesError` with the code `unknown-field`.
+
+`TileArt` already passes its `tints` through `usableTints`. Call it yourself when you want to know what was left out, as the example does with `F9`.
+
+## For whoever reads the SVG as text
+
+The tint is a 100 × 100 `<rect>` clipped with the `clipPath` `bt-<uid>-<field>`. The field with `play: true` carries `data-play="1"`. That shape is part of the 1.x markup contract.
+
+Next: [What is under the pointer](../under-the-pointer/).

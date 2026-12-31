@@ -1,0 +1,54 @@
+---
+title: The outline of each field
+description: "losetario/fields: fieldPath, the path of a tile's field, to paint it or clip with it."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../../components/reference/show";
+import Field from "../../../../examples/reference/fields-paint.en.tsx";
+import fieldSource from "../../../../examples/reference/fields-paint.en.tsx?raw";
+import fieldData from "../../../../examples/reference/fields-data.en.ts";
+import fieldDataSource from "../../../../examples/reference/fields-data.en.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/fields"'}</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> the outline of a field as an SVG path, to paint it or clip with it.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={fieldSource} lang="tsx" title="fields-paint.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Field />
+  </div>
+</div>
+
+## The outline of a field
+
+`fieldPath(tile, label)`
+
+```ts title="dist/fields.d.ts"
+export declare function fieldPath(tile: TileId, label: string): string;
+```
+
+<Code code={fieldDataSource} lang="ts" title="fields-data.ts" />
+<Code code={show(fieldData)} lang="js" title="What it returns" />
+
+The outline of [field](../../project/glossary/) `label` (`"F3"`) of tile `tile`, **unturned**, in 100 × 100 units. It is the same path `TileArt` uses to clip a painted field.
+
+- **The grass is cut along the road's axis**, with its same curve. The road is drawn on top and hides the seam.
+- **Inside a city the cut goes straight on.** The city hides it, so it does not show. That is why the outline of D reaches the top edge.
+- **Tiles with a single field**, and C, which has none, always give the whole square.
+
+For the outline with the tile turned, use [`tintPathOf`](../root/) from the root. To paint a field inside a tile you need neither of them: pass `tints` to [`TileArt`](../tileart/).
+
+## When it throws
+
+`fieldPath` throws a `TilesError` in two cases:
+
+- The letter is not a tile: code [`unknown-tile`](../errors/unknown-tile/).
+- The tile has more than one field and none is called `label`: code [`unknown-field`](../errors/unknown-field/).
+
+On a tile with a single field it does not check the label: any `label` gives the whole square. If the label comes from outside, check it first with [`fieldLabels`](../root/).
+
+Next: [Day and night colours](../palette/).

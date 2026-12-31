@@ -1,0 +1,70 @@
+---
+title: What anchors guarantee
+description: What we promise about each anchor, what we do not, and why it is better to keep labels and not coordinates.
+sidebar:
+  order: 2
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Scale from "../../../../examples/how/anchors/scale.en.tsx";
+import scaleSource from "../../../../examples/how/anchors/scale.en.tsx?raw";
+import ScaleTable from "../../../../components/how/ScaleTable";
+import Spots from "../../../../components/Spots";
+
+<p class="lamina-logro"><strong>What you will get:</strong> what you can take for granted when you place a figure, and what you cannot.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={scaleSource} lang="tsx" title="scale.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Scale />
+  </div>
+</div>
+
+In the first drawing, the box as it is. In the second, the same box 1.6 times bigger: it no longer stays inside the city and covers the wall.
+
+## The promise
+
+**A figure that fits in the envelope, with the box as it is, touches nothing built.** What is built: the towers, the gate, the keep, the shield, the church, the village [caserío] and the farm. The envelope is the shape published in [Draw your own figure](../../guides/draw-your-figure/).
+
+The package's tests check every [anchor](../../project/glossary/), on every turn:
+
+- The box fits entirely between 3 and 97. Nobody has to move it.
+- The centre falls on its own feature, according to the drawing (`elementAt`).
+- The envelope touches no built cell. The monk is the exception: he stands in the door of his church.
+- The farmer stays on his pasture and the robber on his road.
+- The knight stays inside his city. In the cities of a single side, which are shallow, he stands on his own wall.
+- The point is the same at the three levels of detail.
+
+Everything is measured on the survey's half-unit grid. At the edge of the figure it can be off by half a cell.
+
+## Each turn has its point
+
+The towers, the houses and the trees always stay upright. When you turn the tile, what is in the way changes. That is why each turn has its own point: do not turn the one from turn 0 yourself.
+
+<figure class="lamina-figura">
+  <div class="lamina-figura-items">
+    {[0, 90, 180, 270].map((turn) => (
+      <div class="lamina-figura-item">
+        <Spots id="O" turn={turn} size={120} />
+        <span class="lamina-figura-nota" aria-hidden="true">{turn}°</span>
+      </div>
+    ))}
+  </div>
+  <figcaption>The anchors of tile O on its four turns: the knight, the robber and the two farmers change places.</figcaption>
+</figure>
+
+## What we do not promise
+
+**The coordinates.** An anchor can move in a minor version, when a stroke of the drawing changes. The label (`C2`, `R1`, `F3`) does not change in all of 1.x.
+
+Keep labels, never coordinates. When you draw, ask for the point with `anchorOf` at that moment.
+
+**The enlarged box.** With `scale`, the box grows from its centre and is clamped again to the edge. It stops being centred and can cover what is built. It is counted when this page is built:
+
+<ScaleTable lang="en" />
+
+If you make the figure bigger to highlight a move, expect it to cover part of the drawing.
+
+Next: [Why 56 and 72 px](../56-and-72/).

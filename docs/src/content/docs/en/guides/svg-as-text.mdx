@@ -1,0 +1,51 @@
+---
+title: SVG as text
+description: Turn a tile into SVG text for a standalone file, an img, an e-mail or a social image.
+sidebar:
+  order: 3
+---
+
+import { Code } from "@astrojs/starlight/components";
+import AsImage from "../../../../examples/guides/svg-as-text/as-img.en.tsx";
+import asImageSource from "../../../../examples/guides/svg-as-text/as-img.en.tsx?raw";
+import toFilesSource from "../../../../examples/guides/svg-as-text/to-files.en.mjs?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a tile as SVG text that shows on its own, without your page's stylesheet.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={asImageSource} lang="tsx" title="as-img.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <AsImage />
+  </div>
+</div>
+
+The tile on the right is an `<img>`. Its SVG is written inside the `src` attribute.
+
+This component builds the text as it is drawn: use it in a Server Component or when building the site. In a browser-only app, importing `react-dom/server` adds weight. There it is better to generate the text once, with the script further down.
+
+## Two steps you cannot skip
+
+- **`inlineColors(svg, DAY)`** swaps each `var(--tg-…)` for its colour. An `<img>`, an e-mail or an image program do not read your CSS. Without this step, the tile comes out with no colour.
+- **`xmlns`** on the `<svg>` tag. `TileSvg` does not write it, because inside an HTML page it is not needed. A standalone `.svg` without it does not open.
+
+If the colour table is missing a variable, `inlineColors` throws a `TilesError` with the code `missing-color`.
+
+## To a file, and to PNG
+
+In Node there is no need for JSX. This script saves the same tile as `.svg` and as a 1200 × 630 `.png`. First install `losetario@next`, `react`, `react-dom` and `sharp`:
+
+<Code code={toFilesSource} lang="js" title="to-files.mjs" />
+
+It was run with Node 24 before it was published here. The `.svg` opens on its own and the `.png` shows the tile in the centre of the background.
+
+This site's social image is made the same way, with `sharp`, at build time.
+
+A complete Node project, ready for `npm install`, is in [`examples/node/`](https://github.com/losetario/losetario/tree/main/examples/node).
+
+## For an e-mail
+
+Paste the text from `inlineColors` where the image goes, or upload it as a file. If your audience's e-mail program does not show SVG, use the script's `.png`.
+
+Next: [A whole board](../whole-board/).

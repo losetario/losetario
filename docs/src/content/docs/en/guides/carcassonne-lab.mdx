@@ -1,0 +1,45 @@
+---
+title: Read Carcassonne Lab games
+description: Translate Carcassonne Lab's types and turns into losetario letters and turns with fromLab.
+sidebar:
+  order: 11
+---
+
+import { Code } from "@astrojs/starlight/components";
+import FromLab from "../../../../examples/guides/carcassonne-lab/from-lab.en.tsx";
+import fromLabSource from "../../../../examples/guides/carcassonne-lab/from-lab.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> drawing tiles that come numbered as in Carcassonne Lab.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={fromLabSource} lang="tsx" title="from-lab.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <FromLab />
+  </div>
+</div>
+
+## What `fromLab` translates
+
+[Carcassonne Lab](https://github.com/DavidEGx/carcassonne-lab) numbers the base game's tiles from 1 to 24 and stores the turn in quarter turns. losetario uses letters from A to X and turns in degrees.
+
+`fromLab(type, quarters)` returns `{ id, turn }`. Some tiles start in a different orientation in each system, and `fromLab` already corrects that.
+
+- A type that does not exist gives `null`. Skip it, as the example does.
+- A turn that cannot be understood counts as unturned. It never throws for that.
+
+## The two tables
+
+- **`LAB_LETTER`** says which letter matches each type: type 1's is the first letter of the text, and so on.
+- **`LAB_LAYOUT`** says what is in each of the 25 cells of each type: city, road, field, monastery or crossroads, with its number.
+
+`layoutOf(id, turn)` reads that grid already turned. The labels `C1`, `R2`, `F3` that anchors and tints use come from there.
+
+## Credit and license
+
+`LAB_LAYOUT` is a literal copy of a table from Carcassonne Lab, by David Escribano García. That project is published under `GPL-3.0-only`. Because of that table, losetario uses the same license.
+
+`LAB_LETTER`, `fromLab` and the code that reads the table were written here. The details are in `NOTICE.md` and in [License and credits](../../project/license/).
+
+Next: [A whole game](../full-game/).

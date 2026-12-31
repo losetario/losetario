@@ -2,8 +2,9 @@
 // Los dos .svg de la loseta, para descargar. Los dibuja en el build
 // src/pages/gallery/[tile]/[name].svg.ts, con los colores escritos y xmlns.
 // El enlace pasa por la base del sitio: funciona igual desde /en/gallery/.
+// Los .svg son los mismos en los dos idiomas; solo cambia el texto del enlace.
 import type { TileId } from "losetario";
-import { downloadHref, downloadName } from "./gallery";
+import { downloadHref, downloadName, langOf } from "./gallery";
 import "./gallery.css";
 
 interface Props {
@@ -11,9 +12,13 @@ interface Props {
 }
 
 const { id } = Astro.props;
+const en = langOf(Astro.url.pathname) === "en";
+const text = en
+  ? { day: "Download the day .svg", night: "Download the night .svg" }
+  : { day: "Descargar el .svg de día", night: "Descargar el .svg de noche" };
 ---
 
 <ul class="galeria-descargas">
-  <li><a href={downloadHref(id, "day")} download={`${downloadName(id, "day")}.svg`}>Descargar el .svg de día</a> <span class="lamina-mono">{downloadName(id, "day")}.svg</span></li>
-  <li><a href={downloadHref(id, "night")} download={`${downloadName(id, "night")}.svg`}>Descargar el .svg de noche</a> <span class="lamina-mono">{downloadName(id, "night")}.svg</span></li>
+  <li><a href={downloadHref(id, "day")} download={`${downloadName(id, "day")}.svg`}>{text.day}</a> <span class="lamina-mono">{downloadName(id, "day")}.svg</span></li>
+  <li><a href={downloadHref(id, "night")} download={`${downloadName(id, "night")}.svg`}>{text.night}</a> <span class="lamina-mono">{downloadName(id, "night")}.svg</span></li>
 </ul>

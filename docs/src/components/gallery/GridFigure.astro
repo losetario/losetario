@@ -4,7 +4,7 @@
 // leyenda lo dice.
 import type { TileId } from "losetario";
 import LabelGrid from "./LabelGrid";
-import { gridLabels, labelsWithoutAnchor } from "./gallery";
+import { gridLabels, labelsWithoutAnchor, langOf } from "./gallery";
 import "./gallery.css";
 
 interface Props {
@@ -14,12 +14,22 @@ interface Props {
 const { id } = Astro.props;
 const labels = gridLabels(id);
 const bare = labelsWithoutAnchor(id);
+const en = langOf(Astro.url.pathname) === "en";
 ---
 
 <figure class="lamina-figura">
   <LabelGrid id={id} size={240} />
-  <figcaption>
-    La grilla 5×5 de la {id} a 0°, sobre su dibujo: {labels.join(", ")}.
-    {bare.length > 0 ? ` ${bare.join(", ")} es el caserío donde terminan los caminos: ahí no va ninguna ficha.` : ""}
-  </figcaption>
+  {
+    en ? (
+      <figcaption>
+        The 5×5 grid of tile {id} at 0°, over its drawing: {labels.join(", ")}.
+        {bare.length > 0 ? ` ${bare.join(", ")} is the crossroads centre where the roads end: no figure goes there.` : ""}
+      </figcaption>
+    ) : (
+      <figcaption>
+        La grilla 5×5 de la {id} a 0°, sobre su dibujo: {labels.join(", ")}.
+        {bare.length > 0 ? ` ${bare.join(", ")} es el caserío donde terminan los caminos: ahí no va ninguna ficha.` : ""}
+      </figcaption>
+    )
+  }
 </figure>

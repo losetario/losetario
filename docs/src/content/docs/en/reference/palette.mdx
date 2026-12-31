@@ -1,0 +1,101 @@
+---
+title: Day and night colours
+description: "losetario/palette: DAY, NIGHT, cssVariables and inlineColors."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../../components/TileFigure";
+import { show } from "../../../../components/reference/show";
+import DayAndNight from "../../../../examples/day-and-night.en.tsx";
+import dayAndNightSource from "../../../../examples/day-and-night.en.tsx?raw";
+import paletteData from "../../../../examples/reference/palette-data.en.ts";
+import paletteSource from "../../../../examples/reference/palette-data.en.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/palette"'}</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> give your tiles colour, on a page or inside an SVG file.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={dayAndNightSource} lang="tsx" title="day-and-night.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <DayAndNight />
+  </div>
+</div>
+
+The drawing has no colour written in. It uses 20 CSS variables, `--tg-grass`, `--tg-city` and the rest. This entry point brings their values and two ways of setting them. It does not import React.
+
+## The two palettes
+
+`DAY`, `NIGHT` and `TileColor`
+
+```ts title="dist/palette.d.ts"
+export declare const DAY: {
+  readonly "--tg-grass": "#93b74d";
+  readonly "--tg-grass-deep": "#88ab45";
+  readonly "--tg-grass-lit": "#9cbd5c";
+  readonly "--tg-tuft": "#4b7a2d";
+  readonly "--tg-leaf": "#6f9f3c";
+  readonly "--tg-city": "#dfc088";
+  readonly "--tg-city-deep": "#dbb778";
+  readonly "--tg-stone": "#f7eed8";
+  readonly "--tg-wall": "#b59a6c";
+  readonly "--tg-slate": "#598ce1";
+  readonly "--tg-shield": "#1d4fa3";
+  readonly "--tg-straw": "#f7d987";
+  readonly "--tg-road": "#f8edd0";
+  readonly "--tg-road-edge": "#7a5c32";
+  readonly "--tg-edge": "#4a3519";
+  readonly "--tg-shade": "rgba(74, 53, 25, 0.1)";
+  readonly "--tg-frame": "rgba(58, 44, 20, 0.7)";
+  readonly "--tg-depth": "rgba(40, 28, 10, 0.45)";
+  readonly "--tg-building": "#f1dfb8";
+  readonly "--tg-roof": "#d56f4c";
+};
+export type TileColor = keyof typeof DAY;
+export declare const NIGHT: Readonly<Record<TileColor, string>>;
+```
+
+`DAY` is an object with the 20 variables and their day value. `NIGHT` has the same keys with their night value. `TileColor` is the name of a variable, such as `"--tg-grass"`.
+
+The whole table, with a swatch of each colour, is in [CSS variables](../css-variables/).
+
+<TileFigure
+  caption="Tile N with DAY and with NIGHT: the same SVG, other variables."
+  items={[
+    { id: "N", theme: "day", note: "DAY" },
+    { id: "N", theme: "night", note: "NIGHT" },
+  ]}
+/>
+
+## For a style sheet
+
+`cssVariables(colors)`
+
+```ts title="dist/palette.d.ts"
+export declare const cssVariables: (colors: Readonly<Record<TileColor, string>>) => string;
+```
+
+It writes the palette as CSS text, one variable per line, to paste inside a rule. The usual place to define it is `.tile-glyph`, the class `TileSvg` carries. Variables are inherited: it also works on any element that contains the tiles.
+
+Do not copy the values by hand into your CSS. Ask `cssVariables` for the palette: that way a change of tone in a new version reaches you on its own.
+
+## For an SVG without a style sheet
+
+`inlineColors(svg, colors?)`
+
+```ts title="dist/palette.d.ts"
+export declare function inlineColors(svg: string, colors?: Readonly<Record<TileColor, string>>): string;
+```
+
+<Code code={paletteSource} lang="ts" title="palette-data.ts" />
+<Code code={show(paletteData)} lang="js" title="What it returns" />
+
+It replaces each `var(--tg-…)` in the text with its colour. It is for places with no style sheet: an `<img>`, an e-mail, an `.svg` file, an image made with sharp. Without `colors`, it uses `DAY`.
+
+It takes the SVG as text: pass it what `renderToStaticMarkup` writes. If the text holds a `var(--name)` the palette does not have, it throws a `TilesError` with code [`missing-color`](../errors/missing-color/). That includes your own variables.
+
+A standalone `.svg` file also needs `xmlns="http://www.w3.org/2000/svg"` on the root. `TileSvg` does not add it. The guide [SVG as text](../../guides/svg-as-text/) builds the whole thing.
+
+Next: [Stable markup](../markup/).

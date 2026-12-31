@@ -1,0 +1,68 @@
+---
+title: Themes and variables
+description: Change the tiles' colours with DAY, NIGHT or a palette of your own, without touching the drawing.
+sidebar:
+  order: 8
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Themes from "../../../../examples/guides/themes/themes.en.tsx";
+import themesSource from "../../../../examples/guides/themes/themes.en.tsx?raw";
+import { DAY } from "losetario";
+
+export const count = Object.keys(DAY).length;
+
+<p class="lamina-logro"><strong>What you will get:</strong> the same tile by day, by night and in your own colours.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={themesSource} lang="tsx" title="themes.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Themes />
+  </div>
+</div>
+
+## How it works
+
+The drawing has no colour written in. It paints with <span class="lamina-mono">{count}</span> CSS variables: `--tg-grass`, `--tg-city`, `--tg-roof` and the rest. Each container defines its own and the tile takes those of the nearest one.
+
+- **`cssVariables(colours)`** writes the table as CSS text, ready to paste into a rule.
+- **`DAY`** and **`NIGHT`** are the two tables the package ships.
+- **`TileColor`** is the type with the name of each variable.
+
+## Follow your site's theme
+
+If your site marks night with an attribute, hang the second rule there. This site uses `data-theme`:
+
+```ts
+const css = `
+  .tile-glyph { ${cssVariables(DAY)} }
+  [data-theme="dark"] .tile-glyph { ${cssVariables(NIGHT)} }
+`;
+```
+
+If you follow the system preference, use the media query:
+
+```ts
+const css = `
+  .tile-glyph { ${cssVariables(DAY)} }
+  @media (prefers-color-scheme: dark) { .tile-glyph { ${cssVariables(NIGHT)} } }
+`;
+```
+
+`TileSvg` puts the `tile-glyph` class on its `<svg>`. With `TileArt` inside your own `<svg>`, use whatever class you like.
+
+## A palette of your own
+
+Start from `DAY` or `NIGHT` and change only what you want. That way no variable is missing. If a variable is missing, the fill that uses it comes out black and the stroke that uses it is not drawn, with no warning. [Troubleshooting](../../reference/troubleshooting/#the-tile-comes-out-black) tells how.
+
+Type the table as `Record<TileColor, string>`. If a name is missing, TypeScript says so before you see it.
+
+Watch the contrast between neighbouring areas: grass, city and road have to be told apart. The ink of the borders also has to read on every fill.
+
+## Without a stylesheet
+
+In an `<img>`, an e-mail or a standalone file there is no CSS. There `inlineColors(svg, colours)` writes the colours inside the SVG. [SVG as text](../svg-as-text/) tells how.
+
+Next: [Draw your own figure](../draw-your-figure/).

@@ -29,6 +29,17 @@ Solo documentación. El código y el dibujo no cambian.
   del sitio, igual que los ejemplos.
 - **El código del sitio se ve con Monokai**, y cada bloque lleva el ícono de
   su tipo de archivo.
+- **El sitio entero está en inglés y en español.** Guías, referencia, «Cómo
+  está hecho», galería, «Probar» y proyecto tienen su página en inglés, con
+  ejemplos propios. Siguen solo en español los documentos que el sitio
+  muestra tal cual (este archivo, el origen, el aviso) y los comentarios de
+  los tipos.
+- **Guía nueva «Girar y hacer clic».** Tres ejemplos que faltaban: un botón
+  que gira la loseta, un tablero donde se elige una casilla con un clic o con
+  el teclado, y una ciudad resaltada entera con `shapeOf`. La partida
+  completa muestra ahora la bolsa con `TileBack`.
+- **La referencia dice de qué archivo sale cada firma** y desde dónde se
+  importa: `dist/meeple.d.ts` no se importa como `losetario/meeple`.
 - **Cuándo sale la 1.0.0.** Cuando la versión candidata lleve 14 días sin
   incidentes en los sitios que ya la usan. Hasta entonces, `losetario@next`
   instala la última candidata.

@@ -1,0 +1,62 @@
+---
+title: A whole board
+description: Draw many tiles in a single SVG, with the detail their size calls for and a different uid per cell.
+sidebar:
+  order: 4
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Board from "../../../../examples/guides/whole-board/board.en.tsx";
+import boardSource from "../../../../examples/guides/whole-board/board.en.tsx?raw";
+import MarkupWeight from "../../../../components/guides/MarkupWeight";
+import { MINI_BELOW_PX, MICRO_BELOW_PX } from "losetario";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a board of several tiles in a single <code>&lt;svg&gt;</code>, light and with no repeated ids.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={boardSource} lang="tsx" title="board.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Board />
+  </div>
+</div>
+
+## `TileArt` and not `TileSvg`
+
+`TileSvg` brings its own `<svg>`. On a board a single one is better: `TileArt` draws the tile in 100 × 100 units inside yours. Each cell is moved with `translate`.
+
+## Detail by size
+
+`TileArt` draws all the detail unless you tell it otherwise. On a board, pass it `detail={detailFor(px)}`. That `px` is the side the cell is **seen** at on screen.
+
+- Below <span class="lamina-mono">{MICRO_BELOW_PX} px</span> it is `micro`.
+- Below <span class="lamina-mono">{MINI_BELOW_PX} px</span> it is `mini`.
+- From there on it is `full`.
+
+If CSS shrinks the board afterwards, pass the final size. Asking for `mini` and seeing it at 36 px leaves a weave of roofs. Why those cut-offs, in [Why 56 and 72 px](../../how/56-and-72/).
+
+## One `uid` per cell
+
+Each tile names its clips with its `uid`. Two cells with the same `uid` come out clipped one with the other's shape. Take it from the position: `mesa-${x}-${y}` never repeats.
+
+If you later read those ids from outside, pass the uid through `tileUid`. It is the same cleaning the drawing uses:
+
+```ts
+import { tileUid } from "losetario";
+
+// The clip of field F3 in cell (2, 1), if you painted it with tints
+const id = `bt-${tileUid("mesa-2-1")}-F3`;
+```
+
+More detail in [Ids that never clash](../../how/ids/).
+
+## How much it weighs
+
+The 24 tiles on their four turns, as a single SVG. It is measured when this page is built:
+
+<MarkupWeight lang="en" />
+
+With just the right detail, a board weighs quite a bit less. That is the reason not to leave `full` on a small board.
+
+Next: [Paint fields](../paint-fields/).

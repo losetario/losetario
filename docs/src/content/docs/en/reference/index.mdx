@@ -1,0 +1,42 @@
+---
+title: Reference
+description: Every public name in losetario, with its signature, an example that works and what is worth knowing.
+sidebar:
+  order: 0
+---
+
+<p class="lamina-logro"><strong>What you will get:</strong> find which entry point a name lives in and what it promises.</p>
+
+```ts
+import { TileSvg } from "losetario";          // the root: everything together
+import { anchorOf } from "losetario/spots";   // an entry point: only its own names
+```
+
+The package has seven code entry points: the root and six subpaths. Apart from them there is `losetario/package.json`, which only holds the package data. Whatever does not come out of one of the seven is internal and can change without notice.
+
+| Entry point | What for | Needs React |
+| --- | --- | --- |
+| [`losetario`](root/) | Everything below, minus `TOWER`, plus four helpers for painted fields | Yes |
+| [`losetario/TileArt`](tileart/) | Draw a [tile](../project/glossary/), on its own or inside your `<svg>` | Yes |
+| [`losetario/TileBack`](tileback/) | The back of the tile | Yes |
+| [`losetario/tiles`](tiles/) | The 24 tiles as data, the [turn](../project/glossary/) and the grid | No |
+| [`losetario/spots`](spots/) | Where each [figure](../project/glossary/) goes and what is at a point | No |
+| [`losetario/fields`](fields/) | The outline of each [field](../project/glossary/) | No |
+| [`losetario/palette`](palette/) | The day and night colours | No |
+
+The four data subpaths do not import React. They work on a server, in a script or in a worker.
+
+<hr class="lamina-borde" />
+
+## What else is here
+
+- [Stable markup](markup/): which parts of the SVG you can read as text without fearing a minor version.
+- [CSS variables](css-variables/): the 20 `--tg-*` variables, with their day and night values.
+- [Errors](errors/): the three `TilesError` codes, each with its own page.
+- [Troubleshooting](troubleshooting/): what throws no error and still confuses.
+
+## How to read each page
+
+Each name comes with its signature, copied from the compiled types (`dist/*.d.ts`). The block title says which file of the package the signature comes from. It is not a path to import: `dist/meeple.d.ts` is not imported as `losetario/meeple`. You import it from the entry point the page names, at the very top. Below goes an example. What you see as the result was computed by the package when this site was built: it is not written by hand.
+
+Next: [The package root](root/).

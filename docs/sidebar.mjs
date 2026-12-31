@@ -26,6 +26,7 @@ export const sidebar = [
     { slug: "guides/whole-board", translations: { en: "A whole board" } },
     { slug: "guides/paint-fields", translations: { en: "Paint fields" } },
     { slug: "guides/under-the-pointer", translations: { en: "What is under the pointer" } },
+    { slug: "guides/interaction", translations: { en: "Turn and click" } },
     { slug: "guides/themes", translations: { en: "Themes and variables" } },
     { slug: "guides/draw-your-figure", translations: { en: "Draw your own figure" } },
     { slug: "guides/accessibility", translations: { en: "Accessibility: name each tile" } },

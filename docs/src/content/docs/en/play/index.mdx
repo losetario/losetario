@@ -1,0 +1,40 @@
+---
+title: Try it
+description: Pick a tile, turn it, change its detail, its houses and its palette, and copy the JSX that draws it.
+sidebar:
+  order: 0
+# Without the "On this page" column: the playground needs that width so the
+# controls fit next to the tile.
+tableOfContents: false
+---
+
+import Playground from "../../../../components/play/Playground";
+
+<p class="lamina-logro"><strong>What you will get:</strong> see any tile the way you want it and take away the code that draws it.</p>
+
+<Playground client:visible lang="en" />
+
+## What each control does
+
+- **Tile:** one of the 24, from A to X.
+- **Turn:** clockwise (`turn`). The name of the tile changes with it, because the city is no longer where it was.
+- **Detail:** full, mini or micro (`detail`). On your page, `detailFor(px)` picks it for you: below 72 px it is mini and below 56 px, micro.
+- **Houses:** the town or the village (`houses`). If you do not choose, you get the ones the detail uses: the village in micro and the town in the other two.
+- **Palette:** the day colours (`DAY`) or the night colours (`NIGHT`).
+
+Everything works with the keyboard: <kbd>Tab</kbd> moves from one control to the next and the arrow keys move the choice inside each group.
+
+## The link keeps what you choose
+
+The address of this page changes with each control. Copy it and whoever opens it sees the same tile. For example, [tile R turned, by night](./?t=R&turn=90&palette=night).
+
+Default values are not written in the address. With nothing in it, the page opens with tile D, not turned, in full detail and by day.
+
+## The JSX you copy
+
+It brings its colours (`cssVariables`), a `uid` and its name (`label`). Pasted as it is into a React component, it draws the same tile.
+
+- **The `uid` must be unique on the page.** If you put two tiles on it, give each one its own.
+- **The `<style>` rule colours every tile on the page.** To mix day and night, see [Day and night](../start/day-and-night/).
+
+Next: [the Gallery](../gallery/), where each tile has its own sheet.

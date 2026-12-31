@@ -24,9 +24,12 @@ export function countShifted(scale: number) {
   return { total, shifted };
 }
 
-const decimal = (n: number) => String(n).replace(".", ",");
+type Lang = "es" | "en";
 
-export default function ScaleTable() {
+// En español el decimal va con coma; en inglés, con punto.
+const decimal = (n: number, lang: Lang) => (lang === "es" ? String(n).replace(".", ",") : String(n));
+
+export default function ScaleTable({ lang = "es" }: { lang?: Lang }) {
   return (
     <table>
       <thead>
@@ -34,7 +37,7 @@ export default function ScaleTable() {
           <th>
             <code>scale</code>
           </th>
-          <th>Cajas que se corren</th>
+          <th>{lang === "es" ? "Cajas que se corren" : "Boxes that shift"}</th>
         </tr>
       </thead>
       <tbody>
@@ -42,9 +45,9 @@ export default function ScaleTable() {
           const { total, shifted } = countShifted(scale);
           return (
             <tr key={scale}>
-              <td className="lamina-mono">{decimal(scale)}</td>
+              <td className="lamina-mono">{decimal(scale, lang)}</td>
               <td className="lamina-mono">
-                {shifted} de {total}
+                {shifted} {lang === "es" ? "de" : "of"} {total}
               </td>
             </tr>
           );

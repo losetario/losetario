@@ -1,0 +1,73 @@
+---
+title: Turn and click
+description: A tile that turns with a button, a board where you pick a cell with a click or the keyboard, and how to highlight a whole city.
+sidebar:
+  order: 7
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TurnButton from "../../../../examples/guides/interaction/turn-button.en.tsx";
+import turnSource from "../../../../examples/guides/interaction/turn-button.en.tsx?raw";
+import BoardClick from "../../../../examples/guides/interaction/board-click.en.tsx";
+import boardSource from "../../../../examples/guides/interaction/board-click.en.tsx?raw";
+import Highlight from "../../../../examples/guides/interaction/highlight.en.tsx";
+import highlightSource from "../../../../examples/guides/interaction/highlight.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> tiles that respond: turn one, pick a cell on a board and highlight what you picked.</p>
+
+Tiles bring no state and no events. Your component keeps the state and the tile is drawn again with whatever you pass it.
+
+## Turn with a button
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={turnSource} lang="tsx" title="turn-button.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <TurnButton client:visible />
+  </div>
+</div>
+
+- **`toTurn(current + 90)`** leaves any number at `0`, `90`, `180` or `270`. With `360` it gives `0`, so the button can keep adding without care.
+- **`rotateEdges(tile.edges, turn)`** gives the sides as they end up on screen. The tile's name comes from there, and it changes with each turn.
+- **`"use client"`** goes on the first line because the component uses `useState`. Next.js needs it; in Vite it does no harm.
+
+## Pick on a board
+
+Click a tile. The text says the cell and what is at that point, and that feature is highlighted whole.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={boardSource} lang="tsx" title="board-click.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <BoardClick client:visible />
+  </div>
+</div>
+
+- **`boardPoint`** does the maths in two steps. First it turns the click into board units, where each cell is 100. Then it gets the cell (divide by 100) and the point inside it (the remainder).
+- **`elementAt(id, turn, x, y)`** answers what is at that point of that tile, already turned. It is the same function as in [What is under the pointer](../under-the-pointer/).
+- **A single `onClick`**, on the `<svg>`. There is no need for one handler per tile.
+- **With the keyboard** each cell is a button: you reach it with Tab and pick it with Enter or Space. As there is no point, it asks about the centre of the cell.
+- **`pointerEvents="none"`** on the highlight: that way a click on what is already picked still reaches the board.
+
+## Highlight a city or a road
+
+`shapeOf(letter, label)` gives the outline of a whole feature. Use it to mark a city that was just closed or the road being scored.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={highlightSource} lang="tsx" title="highlight.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Highlight />
+  </div>
+</div>
+
+- **The outline comes unturned.** `shapeOf` does not take the turn. Turn it yourself with `transform="rotate(turn 50 50)"`: the centre of the tile is the point (50, 50).
+- **It comes in cells of 2 × 2 units.** That is enough to mark with a semi-transparent fill. For the exact border of a field use `tintPathOf`, which is in [Paint fields](../paint-fields/).
+- **With a label the tile does not have it gives `null`.** That is why the example draws the `<path>` only if there is an outline.
+
+To paint a field in a player's colour do not use the outline: pass `tints` to `TileArt`. The colour stays under the roads and the wall.
+
+Next: [Themes and variables](../themes/).

@@ -17,8 +17,15 @@ const PAGES = [
   "reference/errors/unknown-tile/",
   "guides/whole-board/",
   "guides/full-game/",
+  "guides/interaction/",
   "en/gallery/d/",
   "en/project/license/",
+  "en/guides/full-game/",
+  "en/guides/interaction/",
+  "en/guides/draw-your-figure/",
+  "en/reference/tileart/",
+  "en/how/anchors/",
+  "en/play/",
 ];
 
 // En un teléfono una tabla ancha se desplaza de lado: tiene que alcanzarse

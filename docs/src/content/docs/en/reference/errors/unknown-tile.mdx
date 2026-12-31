@@ -22,7 +22,7 @@ You passed `tileById`, `layoutOf` or `fieldPath` a letter that is not a tile. Ti
 
 ## How to cause it
 
-<Code code={provokeSource} lang="ts" title="unknown-tile.provoke.en.ts" />
+<Code code={provokeSource} lang="ts" title="unknown-tile.provoke.ts" />
 <Code code={show(provoke)} lang="js" title="What it catches" />
 
 ## Why it throws
@@ -33,12 +33,12 @@ The other functions do not throw on a bad letter. `anchorOf`, `elementAt`, `draw
 
 ## How to fix it
 
-<Code code={avoidSource} lang="ts" title="unknown-tile.avoid.en.ts" />
+<Code code={avoidSource} lang="ts" title="unknown-tile.avoid.ts" />
 <Code code={show(avoid)} lang="js" title="What it returns" />
 
 - **Check with `isTileId`** anything that comes from outside: a URL, a form, a database. If it says `false`, do not call `tileById`.
 - **Upper-case the letter** if your source writes it in lower case. `"d"` is not a tile; `"D"` is.
-- **If the letter comes from Carcassonne Lab**, translate it with [`fromLab`](../../tiles/) (in Spanish for now). Lab numbers its tiles from 1 to 24.
+- **If the letter comes from Carcassonne Lab**, translate it with [`fromLab`](../../tiles/). Lab numbers its tiles from 1 to 24.
 
 With TypeScript, the `TileId` type already warns you if you type a letter by hand that does not exist. The error shows up when the letter arrives at run time.
 

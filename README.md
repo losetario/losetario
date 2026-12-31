@@ -76,9 +76,10 @@ console.log(inlineColors(svg, DAY));
 
 ## Learn more
 
-Most of the documentation is in Spanish for now. Get started, the error
-pages, License and the summary of Provenance are in English. The type
-comments your editor shows (`dist/*.d.ts`) are in Spanish too.
+The documentation is in English and in Spanish. Three things stay in Spanish
+only: the project records the site shows as they are (provenance, changelog,
+notice), the comments inside a few signatures, and the type comments your
+editor shows (`dist/*.d.ts`).
 
 - Site and reference: https://losetario.github.io/losetario/en/
 - Questions and bugs (not security): https://github.com/losetario/losetario/issues

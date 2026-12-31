@@ -1,0 +1,95 @@
+---
+title: A whole game
+description: A simulated game from start to finish, with the board that grows move by move and the figures on their anchors.
+sidebar:
+  order: 12
+# No "On this page" column: the board needs that width.
+tableOfContents: false
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Game from "../../../../examples/guides/full-game/game.en.tsx";
+import gameSource from "../../../../examples/guides/full-game/game.en.tsx?raw";
+import Snapshot from "../../../../examples/guides/full-game/game-board.en.tsx";
+import boardSource from "../../../../examples/guides/full-game/game-board.en.tsx?raw";
+import simulationSource from "../../../../examples/guides/full-game/simulation.en.ts?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> seeing how all the pieces fit in real use: a state that changes and a board that draws it.</p>
+
+This is a 72-tile game between two players. Step through it one move at a time or let it run.
+
+<div class="lamina-demo not-content">
+  <Game client:visible />
+</div>
+
+It does not score points or know who owns a city: a rules engine does that, and losetario does not ship one. What you see is what the library does do: draw each tile in its cell, with just the right detail, and say where each figure goes.
+
+## The three pieces
+
+An application that uses losetario has these three parts, and it is best to keep them apart:
+
+| File | What it does | What it uses from losetario |
+| --- | --- | --- |
+| `simulation.ts` | Decides the game: which tile goes in which cell. | Only data: `edges`, `count`, `rotateEdges`, `anchorOf` |
+| `game-board.tsx` | Draws one moment of the game. | `TileArt`, `detailFor`, `figureBox`, `poseOf`, `cssVariables` |
+| `game.tsx` | Keeps which move you are on and puts up the buttons. | `TileBack` and `TileSvg`, for the bag and the next tile |
+
+In your application, the first part already exists: it is your server, your engine or a saved game. The other two are the ones you write with losetario.
+
+## 1. The state: a list of moves
+
+A move says which tile, with which turn, in which cell, who placed it and where it left a figure. The whole game is a list of moves.
+
+<Code code={simulationSource} lang="ts" title="simulation.ts" />
+
+What is worth a look:
+
+- **`touching`** is the matching rule. `rotateEdges(tile.edges, turn)` gives the four sides already turned, in the order north, east, south and west. Two neighbouring tiles match if the side of one equals the opposite side of the other.
+- **`shuffledBag`** builds the bag with `count`: each tile carries how many copies there are in the game. There are 72 in all.
+- **`figurePlaces`** asks which places on the tile have an anchor. `layoutOf(id, turn)` gives the tile's labels and `anchorOf` returns `null` for the ones that take no figure.
+- **The seed** makes the game repeat. The same seed gives the same moves, on the server and in the browser.
+
+This file does not import React and draws nothing.
+
+## 2. The drawing: a function of the state
+
+`GameBoard` takes the moves and returns an `<svg>`. It keeps nothing: the same moves give the same board.
+
+<Code code={boardSource} lang="tsx" title="game-board.tsx" />
+
+This is the board of the same game at move 29, drawn when this page is built, with no JavaScript in the browser:
+
+<div class="lamina-demo not-content">
+  <Snapshot />
+</div>
+
+What is worth a look:
+
+- **A single `<svg>`.** Each tile is a `TileArt` inside a `<g>` moved to its cell. The `viewBox` starts at the most north-westerly cell, which can have negative coordinates.
+- **`frame`** fixes the size with the whole game. Without it, the board would change size with each new tile.
+- **`width`** is the width the board can take. The size of each cell comes from it, and **`detailFor(cellPx)`** picks the detail for that size. On a phone the cells are about 40 px and each tile drops to `micro` by itself.
+- **One `uid` per cell**, taken from its position. That way two identical tiles do not share clips.
+- **The figure** goes in a nested `<svg>` the size of `figureBox`. `poseOf` says whether it stands or lies: lying on fields, standing on the rest.
+
+## 3. Time: a number
+
+The component above keeps the seed and how many tiles are on the table. The board, the sentence and the figures left come from those two numbers.
+
+<Code code={gameSource} lang="tsx" title="game.tsx" />
+
+What is worth a look:
+
+- **`useMemo`** works out the game once per seed. Stepping one move does not redo it: it only cuts the list at another point.
+- **`setStep((current) => current + 1)`** uses the current value, not the one there was when the button was created. That way the "Play" interval never counts with an old number.
+- **`ResizeObserver`** measures the real width of the table and passes it to the board. That is why the detail is right on a phone and on a monitor. Until it measures, and on the fixed board further up, the `<svg>`'s `max-width: 100%` keeps it from spilling off the page.
+- **The bag** is drawn with `TileBack`, the back of a tile. Next to it goes the next tile, face up, with `TileSvg`. Both go without `label`: the text beside them already says the same.
+- **`role="status"`** makes a screen reader announce each move. The board carries its own name in `aria-label`.
+- This file is the only one that runs in the browser. In Next.js it has `"use client"` on the first line; the other two can stay on the server.
+
+## Take it to your application
+
+1. Replace `simulation.ts` with your real source of moves. As long as you hand over the same shape (`id`, `turn`, `x`, `y`, `player`, `figure`), `GameBoard` does not change.
+2. Replace the pawn in `FIGURE` with your figure. [Draw your own figure](../draw-your-figure/) has the template and says which shape fits.
+3. To mark who owns a field, see [Paint fields](../paint-fields/). To answer a click on the board, [Turn and click](../interaction/).
+
+Next: the [Reference](../../reference/).

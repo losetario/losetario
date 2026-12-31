@@ -1,0 +1,92 @@
+---
+title: The package root
+description: "losetario: everything from the six subpaths in a single entry point, plus four helpers for painted fields."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../../components/reference/show";
+import rootTints from "../../../../examples/reference/root-tints.en.ts";
+import rootTintsSource from "../../../../examples/reference/root-tints.en.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario"'}</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> know what the root brings and when a subpath is the better choice.</p>
+
+<Code code={rootTintsSource} lang="ts" title="root-tints.ts" />
+<Code code={show(rootTints)} lang="js" title="What it returns" />
+
+"What it returns" is the object the file above exports. To see it in your terminal, change `export default` to `console.log(…)`.
+
+The root gathers the six subpaths in a single entry point. It lacks `TOWER`, which comes out only through `losetario/TileBack`. It has four extra names that are in no subpath: `fieldLabels`, `usableTints`, `tintPathOf` and `tileUid`.
+
+## What it brings, entry point by entry point
+
+| Comes from | Values | Types |
+| --- | --- | --- |
+| [`losetario/TileArt`](../tileart/) | `TileArt`, `TileSvg`, `detailFor`, `MINI_BELOW_PX`, `MICRO_BELOW_PX` | `FieldTint`, `TileDetail`, `TileHouses` |
+| [`losetario/TileBack`](../tileback/) | `TileBack` (without `TOWER`) | — |
+| [`losetario/tiles`](../tiles/) | `BASE_TILES`, `tileById`, `isTileId`, `TURNS`, `toTurn`, `layoutOf`, `rotateEdges`, `fromLab`, `LAB_LAYOUT`, `LAB_LETTER`, `TilesError` | `BaseTile`, `Edge`, `TileId`, `Turn` |
+| [`losetario/spots`](../spots/) | `anchorOf`, `labelAt`, `elementAt`, `drawnAt`, `shapeOf`, `figureBox`, `figureSize`, `figureSpan`, `FIGURE_SIZE`, `poseOf`, `holdFor`, `meepleBox`, `meepleSize`, `meepleSpan`, `MEEPLE_SIZE` | `Anchor`, `Cls`, `FigurePose`, `MeeplePose` |
+| [`losetario/fields`](../fields/) | `fieldPath` | — |
+| [`losetario/palette`](../palette/) | `DAY`, `NIGHT`, `cssVariables`, `inlineColors` | `TileColor` |
+| Only the root | `fieldLabels`, `usableTints`, `tintPathOf`, `tileUid` | — |
+
+Each name from a subpath is the same object both ways. `anchorOf` from the root and `anchorOf` from `losetario/spots` are the same function.
+
+## Root or subpath
+
+The root loads the components, and the components import React. In Node, importing the root without React installed fails on load, even if you only use `anchorOf`. If you do not draw, import from `losetario/tiles`, `losetario/spots`, `losetario/fields` or `losetario/palette`: none of those four touches React.
+
+On a site that gets bundled (Vite, Next.js), it imports less. The package declares `"sideEffects": false`, so the bundler can leave out what you do not use.
+
+## The fields of a tile
+
+`fieldLabels(t)`
+
+These four helpers live in `dist/tints.d.ts` and come out only through the root: you import them from `losetario`.
+
+```ts title="dist/tints.d.ts"
+export declare function fieldLabels(t: BaseTile): ReadonlySet<string>;
+```
+
+The labels of the tile's fields, the ones that start with `F`. They do not depend on the turn: `F3` is still `F3` on all four. A tile with no fields, like C, gives an empty set.
+
+Use it to know what you can paint, or ask `fieldPath` for, without it throwing.
+
+## The fields that really get painted
+
+`usableTints(t, tints)`
+
+```ts title="dist/tints.d.ts"
+export declare function usableTints(t: BaseTile, tints: readonly FieldTint[]): readonly FieldTint[];
+```
+
+What `TileArt` does with its `tints` prop before drawing. It skips the fields the tile does not have. If a field comes twice, the first one wins. If there is nothing to drop, it returns the same list, without copying it.
+
+It is useful to count or show what will come out painted, without drawing.
+
+## The outline of a field, already turned
+
+`tintPathOf(t, turn, label)`
+
+```ts title="dist/tints.d.ts"
+export declare function tintPathOf(t: BaseTile, anyTurn: Turn, label: string): string | null;
+```
+
+The path of field `label` with the tile turned, in 100 × 100 units. It gives `null` if the tile has no such field. It is the turned version of [`fieldPath`](../fields/), which always answers unturned.
+
+It caches each answer per tile, turn and field. It only caches fields that exist: a made-up label gives `null` without taking up memory.
+
+## The `uid` as it ends up in the ids
+
+`tileUid(uid)`
+
+```ts title="dist/tints.d.ts"
+export declare function tileUid(uid: string): string;
+```
+
+The `uid` you pass to `TileArt` can hold any character. Whatever is not a letter, a digit or a hyphen is written as its code between underscores. That way a space does not break `url(#…)` and two different `uid`s never end up the same.
+
+A normal `uid` (`"12"`, `"mesa-0"`) stays as it is. If you read the SVG ids from outside, build the name with `tileUid`: the clip is called `bt-${tileUid(uid)}`. The details are in [Stable markup](../markup/).
+
+Next: [The tile component](../tileart/).

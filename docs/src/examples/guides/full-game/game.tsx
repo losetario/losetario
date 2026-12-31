@@ -6,6 +6,7 @@
 // mesa. El tablero, el texto y las fichas que quedan salen de ahí. Avanzar,
 // reproducir o reiniciar es cambiar ese segundo número.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { TileBack, TileSvg, tileById, cssVariables, DAY } from "losetario";
 import { FIGURES_EACH, simulate, type Move } from "./simulation";
 import { GameBoard, PLAYER_COLORS, PLAYER_NAMES } from "./game-board";
 
@@ -59,6 +60,9 @@ export default function Game() {
     return () => observer.disconnect();
   }, []);
 
+  // La loseta que se va a jugar ahora: la primera que todavía no está en la mesa.
+  const next = game[step];
+
   const figuresLeft = PLAYER_NAMES.map((_, player) => FIGURES_EACH - moves.filter((move) => move.player === player && move.figure).length);
 
   return (
@@ -69,6 +73,9 @@ export default function Game() {
         .partida-controles button:disabled { opacity: 0.5; cursor: default; }
         .partida-fichas { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
         .partida-color { display: inline-block; width: 0.75em; height: 0.75em; margin-inline-end: 0.4em; border-radius: 50%; }
+        .partida-bolsa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0 0 0.75rem; }
+        .partida-bolsa span { display: inline-flex; align-items: center; gap: 0.5rem; }
+        .partida-bolsa .tile-glyph { ${cssVariables(DAY)} }
       `}</style>
 
       <div className="partida-controles">
@@ -110,6 +117,20 @@ export default function Game() {
           </li>
         ))}
       </ul>
+
+      {/* La bolsa boca abajo y la loseta que sigue boca arriba. TileBack trae sus colores: no usa variables. */}
+      <p className="partida-bolsa">
+        <span>
+          <TileBack size={40} />
+          Quedan {game.length - moves.length} en la bolsa
+        </span>
+        {next && (
+          <span>
+            <TileSvg t={tileById(next.id)} uid="partida-sigue" size={40} />
+            Sigue la loseta {next.id}
+          </span>
+        )}
+      </p>
 
       <div ref={table}>
         <GameBoard moves={moves} frame={game} width={width} />

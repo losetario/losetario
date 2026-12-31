@@ -1,0 +1,176 @@
+---
+title: The tile component
+description: "losetario/TileArt: TileArt, TileSvg, detailFor and the drawing types."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../../components/TileFigure";
+import { show } from "../../../../components/reference/show";
+import Board from "../../../../examples/reference/tileart-board.en.tsx";
+import boardSource from "../../../../examples/reference/tileart-board.en.tsx?raw";
+import Village from "../../../../examples/reference/tilesvg-village.en.tsx";
+import villageSource from "../../../../examples/reference/tilesvg-village.en.tsx?raw";
+import Tints from "../../../../examples/reference/tileart-tints.en.tsx";
+import tintsSource from "../../../../examples/reference/tileart-tints.en.tsx?raw";
+import detailData from "../../../../examples/reference/detail-for.en.ts";
+import detailSource from "../../../../examples/reference/detail-for.en.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/TileArt"'}</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> draw tiles on their own or inside your own SVG, with just the right detail.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={boardSource} lang="tsx" title="tileart-board.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Board />
+  </div>
+</div>
+
+This entry point draws. It brings two components, `TileArt` and `TileSvg`, and the rule that picks the detail by size, `detailFor`. Both components need React 19.
+
+## The tile inside your SVG
+
+`TileArt`
+
+```ts title="dist/TileArt.d.ts"
+type TileArtProps = {
+  t: BaseTile;
+  turn?: Turn;
+  uid: string;
+  tints?: readonly FieldTint[];
+  detail?: TileDetail;
+  houses?: TileHouses;
+};
+export declare function TileArt({ t, turn: anyTurn, uid, tints, detail, houses: homes }: TileArtProps): import("react/jsx-runtime").JSX.Element;
+```
+
+It draws the tile in a `<g>`, in 100 × 100 units, to put inside an `<svg>` of yours: a board, a plate, a move.
+
+- **`t`** is an object from `BASE_TILES`, as it is. Ask for it with `tileById`: do not build copies.
+- **`turn`** turns clockwise. In the types it is `Turn` (0, 90, 180 or 270), so TypeScript does not accept just any `number`. At run time it brings any number to one of those four. If the turn reaches you from outside as a number, pass it through `toTurn(n)`.
+- **`uid`** has to be unique on the page. With two equal ones, one tile is clipped with the other's shape ([the demonstration](../troubleshooting/)).
+- **`detail`** is `"full"` if you do not pass it. On a board, pass it `detailFor(px)`.
+- **`tints`** paints whole fields. `TileSvg` does not have it: to paint, use `TileArt`.
+
+What is worth knowing:
+
+- It uses no hooks and no state. It runs as a Server Component and can be turned into text with `renderToStaticMarkup`.
+- The edge shadow sticks out 3 units to the right and 4 downwards. Leave that room in your `viewBox`.
+- It brings no colours. It uses the `--tg-*` variables, which some element containing it has to define.
+- It has no accessible name. Put it yourself on your `<svg>`, with `role="img"` and `aria-label`.
+
+## A tile on its own
+
+`TileSvg`
+
+```ts title="dist/TileArt.d.ts"
+export declare function TileSvg({ t, turn, size, uid, label, detail, houses }: {
+  t: BaseTile;
+  turn?: Turn;
+  size?: number;
+  uid: string;
+  label?: string;
+  detail?: TileDetail;
+  houses?: TileHouses;
+}): import("react/jsx-runtime").JSX.Element;
+```
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={villageSource} lang="tsx" title="tilesvg-village.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Village />
+  </div>
+</div>
+
+An `<svg>` of its own with a `TileArt` inside, ready to put on the page.
+
+- **`size`** is the side in pixels, 96 if you do not pass it. It includes the shadow margin: the tile shows at `size × 100 / 112`.
+- **`label`** gives it a name: the SVG gets `role="img"` and `aria-label`. Without `label`, or with an empty one, it stays decorative, with `aria-hidden="true"`.
+- **`detail`**, if you do not pass it, comes from `detailFor(size)`.
+- Its `viewBox` is always `-4 -4 112 112` and its class is `tile-glyph`. That class is the hook for setting the colours.
+
+## How much detail is right
+
+`detailFor(px)`, `MINI_BELOW_PX` and `MICRO_BELOW_PX`
+
+```ts title="dist/TileArt.d.ts"
+export declare const MINI_BELOW_PX = 72;
+export declare const MICRO_BELOW_PX = 56;
+export declare const detailFor: (px: number) => TileDetail;
+```
+
+<Code code={detailSource} lang="ts" title="detail-for.ts" />
+<Code code={show(detailData)} lang="js" title="What it returns" />
+
+Below 72 px, the fine stroke is one pixel or less: it does not show and only adds weight. Below 56 px, the houses of the town stick together and the figure gets lost among them. That is where the village goes.
+
+`px` is the side the tile is **seen** at. If the board is drawn large and the CSS then shrinks it, pass the final size.
+
+<TileFigure
+  caption="Tile L at its three levels of detail, drawn at 160 px so the difference shows."
+  size={160}
+  items={[
+    { id: "L", detail: "full", note: "full" },
+    { id: "L", detail: "mini", note: "mini" },
+    { id: "L", detail: "micro", note: "micro" },
+  ]}
+/>
+
+## The types
+
+`TileDetail`
+
+```ts title="dist/TileArt.d.ts"
+export type TileDetail = "full" | "mini" | "micro";
+```
+
+- **`"full"`**: the complete tile, to see it large.
+- **`"mini"`**: the same composition without what does not show when small (patches, tufts, battlements, shadows and highlights).
+- **`"micro"`**: the mini with the city simplified: a village of a few houses that leaves a clearing for the figure.
+
+The [anchors](../../project/glossary/) are the same at all three details.
+
+`TileHouses`
+
+```ts title="dist/TileArt.d.ts"
+export type TileHouses = "town" | "village";
+```
+
+It asks for the houses apart from the detail: `"town"` is the town full of houses, `"village"` the village. Without `houses`, the detail's choice rules.
+
+| | `houses="town"` | `houses="village"` |
+| --- | --- | --- |
+| `detail="full"` | full | the fine detail with the village |
+| `detail="mini"` | mini | same as micro |
+| `detail="micro"` | same as mini | micro |
+
+The top-right cell is the only one the detail alone does not give. It is useful for a printed table, where the tile is small but the paper holds the fine stroke.
+
+`FieldTint`
+
+```ts title="dist/TileArt.d.ts"
+export type FieldTint = {
+  label: string;
+  fill: string;
+  play?: boolean;
+};
+```
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={tintsSource} lang="tsx" title="tileart-tints.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Tints />
+  </div>
+</div>
+
+A whole painted field, for `tints`. `label` is the field's label (`F2`, `F3`…), the same on all four turns. `play` marks the one of the move: it comes out as `data-play="1"` for whoever reads the SVG as text.
+
+A field the tile does not have is not painted and does not throw. If a field comes twice, the first one wins.
+
+Next: [The back of a tile](../tileback/).

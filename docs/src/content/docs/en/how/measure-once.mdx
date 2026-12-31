@@ -1,0 +1,53 @@
+---
+title: Measure once, draw from a table
+description: Why the library computes nothing costly when it shows a tile, and what the baked table keeps.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TableRow from "../../../../examples/how/measure-once/table-row.en.tsx";
+import tableRowSource from "../../../../examples/how/measure-once/table-row.en.tsx?raw";
+import { anchorCount } from "../../../../lib/numbers";
+
+<p class="lamina-logro"><strong>What you will get:</strong> which part is computed when the drawing is designed and which part is read when it is shown.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={tableRowSource} lang="tsx" title="table-row.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <TableRow />
+  </div>
+</div>
+
+The first three (`cx`, `cy` and `r`) are not computed in your page. They are written in a table inside the package, and `anchorOf` only reads them. The size comes from `r` with `figureSize`.
+
+## The survey
+
+Finding where each figure, each house and each tuft of grass fits is costly. It takes a few seconds for the 24 tiles. Doing it on every page would make no sense, so it is done only once.
+
+```
+tile data ──▶ shapes ──┬──▶ TileArt              (show)
+                       │
+                       └──▶ survey ──▶ table ──▶ TileArt, anchorOf
+                           (measure)  (baked)    (only read)
+```
+
+The survey paints the **same shapes that are drawn** on a grid of 200 × 200 cells, each half a unit wide. On that grid it looks, for example, for the place where a figure covers the least.
+
+What it finds is written down as data: the baked table. It holds the point and the clearance of the <span class="lamina-mono">{anchorCount()}</span> anchors, turn by turn. It also holds the houses of the town and of the village, the patches, the tufts and the landscape.
+
+## What runs in your page
+
+`TileArt` reads the table and builds the shapes of each tile, turn and detail only once. The next times it takes them ready-made and only adds what changes: the `uid` and the painted fields.
+
+`anchorOf` is a lookup in the table. It measures nothing.
+
+## Why it does not drift
+
+If someone changes a shape and does not bake again, a test in the package fails. It compares the saved table with the one that measuring today would give. That way no drawing can ship whose anchors were measured on another one.
+
+The measuring tools live in `tools/` and do not ship through any entry point of the package. Your project does not load them.
+
+Next: [What anchors guarantee](../anchors/).

@@ -1,0 +1,110 @@
+---
+title: Troubleshooting
+description: What throws no error and still confuses - the black tile, the repeated uid, too much detail on a small board and missing React.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { show } from "../../../../components/reference/show";
+import RawSvg from "../../../../components/reference/RawSvg";
+import NoColor from "../../../../examples/reference/faq-no-color.en.tsx";
+import noColorSource from "../../../../examples/reference/faq-no-color.en.tsx?raw";
+import Clash from "../../../../examples/reference/faq-uid-clash.en.tsx";
+import clashSource from "../../../../examples/reference/faq-uid-clash.en.tsx?raw";
+import NoClash from "../../../../examples/reference/faq-uid-ok.en.tsx";
+import noClashSource from "../../../../examples/reference/faq-uid-ok.en.tsx?raw";
+import SmallDetail from "../../../../examples/reference/faq-small-detail.en.tsx";
+import smallDetailSource from "../../../../examples/reference/faq-small-detail.en.tsx?raw";
+import detailBytes from "../../../../examples/reference/faq-detail-bytes.en.ts";
+import detailBytesSource from "../../../../examples/reference/faq-detail-bytes.en.ts?raw";
+import noReactSvg from "../../../../examples/reference/faq-no-react.en.ts";
+import noReactSource from "../../../../examples/reference/faq-no-react.en.ts?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> recognise the four problems that give no warning, and fix them in a minute.</p>
+
+None of these throws a `TilesError`. That is why they are hard: the page looks wrong and nothing says why. Each one comes with its demonstration, drawn by the same code that is shown.
+
+## The tile comes out black
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={noColorSource} lang="tsx" title="faq-no-color.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <NoColor />
+  </div>
+</div>
+
+**What you see.** A black square, or a tile with some layers black and others with no outline.
+
+**Why.** The drawing brings no colours: it writes each one as `var(--tg-…)`. If no element containing the tile defines those variables, the browser has nothing to paint with: a fill without its variable comes out black and a stroke without its variable is not drawn.
+
+**How to fix it.** Define the palette with `cssVariables(DAY)` in a rule that reaches the tile. The usual one is `.tile-glyph`, the class of `TileSvg`. If you draw `TileArt` in your own `<svg>`, give it that class or define the variables on an element that contains it. For an SVG that leaves the page, use `inlineColors`. More in [Day and night colours](../palette/).
+
+## A tile comes out with another tile's shape
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={clashSource} lang="tsx" title="faq-uid-clash.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Clash />
+  </div>
+</div>
+
+**What you see.** Tile D should have red only above the road. It comes out with red on the left, in the shape of tile U's field.
+
+**Why.** Each tile names its clips with its `uid`: `bt-choque` and `bt-choque-F3`. With two equal `uid`s, the page has two clips with the same id, and the browser uses the first one for both tiles.
+
+**How to fix it.** Give each tile on the page a different `uid`. On a board, its position works: `mesa-0`, `mesa-1`… The `uid` can hold any character, so a coordinate works too.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={noClashSource} lang="tsx" title="faq-uid-ok.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <NoClash />
+  </div>
+</div>
+
+With no painted fields the clash hardly shows, because the tile's clip is the same square on all of them. It appears when you paint, and that is why it is hard to find.
+
+## A small board looks like a woven cloth
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={smallDetailSource} lang="tsx" title="faq-small-detail.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <SmallDetail />
+  </div>
+</div>
+
+**What you see.** At 48 px, the city on the left is a weave of roofs and a figure would get lost in it. The one on the right has few houses and a clearing.
+
+**Why.** `TileArt` draws the full detail if you do not pass it `detail`. Below 72 px that detail cannot be made out and only adds weight:
+
+<Code code={detailBytesSource} lang="ts" title="faq-detail-bytes.ts" />
+<Code code={show(detailBytes)} lang="js" title="SVG characters of tile C" />
+
+**How to fix it.** On a board, pass `TileArt` the detail `detailFor(px)` asks for, with the side the tile is seen at on screen. If the CSS shrinks the board, use the final size.
+
+`TileSvg` already picks on its own with `detailFor(size)`, but watch out: its `size` includes the shadow margin. With `size={60}` the tile shows at 54 px and gets `"mini"`. If you want the exact cut, pass it `detail={detailFor((size * 100) / 112)}` yourself.
+
+## React is missing
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={noReactSource} lang="ts" title="faq-no-react.ts" />
+  </div>
+  <div class="lamina-ejemplo-dibujo">
+    <RawSvg svg={noReactSvg} />
+  </div>
+</div>
+
+**What you see.** In Node, when importing the package, an error like `Cannot find package 'react'`. It happens even if you only want an anchor.
+
+**Why.** React is optional for the package, but the components need it. The root, `losetario/TileArt` and `losetario/TileBack` import it on load.
+
+**How to fix it.** If you are going to draw components, install React 19. If you only need data, import from `losetario/tiles`, `losetario/spots`, `losetario/fields` or `losetario/palette`: none of them touches React. The diagram above comes only from those entry points, without React.
+
+Next: [How it is made](../../how/).

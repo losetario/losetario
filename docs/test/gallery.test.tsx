@@ -17,7 +17,7 @@ import { describe, expect, it } from "vitest";
 import { sheets, stale } from "../scripts/gallery.mjs";
 import AnchorTable from "../src/components/gallery/AnchorTable";
 import LabelGrid from "../src/components/gallery/LabelGrid";
-import { anchorRows, downloadHref, downloadName, downloadSvg, factsOf, jsxFor, labelsWithoutAnchor, neighbors, sidesLong, sidesShort, sidesWords } from "../src/components/gallery/gallery";
+import { anchorRows, classOf, downloadHref, downloadName, downloadSvg, factsOf, jsxFor, labelsWithoutAnchor, langOf, neighbors, sidesLong, sidesShort, sidesWords } from "../src/components/gallery/gallery";
 import { spotLabels } from "../src/components/Spots";
 import { describeTile } from "../src/lib/describe";
 
@@ -155,6 +155,83 @@ describe("galería: las piezas", () => {
     expect(downloadHref("D", "day", "/losetario/")).toBe("/losetario/gallery/d/losetario-d-day.svg");
     expect(downloadHref("D", "night", "/losetario")).toBe("/losetario/gallery/d/losetario-d-night.svg");
     expect(downloadName("X" as TileId, "night")).toBe("losetario-x-night");
+  });
+});
+
+describe("galería en inglés", () => {
+  it("hay una ficha en inglés por loseta, al día, con el mismo orden", () => {
+    const en = sheets("en");
+    expect(en.map((s) => s.file)).toEqual(IDS.map((id) => `${id.toLowerCase()}.mdx`));
+    expect(stale("en").map((s) => s.file)).toEqual([]);
+    const order = (c: string) => /order: (\d+)/.exec(c)![1];
+    expect(en.map((s) => order(s.content))).toEqual(sheets().map((s) => order(s.content)));
+  });
+
+  it("la ficha de la D en inglés: título, descripción y piezas en inglés", () => {
+    const d = sheets("en").find((s) => s.file === "d.mdx")!.content;
+    expect(d).toContain('title: "Tile D"');
+    expect(d).toContain('description: "City to the north, road from east to west. 4 in the base game."');
+    expect(d).toContain("What you will get");
+    expect(d).toContain('<AnchorTable id="D" lang="en" />');
+    expect(d).toContain('jsxFor("D", "en")');
+    expect(d).toContain("../../../../components/gallery/TileSheet.astro");
+    expect(d).toMatch(/Next: /);
+    expect(d).not.toMatch(/Loseta|Qué vas|Sigue con/);
+  });
+
+  it("las fichas en inglés no traen enlaces absolutos", () => {
+    for (const { content } of sheets("en")) expect(content).not.toMatch(/\]\(\//);
+  });
+
+  it("los datos en inglés traducen los lados sin tocar los datos", () => {
+    const f = factsOf("D", "en");
+    expect(f.description).toBe("City to the north, road from east to west");
+    expect(f.line).toBe("×4 in the base game · N city · E road · S field · W road");
+    expect(sidesWords("D", "en")).toBe("city, road, field, road");
+    expect(sidesWords("D")).toBe("ciudad, camino, campo, camino");
+    expect(tileById("D").edges).toEqual(["ciudad", "camino", "campo", "camino"]);
+    for (const t of BASE_TILES) {
+      const line = factsOf(t.id, "en").line;
+      expect(line.includes("with a shield")).toBe(t.hasShield);
+      expect(line.includes("with a monastery")).toBe(Boolean(t.monastery));
+    }
+    expect(classOf("X0", "en")).toBe("crossroads");
+    expect(classOf("M1", "en")).toBe("monastery");
+  });
+
+  it("la tabla de anclas en inglés", () => {
+    for (const id of IDS) {
+      for (const r of anchorRows(id, "en")) expect(r.cls).toMatch(/^(city|road|field|monastery)$/);
+      const html = renderToStaticMarkup(<AnchorTable id={id} lang="en" />);
+      expect(html).toContain(`<caption>The anchors of tile ${id} at 0°, in tile units (0 to 100).</caption>`);
+      expect(html).toContain(">Label<");
+      expect(html).toContain(">Class<");
+      expect(html).not.toMatch(/Etiqueta|Clase|ciudad|camino|campo/);
+      clean(html);
+    }
+  });
+
+  it("en español la tabla de anclas no cambia", () => {
+    const html = renderToStaticMarkup(<AnchorTable id="D" />);
+    expect(html).toContain("<caption>Las anclas de la D a 0°, en unidades de la loseta (de 0 a 100).</caption>");
+    expect(html).toBe(renderToStaticMarkup(<AnchorTable id="D" lang="es" />));
+  });
+
+  it("el JSX en inglés compila y lleva el nombre en inglés", () => {
+    for (const id of IDS) {
+      const code = jsxFor(id, "en");
+      expect(code).toContain(`export default function Tile${id}()`);
+      const html = renderSnippet(code);
+      expect(html).toContain(`aria-label="${describeTile(tileById(id), 0, "en")}"`);
+      clean(html);
+    }
+  });
+
+  it("langOf reconoce /en/ con y sin la barra final en la base", () => {
+    expect(langOf("/losetario/en/gallery/d/", "/losetario/")).toBe("en");
+    expect(langOf("/losetario/en/gallery/d/", "/losetario")).toBe("en");
+    expect(langOf("/losetario/gallery/d/", "/losetario/")).toBe("es");
+    expect(langOf("/losetario/english/", "/losetario/")).toBe("es");
   });
 });
 
