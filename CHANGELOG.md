@@ -15,6 +15,20 @@ Solo documentación. El código y el dibujo no cambian.
   ficha», dentro de la caja de `figureBox`. Llenar la caja entera no basta: en
   algunas anclas sus esquinas tocan algo construido. El README, la referencia
   y «Poner una ficha» ya lo dicen así.
+- **Una partida completa, de ejemplo.** La guía nueva «Una partida completa»
+  simula una partida de 72 losetas y la dibuja jugada a jugada: el estado en
+  un archivo, el tablero en otro y los botones en un tercero. Muestra el uso
+  real de `rotateEdges`, `detailFor`, `anchorOf`, `figureBox` y `poseOf`.
+- **Los ejemplos, revisados por un lector de afuera.** Cuatro decían algo
+  falso o no corrían al copiarlos: la clase `tile-glyph` solo la pone
+  `TileSvg`; el `size` de `TileSvg` incluye el margen de la sombra; el script
+  de «SVG como texto» necesita `react`, `react-dom` y `sharp`; y una variable
+  de color que falta deja el relleno negro. Los demás cambios aclaran números
+  sin explicar y nombres de archivo.
+- **Los bloques de código escritos a mano ahora se compilan** en las pruebas
+  del sitio, igual que los ejemplos.
+- **El código del sitio se ve con Monokai**, y cada bloque lleva el ícono de
+  su tipo de archivo.
 - **Cuándo sale la 1.0.0.** Cuando la versión candidata lleve 14 días sin
   incidentes en los sitios que ya la usan. Hasta entonces, `losetario@next`
   instala la última candidata.

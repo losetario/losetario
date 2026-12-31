@@ -32,7 +32,7 @@ The figure in this example is a diamond, drawn in the standing figure's template
 
 ## Every feature has its place
 
-Labels come from the tile's grid: `C` is city, `R` road, `F` field and `M` monastery. Each one has its anchor, on every turn.
+Labels come from the tile's grid: `C` is city, `R` road, `F` field and `M` monastery. The number is not an order: it only tells apart the elements of that tile. Tile D has `C2`, `R1`, `F3` and `F4`. To see which ones a tile has, read `layoutOf(id, turn)`. Each label has its anchor, on every turn.
 
 <figure class="lamina-figura">
   <Spots id="D" size={200} names="text" label="auto" lang="en" />

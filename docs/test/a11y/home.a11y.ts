@@ -16,6 +16,7 @@ const PAGES = [
   "reference/tileart/",
   "reference/errors/unknown-tile/",
   "guides/whole-board/",
+  "guides/full-game/",
   "en/gallery/d/",
   "en/project/license/",
 ];

@@ -23,6 +23,8 @@ import pointerSource from "../../../examples/guides/under-the-pointer/pointer.ts
 
 Copia el archivo en `app/page.tsx` de tu proyecto. No hay que tocar `next.config`.
 
+Un proyecto completo, listo para `npm install`, está en [`examples/next/`](https://github.com/losetario/losetario/tree/main/examples/next).
+
 ## Qué pasa al construir
 
 - **Sin `"use client"`.** La página es un Server Component. Next la dibuja en el servidor y el navegador recibe el `<svg>` armado.
@@ -41,8 +43,10 @@ El `uid` nombra los recortes de cada loseta. Escríbelo a partir de algo fijo, c
 
 `TileSvg` y `TileArt` no usan estado ni hooks. Funcionan igual dentro de un componente con `"use client"`. Úsalo solo para lo que de verdad pide el navegador, como seguir el puntero:
 
-<Code code={pointerSource} lang="tsx" title="pointer.tsx" />
+<Code code={pointerSource} lang="tsx" title="app/pointer.tsx" />
 
-Este componente también se probó en Next 16.5: al mover el puntero, el texto dice la etiqueta que hay debajo. La receta completa está en [Qué hay bajo el puntero](../under-the-pointer/).
+Guárdalo como `app/pointer.tsx` y úsalo desde la página: `import Pointer from "./pointer";` y `<Pointer />`.
+
+Este componente también se probó en Next 16.5: al mover el puntero, el texto dice la etiqueta que hay debajo. La cuenta del puntero la explica [Qué hay bajo el puntero](../under-the-pointer/).
 
 Sigue con [Vite](../vite/).

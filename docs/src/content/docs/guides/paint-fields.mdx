@@ -24,6 +24,8 @@ import everyFieldSource from "../../../examples/guides/paint-fields/every-field.
 
 Un [tinte](../../project/glossary/) es un campo y su relleno: `{ label: "F3", fill: "#c0392bb3" }`. El color va bajo los caminos, la muralla y lo construido. Con un relleno semitransparente, el pasto se sigue viendo.
 
+`TileSvg` no recibe `tints`. Para pintar, dibuja `TileArt` dentro de tu `<svg>`, como en el ejemplo.
+
 ## Las etiquetas de los campos
 
 Los campos se llaman `F` y un número, como en la grilla de la loseta. `fieldLabels(t)` te dice cuáles tiene. Al girar la loseta, cada campo conserva su nombre.
@@ -43,7 +45,7 @@ Los campos se llaman `F` y un número, como en la grilla de la loseta. `fieldLab
 - **`tintPathOf(t, turn, label)`** da el contorno del campo con la loseta ya girada. Sirve para trazarlo encima o para un área donde hacer clic. Con un campo que no existe da `null`.
 - **`fieldPath(id, label)`** da el mismo contorno con la loseta sin girar. Con un campo que no existe lanza un `TilesError` con el código `unknown-field`.
 
-`TileArt` ya pasa sus `tints` por `usableTints`. Llámala tú cuando quieras saber qué quedó afuera.
+`TileArt` ya pasa sus `tints` por `usableTints`. Llámala tú cuando quieras saber qué quedó afuera, como hace el ejemplo con `F9`.
 
 ## Para quien lee el SVG como texto
 

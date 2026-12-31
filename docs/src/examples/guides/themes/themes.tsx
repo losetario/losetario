@@ -9,7 +9,8 @@
 import { TileSvg, tileById, cssVariables, DAY, NIGHT, type TileColor } from "losetario";
 
 // Una paleta propia: parte de DAY y cambia algunos tonos. Al partir de una
-// completa no falta ninguna variable; una que falta deja su capa sin color.
+// completa no falta ninguna variable. Si falta una, el relleno que la usa
+// sale negro y el trazo no se dibuja.
 const PAPER: Record<TileColor, string> = {
   ...DAY,
   "--tg-grass": "#c8c4a8",

@@ -21,7 +21,7 @@ import Spots from "../../../components/Spots";
   </div>
 </div>
 
-La ficha de este ejemplo es un rombo, dibujado en la plantilla de la ficha de pie. Puedes dibujar la tuya: basta con que quepa en la envolvente, el polígono que publica [Dibujar tu propia ficha](../../guides/draw-your-figure/). La caja entera no basta: en algunas anclas, sus esquinas tocan algo construido.
+La ficha de este ejemplo es un rombo. Sirve para ver dónde queda: la tuya va en el mismo lugar.
 
 ## Pieza por pieza
 
@@ -29,10 +29,14 @@ La ficha de este ejemplo es un rombo, dibujado en la plantilla de la ficha de pi
 - **`poseOf("C2")`** dice si la ficha va de pie o acostada. Los granjeros, los de campo (`F…`), van acostados.
 - **`figureBox(ancla, pose)`** da la caja `{ x, y, width, height }`, en unidades de la loseta (de 0 a 100). Cabe entera en la loseta. Un `<svg>` anidado con el `viewBox` de la plantilla la llena sin cuentas.
 - **`TileArt`** dibuja la loseta dentro de tu propio `<svg>`, en 100 × 100 unidades.
+- **`viewBox="-4 -4 112 112"`** es el marco de `TileSvg`: 100 unidades de loseta y 4 de aire alrededor para la sombra.
+- **El `<svg>` de adentro** se pone en la caja (`x`, `y`, `width`, `height`). Su `viewBox` de 38 × 48 hace que el dibujo la llene sin cuentas.
+
+Para dibujar tu propia ficha, basta con que quepa en la envolvente, el polígono que publica [Dibujar tu propia ficha](../../guides/draw-your-figure/). La caja entera no basta: en algunas anclas, sus esquinas tocan algo construido.
 
 ## Cada elemento tiene su lugar
 
-Las etiquetas salen de la grilla de la loseta: `C` es ciudad, `R` camino, `F` campo y `M` monasterio. Cada una tiene su ancla, en cada giro.
+Las etiquetas salen de la grilla de la loseta: `C` es ciudad, `R` camino, `F` campo y `M` monasterio. El número no es un orden: solo distingue los elementos de esa loseta. La D tiene `C2`, `R1`, `F3` y `F4`. Para saber cuáles tiene una loseta, lee `layoutOf(id, giro)`. Cada etiqueta tiene su ancla, en cada giro.
 
 <figure class="lamina-figura">
   <Spots id="D" size={200} names="text" label="auto" />

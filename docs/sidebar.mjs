@@ -30,6 +30,7 @@ export const sidebar = [
     { slug: "guides/draw-your-figure", translations: { en: "Draw your own figure" } },
     { slug: "guides/accessibility", translations: { en: "Accessibility: name each tile" } },
     { slug: "guides/carcassonne-lab", translations: { en: "Read Carcassonne Lab games" } },
+    { slug: "guides/full-game", translations: { en: "A whole game" } },
   ]),
   group("Galería", "Gallery", [{ autogenerate: { directory: "gallery" } }], { collapsed: true }),
   group("Probar", "Try it", [{ slug: "play", translations: { en: "Try it" } }]),

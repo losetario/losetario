@@ -23,6 +23,8 @@ import toFilesSource from "../../../examples/guides/svg-as-text/to-files.mjs?raw
 
 La loseta de la derecha es un `<img>`. Su SVG va escrito dentro del atributo `src`.
 
+Este componente arma el texto al dibujarse: úsalo en un Server Component o al construir el sitio. En una app solo de navegador, importar `react-dom/server` suma peso. Ahí conviene generar el texto una vez, con el script de más abajo.
+
 ## Dos pasos que no se pueden saltar
 
 - **`inlineColors(svg, DAY)`** cambia cada `var(--tg-…)` por su color. Un `<img>`, un correo o un programa de imágenes no leen tu CSS. Sin este paso, la loseta sale sin color.
@@ -32,13 +34,15 @@ Si a la tabla de colores le falta una variable, `inlineColors` lanza un `TilesEr
 
 ## A un archivo, y a PNG
 
-En Node no hace falta JSX. Este script guarda la misma loseta como `.svg` y como `.png` de 1200 × 630:
+En Node no hace falta JSX. Este script guarda la misma loseta como `.svg` y como `.png` de 1200 × 630. Instala antes `losetario@next`, `react`, `react-dom` y `sharp`:
 
 <Code code={toFilesSource} lang="js" title="to-files.mjs" />
 
 Se corrió con Node 24 antes de publicarse aquí. El `.svg` abre solo y el `.png` muestra la loseta al centro del fondo.
 
 La imagen social de este sitio sale de la misma forma, con `sharp`, al construirse.
+
+Un proyecto completo de Node, listo para `npm install`, está en [`examples/node/`](https://github.com/losetario/losetario/tree/main/examples/node).
 
 ## Para un correo
 

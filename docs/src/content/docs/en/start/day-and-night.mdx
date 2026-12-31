@@ -25,7 +25,7 @@ Switch this page's theme with the selector at the top. The tile follows it.
 
 ## How it works
 
-The drawing has no fixed colours: it uses CSS variables such as `--tg-grass` or `--tg-city`. Each theme sets them on the `tile-glyph` class, which every tile carries.
+The drawing has no fixed colours: it uses CSS variables such as `--tg-grass` or `--tg-city`. Each theme sets them on the `tile-glyph` class, which `TileSvg` puts on its `<svg>`. If you draw `TileArt` inside your own `<svg>`, add that class yourself or set the variables on an element that contains it.
 
 - **`DAY`** and **`NIGHT`** are the two palettes.
 - **`cssVariables(palette)`** turns one into CSS text, ready for a rule.

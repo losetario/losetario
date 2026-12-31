@@ -5,7 +5,7 @@
 import { TileSvg, tileById, cssVariables, DAY, type TileId, type Turn } from "losetario";
 
 // La misma loseta en sus cuatro giros, cada una con su nombre.
-const TURNS: { turn: Turn; label: string }[] = [
+const LABELED_TURNS: { turn: Turn; label: string }[] = [
   { turn: 0, label: "Ciudad al norte, camino de este a oeste" },
   { turn: 90, label: "Ciudad al este, camino de norte a sur" },
   { turn: 180, label: "Ciudad al sur, camino de este a oeste" },
@@ -18,7 +18,7 @@ export default function App() {
     <>
       <style>{`.tile-glyph { ${cssVariables(DAY)} }`}</style>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        {TURNS.map(({ turn, label }) => (
+        {LABELED_TURNS.map(({ turn, label }) => (
           <TileSvg key={turn} t={tileById(ID)} turn={turn} uid={`vite-${turn}`} size={80} label={label} />
         ))}
       </div>
