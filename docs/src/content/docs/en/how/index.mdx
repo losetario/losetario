@@ -1,0 +1,25 @@
+---
+title: How it is made
+description: "Why the library is the way it is: the baked table, the anchors, the detail cuts, the village and the ids."
+sidebar:
+  order: 0
+---
+
+import Spots from "../../../../components/Spots";
+
+<p class="lamina-logro"><strong>What you will get:</strong> the decisions behind the drawing, so you can use it without surprises.</p>
+
+<figure class="lamina-figura">
+  <Spots id="J" size={180} names="text" lang="en" />
+  <figcaption>Tile J with its anchors: one measured point for each feature, on every turn.</figcaption>
+</figure>
+
+These pages explain. You do not need to read them to use the library, but they answer the "why" questions.
+
+- [Measure once, draw from a table](./measure-once/): the costly part is measured at design time, not when showing.
+- [What anchors guarantee](./anchors/): what we promise about each point, and what we do not.
+- [Why 56 and 72 px](./56-and-72/): the cuts between the three levels of detail.
+- [The village](./village/): a few houses and a clearing for the knight.
+- [Ids that never clash](./ids/): how a `uid` becomes an id without stepping on another.
+
+Next: [Measure once, draw from a table](./measure-once/).

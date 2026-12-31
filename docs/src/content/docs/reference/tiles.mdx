@@ -79,6 +79,8 @@ Los valores de `Edge` van en español, `"ciudad"`, `"camino"` y `"campo"`, y son
 
 `Turn`, `TURNS`, `toTurn(degrees)` y `rotateEdges(e, turn)`
 
+El giro y el error viven en archivos propios del paquete (`turn` y `errors`). Los dos se importan desde `losetario/tiles`.
+
 ```ts title="dist/turn.d.ts"
 export type Turn = 0 | 90 | 180 | 270;
 export declare const TURNS: readonly Turn[];

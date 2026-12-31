@@ -112,3 +112,36 @@ describe("el primer dibujo", () => {
     expect(html).not.toMatch(/="(NaN|undefined)"/);
   });
 });
+
+describe("el área en inglés", () => {
+  const html = renderToStaticMarkup(<Playground lang="en" />);
+
+  it("la loseta y las opciones llevan el nombre en inglés", () => {
+    expect(html).toContain('aria-label="City to the north, road from east to west"');
+    expect(html.match(/role="img"/g)).toHaveLength(1);
+    expect(html).toContain("D · City to the north, road from east to west");
+  });
+
+  it("leyendas, botones y etiquetas en inglés, con la misma estructura", () => {
+    for (const legend of ["Turn", "Detail", "Houses", "Palette"]) expect(html).toContain(`<legend>${legend}</legend>`);
+    expect(html).toContain('aria-label="Tile controls"');
+    for (const word of [">Tile<", "Turn 90° clockwise", "The JSX for this tile", "Copy JSX", ">Full<", ">Town<", ">Village<", ">From the detail<", ">Day<", ">Night<"]) expect(html).toContain(word);
+    expect(html.match(/<label class="play-opcion"><input type="radio"/g)).toHaveLength(12);
+    expect(html.match(/<option /g)).toHaveLength(24);
+  });
+
+  it("no queda texto en español a la vista", () => {
+    expect(html).not.toMatch(/Loseta|Giro|Detalle|Casas|Paleta|Copiar|Completo|Pueblo|Aldea|Ciudad|camino/);
+  });
+
+  it("sin lang, el área sigue igual que antes", () => {
+    expect(renderToStaticMarkup(<Playground />)).toBe(renderToStaticMarkup(<Playground lang="es" />));
+  });
+
+  it("el JSX en inglés cambia solo el nombre de la función y el label", () => {
+    const es = jsxFor(DEFAULT_STATE, "Nombre");
+    const en = jsxFor(DEFAULT_STATE, "Nombre", "en");
+    expect(en).toContain("export default function Tile()");
+    expect(en.replace("function Tile()", "function Loseta()")).toBe(es);
+  });
+});

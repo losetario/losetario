@@ -13,10 +13,13 @@
 // de un <figure> cuya leyenda dice qué se ve (TileFigure). El rótulo es lo
 // que se ve; el resto de la leyenda (qué giro, qué paleta) va oculto
 // (sr-only), porque lo dicen las notas en mono bajo cada loseta.
+//
+// Desde /en/gallery/ todo el texto sale en inglés, el nombre de la loseta
+// grande incluido.
 import type { TileId } from "losetario";
 import Tile from "../Tile";
 import TileFigure from "../TileFigure";
-import { factsOf } from "./gallery";
+import { factsOf, langOf } from "./gallery";
 import "./gallery.css";
 
 interface Props {
@@ -24,9 +27,34 @@ interface Props {
 }
 
 const { id } = Astro.props;
-const facts = factsOf(id);
+const lang = langOf(Astro.url.pathname);
+const facts = factsOf(id, lang);
 // 56 px con detalle completo: así caben los cuatro giros junto al rótulo.
 const SMALL = 56;
+const text =
+  lang === "en"
+    ? {
+        turns: "Its four turns",
+        turnsCaption: `tile ${id} at 0°, 90°, 180° and 270°.`,
+        themes: "By day and by night",
+        themesCaption: `tile ${id} with DAY and with NIGHT.`,
+        details: "Full, mini and micro",
+        detailsCaption: `tile ${id} in its three details, at ${SMALL} px.`,
+        houses: "Town and village",
+        housesCaption: `tile ${id} with houses="town" and with houses="village", in full detail.`,
+        noCity: [`Tile ${id} has no city: `, " changes nothing on it."],
+      }
+    : {
+        turns: "Sus cuatro giros",
+        turnsCaption: `la ${id} a 0°, 90°, 180° y 270°.`,
+        themes: "De día y de noche",
+        themesCaption: `la ${id} con DAY y con NIGHT.`,
+        details: "Completo, mini y micro",
+        detailsCaption: `la ${id} en sus tres detalles, a ${SMALL} px.`,
+        houses: "Pueblo y aldea",
+        housesCaption: `la ${id} con houses="town" y con houses="village", en detalle completo.`,
+        noCity: [`La ${id} no tiene ciudad: `, " no le cambia nada."],
+      };
 ---
 
 <div class="galeria-cabeza">
@@ -36,12 +64,12 @@ const SMALL = 56;
 
 <div class="galeria-lamina">
   <div class="galeria-especimen">
-    <Tile id={id} size={320} label="auto" />
+    <Tile id={id} size={320} label="auto" lang={lang} />
   </div>
   <div class="galeria-variantes">
     <TileFigure
-      heading="Sus cuatro giros"
-      caption={`la ${id} a 0°, 90°, 180° y 270°.`}
+      heading={text.turns}
+      caption={text.turnsCaption}
       size={SMALL}
       items={[
         { id, detail: "full", note: "0°" },
@@ -51,8 +79,8 @@ const SMALL = 56;
       ]}
     />
     <TileFigure
-      heading="De día y de noche"
-      caption={`la ${id} con DAY y con NIGHT.`}
+      heading={text.themes}
+      caption={text.themesCaption}
       size={SMALL}
       items={[
         { id, detail: "full", theme: "day", note: "DAY" },
@@ -60,8 +88,8 @@ const SMALL = 56;
       ]}
     />
     <TileFigure
-      heading="Completo, mini y micro"
-      caption={`la ${id} en sus tres detalles, a ${SMALL} px.`}
+      heading={text.details}
+      caption={text.detailsCaption}
       size={SMALL}
       items={[
         { id, detail: "full", note: "full" },
@@ -72,8 +100,8 @@ const SMALL = 56;
     {
       facts.city ? (
         <TileFigure
-          heading="Pueblo y aldea"
-      caption={`la ${id} con houses="town" y con houses="village", en detalle completo.`}
+          heading={text.houses}
+          caption={text.housesCaption}
           size={SMALL}
           items={[
             { id, detail: "full", houses: "town", note: "town" },
@@ -81,7 +109,7 @@ const SMALL = 56;
           ]}
         />
       ) : (
-        <p class="galeria-sin-casas">La {id} no tiene ciudad: <code>houses</code> no le cambia nada.</p>
+        <p class="galeria-sin-casas">{text.noCity[0]}<code>houses</code>{text.noCity[1]}</p>
       )
     }
   </div>

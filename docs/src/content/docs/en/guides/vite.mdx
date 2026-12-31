@@ -1,0 +1,72 @@
+---
+title: Vite
+description: Use losetario in a React project set up with Vite, with no extra configuration.
+sidebar:
+  order: 2
+---
+
+import { Code } from "@astrojs/starlight/components";
+import App from "../../../../examples/guides/vite/App.en.tsx";
+import appSource from "../../../../examples/guides/vite/App.en.tsx?raw";
+import { TILESVG_GZIP_KB } from "../../../../lib/numbers";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a Vite app that draws a tile on its four turns.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={appSource} lang="tsx" title="src/App.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <App />
+  </div>
+</div>
+
+## The other two files
+
+This is how the app starts. They are the usual files of a React project:
+
+```tsx title="src/main.tsx"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+```html title="index.html"
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>losetario with Vite</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+Install the dependencies and build:
+
+```sh
+npm install losetario@next react react-dom
+npm install -D vite@8
+npx vite build
+```
+
+These three files were built with Vite 8.4 and opened in a browser. The four tiles come out drawn and the console has no errors.
+
+## What you do not need
+
+- **No option in `vite.config`.** The package ships ESM already compiled and its types.
+- **No plugin for the JSX.** Vite 8 transforms it by itself. If your project already uses `@vitejs/plugin-react`, leave it as it is.
+
+## How much it weighs
+
+Importing `TileSvg` adds <span class="lamina-mono">{TILESVG_GZIP_KB} kB</span> with gzip, not counting React. It was measured with Vite, minified, with the site's `scripts/peso.mjs`.
+
+The package declares itself free of side effects (`"sideEffects": false`). Vite leaves out what you do not import.
+
+Next: [SVG as text](../svg-as-text/).

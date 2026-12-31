@@ -1,0 +1,65 @@
+---
+title: Ids that never clash
+description: Why each tile needs a unique uid, and how tileUid turns it into an id that does not step on another.
+sidebar:
+  order: 5
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Ids from "../../../../examples/how/ids/ids.en.tsx";
+import idsSource from "../../../../examples/how/ids/ids.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> choose the <code>uid</code> of each tile without two of them clipping each other.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={idsSource} lang="tsx" title="ids.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Ids />
+  </div>
+</div>
+
+## What the `uid` is for
+
+Each tile clips its drawing with a `clipPath`, and a `clipPath` needs an id. That id comes from the `uid`: `bt-<uid>`, and `bt-<uid>-F3` for a painted field.
+
+Ids are valid for the whole page. If two tiles share a `uid`, they share ids, and the browser uses only one. One tile ends up clipped with the shape of the other, with no error at all.
+
+## How it is cleaned
+
+A space, a bracket or a quote breaks `url(#…)`. `tileUid` writes each character that is not a letter, a digit or a hyphen as its code between underscores. The underscore too:
+
+| uid | clip id |
+| --- | --- |
+| `"mesa 7"` | `bt-mesa_20_7` |
+| `"mesa_7"` | `bt-mesa_5f_7` |
+| `"12"` | `bt-12` |
+
+That is why two different `uid`s never give the same id. An ordinary `uid`, of letters, digits and hyphens, stays as it is.
+
+There is one more case. A tile whose `uid` ends in `-F3` would give the same id as field F3 of another one. That `uid` gets an underscore added at the end: `"x-F3"` becomes `x-F3_`.
+
+## How to choose it
+
+- **By position** on a board: `mesa-${x}-${y}`.
+- **By letter and turn** in a list: `D-90`.
+- **With React's `useId()`**, if you have nothing fixed. Its characters go through `tileUid` like any other.
+
+Avoid `Math.random()`: the server and the browser would come up with different ids.
+
+This site asks a counter for its own, one that never repeats in the whole build.
+
+## Reading the ids from outside
+
+If you look up a clip by its id, build the id with `tileUid`. It is the same function the drawing uses, so it always matches:
+
+```ts
+import { tileUid } from "losetario";
+
+document.getElementById(`bt-${tileUid("mesa 7")}`);
+```
+
+The ids `bt-<uid>` and `bt-<uid>-<label>` are part of the markup contract: they do not change in 1.x.
+
+Next: [Project](../../project/).

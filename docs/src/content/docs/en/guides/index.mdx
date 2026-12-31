@@ -1,0 +1,40 @@
+---
+title: Guides
+description: Recipes for one task each, with a live example and the code that draws it.
+sidebar:
+  order: 0
+---
+
+import TileStrip from "../../../../components/TileStrip";
+
+<p class="lamina-logro"><strong>What you will get:</strong> the recipe for what you want to do with the tiles.</p>
+
+<TileStrip tiles={[{ id: "V", turn: 180 }, { id: "U", turn: 90 }, { id: "D" }, { id: "W" }, { id: "V" }]} height={88} />
+
+Each guide solves a single task. It opens with the result drawn and the file that produces it. That file is the same one the site draws when it is built.
+
+## Where to draw
+
+- [Next.js and Server Components](./nextjs/): the tiles come from the server, with no JavaScript in the browser.
+- [Vite](./vite/): a React project with Vite, with no extra configuration.
+- [SVG as text](./svg-as-text/): a standalone `.svg`, an `<img>`, an e-mail or a social image.
+
+## What to draw
+
+- [A whole board](./whole-board/): many tiles in a single `<svg>`, with just the right detail.
+- [Paint fields](./paint-fields/): a player's colour on a field.
+- [What is under the pointer](./under-the-pointer/): from a point on the screen to a label.
+- [Turn and click](./interaction/): a button that turns the tile and a board where you pick with a click.
+- [Themes and variables](./themes/): day, night or a palette of your own.
+- [Draw your own figure](./draw-your-figure/): the template any figure fits in.
+
+## All together
+
+- [A whole game](./full-game/): a simulated game from start to finish, with the board that grows and the figures on their anchors.
+
+## For everyone
+
+- [Accessibility: name each tile](./accessibility/): a name that says what is seen, on its turn.
+- [Read Carcassonne Lab games](./carcassonne-lab/): from Lab's types to losetario's letters.
+
+Next: [Next.js and Server Components](./nextjs/).

@@ -54,6 +54,8 @@ De un ancla prometemos lo que garantiza, no sus coordenadas. Una ficha que cabe 
 
 `figureBox(anchor, pose, scale?)` y `poseOf(label)`
 
+Los bloques de esta página salen de tres archivos del paquete (`spots`, `meeple` y `drawn`). Todo se importa desde `losetario/spots`.
+
 ```ts title="dist/meeple.d.ts"
 export type FigurePose = "standing" | "lying";
 export declare const poseOf: (label: string) => FigurePose;

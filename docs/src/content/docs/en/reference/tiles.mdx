@@ -1,0 +1,169 @@
+---
+title: The 24 tiles and their edges
+description: "losetario/tiles: the catalogue, the turn, the grid of each tile, reading Carcassonne Lab and TilesError."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TileFigure from "../../../../components/TileFigure";
+import { show } from "../../../../components/reference/show";
+import catalog from "../../../../examples/reference/tiles-catalog.en.ts";
+import catalogSource from "../../../../examples/reference/tiles-catalog.en.ts?raw";
+import turnData from "../../../../examples/reference/tiles-turn.en.ts";
+import turnSource from "../../../../examples/reference/tiles-turn.en.ts?raw";
+import lab from "../../../../examples/reference/tiles-lab.en.ts";
+import labSource from "../../../../examples/reference/tiles-lab.en.ts?raw";
+import errorData from "../../../../examples/reference/tiles-error.en.ts";
+import errorSource from "../../../../examples/reference/tiles-error.en.ts?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/tiles"'}</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> read the tiles as data: their edges, their turn and their grid.</p>
+
+<Code code={catalogSource} lang="ts" title="tiles-catalog.ts" />
+<Code code={show(catalog)} lang="js" title="What it returns" />
+
+This entry point does not draw and does not import React. It works on a server, in a script or in a worker.
+
+## The catalogue
+
+`BASE_TILES`, `tileById(id)` and `isTileId(v)`
+
+```ts title="dist/tiles.d.ts"
+export declare const BASE_TILES: BaseTile[];
+export declare function tileById(id: TileId): BaseTile;
+export declare const isTileId: (v: unknown) => v is TileId;
+```
+
+`BASE_TILES` holds the 24 tiles of the base game, from A to X, in that order. Each object is built only once: `TileArt` uses it as the key of its cache. Always pass these same objects, never copies.
+
+`tileById` gives the tile for a letter. With a letter that does not exist it throws a `TilesError` with code [`unknown-tile`](../errors/unknown-tile/).
+
+`isTileId` answers whether a value is a tile letter: a one-character string, from `"A"` to `"X"`, in upper case. Use it on anything that comes from outside, before `tileById`.
+
+## A tile
+
+`BaseTile`, `TileId` and `Edge`
+
+```ts title="dist/tiles.d.ts"
+export type TileId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X";
+export type Edge = "ciudad" | "camino" | "campo";
+export type BaseTile = {
+  id: TileId;
+  count: number;
+  edges: [Edge, Edge, Edge, Edge];
+  hasShield: boolean;
+  hasCity: boolean;
+  cities?: City[];
+  shield?: true;
+  roads?: string[];
+  monastery?: boolean;
+  junction?: boolean;
+  hub?: readonly [x: number, y: number];
+};
+```
+
+About a tile we promise this, and nothing more:
+
+| Field | What it says |
+| --- | --- |
+| `id` | Its letter |
+| `count` | How many the base game has. The 24 add up to 72 |
+| `edges` | What is on each side, unturned: north, east, south and west |
+| `monastery` | Whether it has a monastery. Missing when it does not |
+| `hasShield` | Whether it has a shield |
+| `hasCity` | Whether it has any city |
+
+The `Edge` values are in Spanish, `"ciudad"`, `"camino"` and `"campo"`, and they are a contract: they travel in saved data. The rest of `BaseTile` is the geometry of the drawing. `cities` and `shield` can change shape in a minor version. `roads`, `junction` and `hub` are internal.
+
+## The turn
+
+`Turn`, `TURNS`, `toTurn(degrees)` and `rotateEdges(e, turn)`
+
+The turn and the error live in their own files in the package (`turn` and `errors`). Both are imported from `losetario/tiles`.
+
+```ts title="dist/turn.d.ts"
+export type Turn = 0 | 90 | 180 | 270;
+export declare const TURNS: readonly Turn[];
+export declare function toTurn(degrees: unknown): Turn;
+```
+
+```ts title="dist/tiles.d.ts"
+export declare function rotateEdges(e: BaseTile["edges"], turn: Turn): BaseTile["edges"];
+```
+
+<Code code={turnSource} lang="ts" title="tiles-turn.ts" />
+<Code code={show(turnData)} lang="js" title="What it returns" />
+
+The turn is in degrees and clockwise. `toTurn` brings anything to a valid turn: it rounds to the nearest quarter turn, wraps around the full circle and never throws. Whatever it does not understand counts as 0.
+
+Everything public passes the turn through `toTurn` before using it. That way the drawing, the anchor and the painted field always speak of the same turn.
+
+`rotateEdges` gives the sides of the turned tile, in the same order: north, east, south and west.
+
+## The grid of a tile
+
+`layoutOf(id, turn)`
+
+```ts title="dist/tiles.d.ts"
+export declare function layoutOf(id: TileId, turn: Turn): string[][];
+```
+
+The 5 × 5 cell grid of the turned tile, row by row, from north to south. Each cell holds the label of the feature that fills it: `C` city, `R` road, `F` field, `M` monastery and `X0` the road junction. The number tells apart the ones of the same kind.
+
+The labels are a contract: save labels, never coordinates. With a letter that does not exist, `layoutOf` throws [`unknown-tile`](../errors/unknown-tile/).
+
+<TileFigure
+  caption="Tile D unturned and turned 90°. Its grid turns with it: city C2 moves from the north to the east."
+  items={[
+    { id: "D", note: "0°" },
+    { id: "D", turn: 90, note: "90°" },
+  ]}
+/>
+
+## Carcassonne Lab games
+
+`fromLab(type, rotation)`, `LAB_LETTER` and `LAB_LAYOUT`
+
+```ts title="dist/tiles.d.ts"
+export declare const LAB_LETTER = "TSNMPOGFIHEKJLDUVWXBACRQ";
+export declare const LAB_LAYOUT: string[];
+export declare function fromLab(type: number, rotation: number): {
+  id: TileId;
+  turn: Turn;
+} | null;
+```
+
+<Code code={labSource} lang="ts" title="tiles-lab.ts" />
+<Code code={show(lab)} lang="js" title="What it returns" />
+
+[Carcassonne Lab](https://github.com/DavidEGx/carcassonne-lab) numbers its tiles from 1 to 24 and turns in quarter turns.
+
+- **`fromLab`** translates a Lab type and its turn into a letter and a turn of this package. It gives `null` for a type that is not between 1 and 24. A turn it does not understand counts as unturned.
+- **`LAB_LETTER`** says which letter matches each type: type 1 is `T`, type 15 is `D`.
+- **`LAB_LAYOUT`** is Lab's table of cells: for each type, its 25 cells in five rows separated by `/`. `layoutOf` comes from it.
+
+**Credit.** `LAB_LAYOUT` is a literal copy of the tile table of the [Carcassonne Lab](https://github.com/DavidEGx/carcassonne-lab) project, by David Escribano García, published under `GPL-3.0-only`. It enters this package under that same licence. `LAB_LETTER` and the code that reads the table were written here. The details are in `NOTICE.md`.
+
+To read whole Lab games, see the guide [Read Carcassonne Lab games](../../guides/carcassonne-lab/).
+
+## The error with a code
+
+`TilesError`
+
+```ts title="dist/errors.d.ts"
+export type TilesErrorCode = "unknown-tile" | "unknown-field" | "missing-color";
+export declare class TilesError extends Error {
+  readonly name = "TilesError";
+  readonly code: TilesErrorCode;
+  constructor(code: TilesErrorCode, detail: string);
+}
+```
+
+<Code code={errorSource} lang="ts" title="tiles-error.ts" />
+<Code code={show(errorData)} lang="js" title="What it returns" />
+
+Every usage error from the package is a `TilesError`. Both `instanceof TilesError` and `instanceof Error` work. Decide by `code`: the message text can change between versions.
+
+The message is in English and ends with the address of the page that explains that code. There are three codes, each with its page in [Errors](../errors/). The `TilesErrorCode` type does not come out of any entry point, so you cannot import it: compare against the code string and, if you need the type, write `TilesError["code"]`.
+
+Next: [Where each figure goes](../spots/).

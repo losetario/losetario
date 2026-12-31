@@ -1,0 +1,74 @@
+---
+title: Stable markup
+description: Which parts of a tile's SVG are a contract throughout 1.x and which can change in a minor version.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import anatomy from "../../../../examples/reference/markup-anatomy.en.ts";
+import anatomySource from "../../../../examples/reference/markup-anatomy.en.ts?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> read a tile's SVG as text without a minor version breaking your code.</p>
+
+<Code code={anatomySource} lang="ts" title="markup-anatomy.ts" />
+
+What that code writes, computed when this page was built:
+
+<Code code={anatomy.start} lang="html" title="The start of TileArt" />
+<Code code={anatomy.clipPaths.join("\n")} lang="txt" title="The clip ids, in order" />
+<Code code={anatomy.tint ?? ""} lang="html" title="The painted field" />
+<Code code={anatomy.tileSvg} lang="html" title="The opening tag of TileSvg" />
+
+Some people do not draw the SVG in a browser: they read it as text, with regular expressions. For that code, the shape of the markup is the API. This page says which shape we promise.
+
+## What is a contract
+
+Changing anything on this list is a major version, 2.0. The package tests pin it down clause by clause (`markup-contract.test.ts`).
+
+1. **The tags.** `TileArt` writes only tags from this list: `g`, `defs`, `clipPath`, `rect`, `path`, `pattern`, `image`, `use`, `circle`, `ellipse`, `line`, `polygon`, `polyline` and `metadata`. Today it uses four: `g`, `clipPath`, `path` and `rect`.
+2. **The tile's clip.** `TileArt` opens with a `<g>`, and its first child is `<clipPath id="bt-<uid>">`.
+3. **The field clips.** Each painted field adds a `<clipPath id="bt-<uid>-<label>">`, in the order it arrived in `tints`. A repeated field, or one the tile does not have, adds nothing.
+4. **The rectangle of the painted field.** It has these attributes, in this order: `x="0"`, `y="0"`, `width="100"`, `height="100"`, `fill`, `clip-path="url(#bt-<uid>-<label>)"`. Only the one of the move adds `data-play="1"` at the end.
+5. **No classes and no capitals inside.** Inside `TileArt` there is no `class`, and no attribute has a capital letter, except `viewBox`.
+6. **A pure function.** `TileArt` uses no hooks, `memo`, `forwardRef` or context. You can call it as a function and walk the tree it returns.
+7. **The `TileSvg` wrapper.** Its `viewBox` is `-4 -4 112 112` and its class is `tile-glyph`. With `label` it has `role="img"` and `aria-label`; without it, `aria-hidden="true"`.
+8. **The colours.** Every colour in the drawing comes from a `--tg-*` variable. The names of those variables are a contract. All 20 are in [CSS variables](../css-variables/).
+
+Outside the markup there is a contract too. It covers the labels of each feature (`C1`, `R2`, `F3`…) and the edge values `"ciudad"`, `"camino"` and `"campo"`. Also the ratio of the figure's box.
+
+## The `uid` inside the ids
+
+`<uid>` is the `uid` you passed to `TileArt`, after going through `tileUid`. A `uid` of letters, digits and hyphens stays the same. Anything else is written as its code between underscores:
+
+| `uid` | Tile clip |
+| --- | --- |
+| `"12"` | `bt-12` |
+| `"t0-3--2"` | `bt-t0-3--2` |
+| `"mesa 7"` | `bt-mesa_20_7` |
+| `"a_b"` | `bt-a_5f_b` |
+| `"x-F3"` | `bt-x-F3_` |
+
+The last one has an underscore at the end so it does not clash with field `F3` of the tile whose `uid` is `"x"`. If you look for an id from outside, build it with [`tileUid`](../root/): do not repeat the rule by hand.
+
+## What can change in a minor version
+
+The drawing can change without a new major version. A minor version can bring:
+
+- **Other paths**: the values of `d`, how many `<path>` there are and in what order.
+- **Other anchors**: the coordinates `anchorOf` gives, and with them the figure's box.
+- **Other silhouettes and outlines**: what `shapeOf`, `fieldPath` and `tintPathOf` give.
+
+That version says so in its changelog. What you saved as a label still works. What you saved as a coordinate or as SVG already drawn keeps the old drawing until you generate it again.
+
+## The drawing's fingerprints
+
+The package keeps the SHA-256 fingerprint of each tile's SVG, on every turn and every detail, and also with its fields painted. It also keeps the answers of its data functions and the values of both palettes. If a single byte changes, the test fails (`markup-hashes.test.ts`). Tidying the code cannot move the drawing without anyone noticing.
+
+Next to the fingerprints goes the version of `react-dom` they were taken with: another version can write the same drawing with other bytes. If you compare SVG byte by byte, pin your version of `react-dom` too.
+
+## How to read without depending on the drawing
+
+- To know what is at a point, ask with `elementAt`, `drawnAt` or `layoutOf`. Do not look for colours or paths in the text.
+- To find a tile on a board, look for its `<clipPath id="bt-…">`, which is the first thing in its `<g>`.
+- To find the painted fields, look for the rectangle of clause 4. The one of the move has `data-play="1"`.
+
+Next: [CSS variables](../css-variables/).

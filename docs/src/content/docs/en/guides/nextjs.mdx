@@ -1,0 +1,52 @@
+---
+title: Next.js and Server Components
+description: Draw tiles in a Next page that is a Server Component, with no losetario JavaScript in the browser.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Page from "../../../../examples/guides/nextjs/page.en.tsx";
+import pageSource from "../../../../examples/guides/nextjs/page.en.tsx?raw";
+import pointerSource from "../../../../examples/guides/under-the-pointer/pointer.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> a Next page that sends the tiles already drawn, as SVG inside the HTML.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={pageSource} lang="tsx" title="app/page.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Page />
+  </div>
+</div>
+
+Copy the file into `app/page.tsx` in your project. There is no need to touch `next.config`.
+
+A complete project, ready for `npm install`, is in [`examples/next/`](https://github.com/losetario/losetario/tree/main/examples/next).
+
+## What happens at build time
+
+- **No `"use client"`.** The page is a Server Component. Next draws it on the server and the browser gets the `<svg>` already built.
+- **No `transpilePackages`.** losetario comes already compiled, in ESM and with its types.
+- **The colours go on the same page.** The `<style>` with `cssVariables(DAY)` comes out in the HTML, next to the tiles.
+
+This file was built with Next 16.5 before it was published here. The HTML has the three `<svg>` and the browser's JavaScript files have no losetario code.
+
+## A `uid` that does not change
+
+The `uid` names the clips of each tile. Write it from something fixed, like the letter or the cell. If it comes from `Math.random()`, the server and the browser write different ids.
+
+React's `useId()` works too: losetario cleans out the characters that do not belong in an id. [Ids that never clash](../../how/ids/) tells how.
+
+## When you need the browser
+
+`TileSvg` and `TileArt` use no state and no hooks. They work the same inside a component with `"use client"`. Use it only for what really needs the browser, like following the pointer:
+
+<Code code={pointerSource} lang="tsx" title="app/pointer.tsx" />
+
+Save it as `app/pointer.tsx` and use it from the page: `import Pointer from "./pointer";` and `<Pointer />`.
+
+This component was also tested on Next 16.5: when you move the pointer, the text says the label underneath. [What is under the pointer](../under-the-pointer/) explains the pointer maths.
+
+Next: [Vite](../vite/).

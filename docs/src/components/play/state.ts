@@ -73,8 +73,9 @@ export function turnDelta(from: Turn, to: Turn): number {
 /**
  * El JSX que dibuja la loseta tal como se ve, listo para copiar. Lleva sus
  * colores, su uid y su nombre: funciona pegado tal cual en un componente.
+ * En inglés la función se llama Tile; el uid y lo demás no cambian.
  */
-export function jsxFor(s: PlayState, label: string): string {
+export function jsxFor(s: PlayState, label: string, lang: "es" | "en" = "es"): string {
   const colors = s.palette === "night" ? "NIGHT" : "DAY";
   const props = [
     `t={tileById("${s.id}")}`,
@@ -88,7 +89,7 @@ export function jsxFor(s: PlayState, label: string): string {
   return [
     `import { TileSvg, tileById, cssVariables, ${colors} } from "losetario";`,
     ``,
-    `export default function Loseta() {`,
+    `export default function ${lang === "en" ? "Tile" : "Loseta"}() {`,
     `  return (`,
     `    <>`,
     `      <style>{\`.tile-glyph { \${cssVariables(${colors})} }\`}</style>`,

@@ -16,26 +16,34 @@
 // Sin aria-label: así el nombre contiene lo que se ve, y quien maneja el
 // navegador con la voz puede decir «D» o «C R F R» (WCAG 2.5.3).
 // Los enlaces son relativos: «d/» desde /gallery/ lleva a /gallery/d/.
+// Desde /en/gallery/ el texto oculto sale en inglés; las letras C R F son
+// las mismas (city, road, field).
 import { BASE_TILES } from "losetario";
 import Tile from "../Tile";
-import { factsOf, sidesShort, sidesWords, slugOf } from "./gallery";
+import { factsOf, langOf, sidesShort, sidesWords, slugOf } from "./gallery";
 import "./gallery.css";
+
+const lang = langOf(Astro.url.pathname);
+const text =
+  lang === "en"
+    ? { tile: "Tile ", base: " in the base game", sides: "Sides from north to west" }
+    : { tile: "Loseta ", base: " en el juego base", sides: "Lados de norte a oeste" };
 ---
 
 <ul class="galeria" role="list">
   {
     BASE_TILES.map((t) => {
-      const facts = factsOf(t.id);
+      const facts = factsOf(t.id, lang);
       return (
         <li>
           <a class="galeria-tarjeta" href={`${slugOf(t.id)}/`}>
             <Tile id={t.id} size={96} />
             <span class="galeria-tarjeta-fila">
-              <span class="galeria-letra"><span class="sr-only">Loseta </span>{t.id}</span>
-              <span class="galeria-cuenta">×{t.count}<span class="sr-only"> en el juego base</span></span>
+              <span class="galeria-letra"><span class="sr-only">{text.tile}</span>{t.id}</span>
+              <span class="galeria-cuenta">×{t.count}<span class="sr-only">{text.base}</span></span>
             </span>
             <span class="galeria-lados">{sidesShort(t.id)}</span>
-            <span class="sr-only">: {facts.description}. Lados de norte a oeste: {sidesWords(t.id)}.</span>
+            <span class="sr-only">: {facts.description}. {text.sides}: {sidesWords(t.id, lang)}.</span>
           </a>
         </li>
       );

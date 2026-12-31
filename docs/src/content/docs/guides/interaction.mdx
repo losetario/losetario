@@ -1,0 +1,73 @@
+---
+title: Girar y hacer clic
+description: Una loseta que gira con un botón, un tablero donde se elige una casilla con un clic o con el teclado, y cómo resaltar una ciudad entera.
+sidebar:
+  order: 7
+---
+
+import { Code } from "@astrojs/starlight/components";
+import TurnButton from "../../../examples/guides/interaction/turn-button.tsx";
+import turnSource from "../../../examples/guides/interaction/turn-button.tsx?raw";
+import BoardClick from "../../../examples/guides/interaction/board-click.tsx";
+import boardSource from "../../../examples/guides/interaction/board-click.tsx?raw";
+import Highlight from "../../../examples/guides/interaction/highlight.tsx";
+import highlightSource from "../../../examples/guides/interaction/highlight.tsx?raw";
+
+<p class="lamina-logro"><strong>Qué vas a lograr:</strong> que tus losetas respondan: girar una, elegir una casilla de un tablero y resaltar lo elegido.</p>
+
+Las losetas no traen estado ni eventos. El estado lo guarda tu componente y la loseta se dibuja de nuevo con lo que le pases.
+
+## Girar con un botón
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={turnSource} lang="tsx" title="turn-button.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <TurnButton client:visible />
+  </div>
+</div>
+
+- **`toTurn(current + 90)`** deja cualquier número en `0`, `90`, `180` o `270`. Con `360` da `0`, así que el botón puede sumar sin cuidarse.
+- **`rotateEdges(tile.edges, turn)`** da los lados como quedan en pantalla. De ahí sale el nombre de la loseta, que cambia con cada giro.
+- **`"use client"`** va en la primera línea porque el componente usa `useState`. En Next.js hace falta; en Vite no molesta.
+
+## Elegir en un tablero
+
+Haz clic en una loseta. El texto dice la casilla y lo que hay en ese punto, y ese elemento se resalta entero.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={boardSource} lang="tsx" title="board-click.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <BoardClick client:visible />
+  </div>
+</div>
+
+- **`boardPoint`** hace la cuenta en dos pasos. Primero pasa el clic a unidades del tablero, donde cada casilla mide 100. Después saca la casilla (dividir por 100) y el punto dentro de ella (lo que sobra).
+- **`elementAt(id, turn, x, y)`** responde qué hay en ese punto de esa loseta, ya girada. Es la misma función de [Qué hay bajo el puntero](../under-the-pointer/).
+- **Un solo `onClick`**, en el `<svg>`. No hace falta un manejador por loseta.
+- **Con el teclado** cada casilla es un botón: se llega con Tab y se elige con Enter o Espacio. Como no hay punto, se pregunta por el centro de la casilla.
+- **`pointerEvents="none"`** en el resaltado: así un clic sobre lo ya elegido sigue llegando al tablero.
+
+## Resaltar una ciudad o un camino
+
+`shapeOf(letra, etiqueta)` da la silueta de un elemento entero. Sirve para marcar una ciudad que se acaba de cerrar o el camino que se está contando.
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={highlightSource} lang="tsx" title="highlight.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Highlight />
+  </div>
+</div>
+
+- **La silueta viene sin girar.** `shapeOf` no recibe el giro. Gírala tú con `transform="rotate(giro 50 50)"`: el centro de la loseta es el punto (50, 50).
+- **Va en celdas de 2 × 2 unidades.** Alcanza para marcar con un relleno semitransparente. Para el borde exacto de un campo usa `tintPathOf`, que está en [Pintar campos](../paint-fields/).
+- **Con una etiqueta que la loseta no tiene da `null`.** Por eso el ejemplo dibuja el `<path>` solo si hay silueta.
+
+Para pintar un campo con el color de un jugador no uses la silueta: pasa `tints` a `TileArt`. El color queda bajo los caminos y la muralla.
+
+Sigue con [Temas y variables](../themes/).

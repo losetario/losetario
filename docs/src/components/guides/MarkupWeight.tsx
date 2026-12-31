@@ -29,7 +29,15 @@ function boardMarkup(detail: TileDetail): string {
   return renderToStaticMarkup(<svg viewBox="0 0 1200 800">{cells}</svg>);
 }
 
-const kb = (bytes: number) => (bytes / 1000).toLocaleString("es-CL", { maximumFractionDigits: 1 });
+type Lang = "es" | "en";
+
+// Los rótulos de la tabla y el formato de los números, en los dos idiomas del sitio.
+const TEXT = {
+  es: { locale: "es-CL", detail: "Detalle", all: "Las 96, sin comprimir", gzip: "Con gzip", perTile: "Por loseta" },
+  en: { locale: "en-GB", detail: "Detail", all: "All 96, uncompressed", gzip: "With gzip", perTile: "Per tile" },
+} as const;
+
+const kb = (bytes: number, locale: string) => (bytes / 1000).toLocaleString(locale, { maximumFractionDigits: 1 });
 
 export function measure() {
   return DETAILS.map((detail) => {
@@ -39,16 +47,17 @@ export function measure() {
   });
 }
 
-export default function MarkupWeight() {
+export default function MarkupWeight({ lang = "es" }: { lang?: Lang }) {
   const rows = measure();
+  const text = TEXT[lang];
   return (
     <table>
       <thead>
         <tr>
-          <th>Detalle</th>
-          <th>Las 96, sin comprimir</th>
-          <th>Con gzip</th>
-          <th>Por loseta</th>
+          <th>{text.detail}</th>
+          <th>{text.all}</th>
+          <th>{text.gzip}</th>
+          <th>{text.perTile}</th>
         </tr>
       </thead>
       <tbody>
@@ -57,9 +66,9 @@ export default function MarkupWeight() {
             <td>
               <code>{detail}</code>
             </td>
-            <td className="lamina-mono">{kb(bytes)} kB</td>
-            <td className="lamina-mono">{kb(gzip)} kB</td>
-            <td className="lamina-mono">{kb(perTile)} kB</td>
+            <td className="lamina-mono">{kb(bytes, text.locale)} kB</td>
+            <td className="lamina-mono">{kb(gzip, text.locale)} kB</td>
+            <td className="lamina-mono">{kb(perTile, text.locale)} kB</td>
           </tr>
         ))}
       </tbody>

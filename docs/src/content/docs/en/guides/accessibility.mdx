@@ -1,0 +1,50 @@
+---
+title: "Accessibility: name each tile"
+description: Give each tile a name that says what is seen on its turn, and leave decorative the ones that repeat an idea.
+sidebar:
+  order: 10
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Named from "../../../../examples/guides/accessibility/named.en.tsx";
+import namedSource from "../../../../examples/guides/accessibility/named.en.tsx?raw";
+
+<p class="lamina-logro"><strong>What you will get:</strong> tiles that a screen reader announces with what they really show.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={namedSource} lang="tsx" title="named.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo lamina-demo">
+    <Named />
+  </div>
+</div>
+
+## Named or decorative
+
+- **With `label`**, `TileSvg` is an image: it carries `role="img"` and `aria-label`.
+- **Without `label`**, or with an empty text, it is decorative: it carries `aria-hidden="true"`. The screen reader skips it.
+
+An image with no name is worse than a decorative one. If you do not have a good name, do not make one up.
+
+## The name goes on its turn
+
+At 90° the city of tile D is to the east, not to the north. Write the name with the sides already turned: `rotateEdges(t.edges, turn)` gives them to you in the order north, east, south, west.
+
+The sides are worth `"ciudad"`, `"camino"` or `"campo"`. Those values do not change in 1.x, so you can build a name from them. In English, map them to words first, as the example does.
+
+## One idea, one name
+
+If you show variants of the same tile (its turns, by day and by night), leave the tiles decorative. Give them one name all together, in a `<figure>` with its `<figcaption>`.
+
+Two images with the same name on a page are confusing: they sound the same and cannot be told apart. It happens with the turns of a symmetric tile, like tile U at 0° and at 180°.
+
+## On a board
+
+A board of `TileArt` inside a single `<svg>` is a single image. Give it a name that says what it shows as a whole. If each cell matters, build a separate list with one line per cell.
+
+## Width and height, always
+
+`TileSvg` writes `width` and `height`. If you build your own `<svg>`, write them too: that way the page does not jump while loading.
+
+Next: [Read Carcassonne Lab games](../carcassonne-lab/).

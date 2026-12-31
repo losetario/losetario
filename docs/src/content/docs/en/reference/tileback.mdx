@@ -1,0 +1,54 @@
+---
+title: The back of a tile
+description: "losetario/TileBack: the back of a tile and the path of its tower."
+---
+
+import { Code } from "@astrojs/starlight/components";
+import Back from "../../../../examples/reference/tileback.en.tsx";
+import backSource from "../../../../examples/reference/tileback.en.tsx?raw";
+
+<p class="lamina-mono"><code>{'import … from "losetario/TileBack"'}</code></p>
+
+<p class="lamina-logro"><strong>What you will get:</strong> show a tile face down, like the one waiting in the bag.</p>
+
+<div class="lamina-ejemplo">
+  <div class="lamina-ejemplo-codigo">
+    <Code code={backSource} lang="tsx" title="tileback.tsx" />
+  </div>
+  <div class="lamina-ejemplo-dibujo">
+    <Back />
+  </div>
+</div>
+
+## The back
+
+`TileBack`
+
+```ts title="dist/TileBack.d.ts"
+export declare function TileBack({ size }: {
+  size?: number;
+}): import("react/jsx-runtime").JSX.Element;
+```
+
+A grey `<svg>` with a double fillet, four scrolls and a tower in the centre. `size` is the side in pixels: 34 if you do not pass it.
+
+What sets it apart from `TileSvg`:
+
+- **It brings its colours written in** as attributes. It does not use the `--tg-*` variables or the `tile-glyph` class, so it does not change with the theme. It looks the same where there is no style sheet, such as an e-book.
+- **It is always decorative**: it has `aria-hidden="true"` and `focusable="false"`, and takes no `label`. If the back says something ("12 tiles left"), write it in the text next to it.
+- **It needs no `uid`**: it has no clips and no ids.
+- Its `viewBox` is `0 0 100 100`, with no margin for a shadow.
+
+## The tower alone
+
+`TOWER`
+
+```ts title="dist/TileBack.d.ts"
+export declare const TOWER = "M33 71 V29 H40 V36 H46 V29 H54 V36 H60 V29 H67 V71 H57 V59 A7 7 0 0 0 43 59 V71 Z";
+```
+
+The path of the tower on the back, in 100 × 100 units: three merlons, two embrasures and an arched door. It goes from 33 to 67 in width and from 29 to 71 in height. Use it for an icon or a button with the same tower.
+
+`TOWER` comes out only through `losetario/TileBack`. The root does not bring it.
+
+Next: [The 24 tiles and their edges](../tiles/).

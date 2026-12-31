@@ -4,6 +4,7 @@
 // óvalo acostado, dentro de la caja que da figureBox.
 import type { TileId } from "losetario";
 import Spots, { spotLabels } from "../Spots";
+import { langOf } from "./gallery";
 import "./gallery.css";
 
 interface Props {
@@ -13,9 +14,16 @@ interface Props {
 const { id } = Astro.props;
 const labels = spotLabels(id, 0);
 const word = labels.length === 1 ? "ancla" : "anclas";
+const en = langOf(Astro.url.pathname) === "en";
 ---
 
 <figure class="lamina-figura">
   <Spots id={id} size={240} names="text" />
-  <figcaption>La {id} con {labels.length === 1 ? "su" : `sus ${labels.length}`} {word} a 0°: {labels.join(", ")}.</figcaption>
+  {
+    en ? (
+      <figcaption>Tile {id} with {labels.length === 1 ? "its anchor" : `its ${labels.length} anchors`} at 0°: {labels.join(", ")}.</figcaption>
+    ) : (
+      <figcaption>La {id} con {labels.length === 1 ? "su" : `sus ${labels.length}`} {word} a 0°: {labels.join(", ")}.</figcaption>
+    )
+  }
 </figure>

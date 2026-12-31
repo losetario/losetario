@@ -33,9 +33,15 @@ const html = mod ? prepare(await mod.compiledContent(), { spanishOnly, shift }) 
   ) : (
     <div class="lamina-raiz-falta" role="note">
       <slot name="missing">
-        <p>
-          <strong>Falta {file}.</strong> Esta página lo muestra tal cual desde la raíz del repositorio, y todavía no está.
-        </p>
+        {Astro.url.pathname.includes("/en/") ? (
+          <p>
+            <strong>{file} is missing.</strong> This page shows it as it is from the root of the repository, and it is not there yet.
+          </p>
+        ) : (
+          <p>
+            <strong>Falta {file}.</strong> Esta página lo muestra tal cual desde la raíz del repositorio, y todavía no está.
+          </p>
+        )}
       </slot>
     </div>
   )

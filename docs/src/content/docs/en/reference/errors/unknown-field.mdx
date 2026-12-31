@@ -23,7 +23,7 @@ You asked `fieldPath` for the outline of a field that tile does not have. Each t
 
 ## How to cause it
 
-<Code code={provokeSource} lang="ts" title="unknown-field.provoke.en.ts" />
+<Code code={provokeSource} lang="ts" title="unknown-field.provoke.ts" />
 <Code code={show(provoke)} lang="js" title="What it catches" />
 
 <TileFigure
@@ -45,11 +45,11 @@ Two cases do not throw, and they are worth knowing:
 
 ## How to fix it
 
-<Code code={avoidSource} lang="ts" title="unknown-field.avoid.en.ts" />
+<Code code={avoidSource} lang="ts" title="unknown-field.avoid.ts" />
 <Code code={show(avoid)} lang="js" title="What it returns" />
 
 - **Ask first with `fieldLabels`**, exported from the root. It gives the set of the tile's fields.
 - **Labels do not change with the turn.** `F3` is still `F3` on all four turns, and `fieldPath` always answers for the unturned tile.
-- **Only fields start with `F`.** A city (`C2`) or a road (`R1`) has no field outline; its shape comes from [`shapeOf`](../../spots/) (in Spanish for now).
+- **Only fields start with `F`.** A city (`C2`) or a road (`R1`) has no field outline; its shape comes from [`shapeOf`](../../spots/).
 
 Next: [Missing colour](../missing-color/).

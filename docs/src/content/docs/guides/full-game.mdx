@@ -2,7 +2,7 @@
 title: Una partida completa
 description: Una partida simulada de principio a fin, con el tablero que crece jugada a jugada y las fichas en sus anclas.
 sidebar:
-  order: 11
+  order: 12
 # Sin la columna «En esta página»: el tablero necesita ese ancho.
 tableOfContents: false
 ---
@@ -32,7 +32,7 @@ Una aplicación que usa losetario tiene estas tres partes, y conviene tenerlas s
 | --- | --- | --- |
 | `simulation.ts` | Decide la partida: qué loseta va en qué casilla. | Solo datos: `edges`, `count`, `rotateEdges`, `anchorOf` |
 | `game-board.tsx` | Dibuja un momento de la partida. | `TileArt`, `detailFor`, `figureBox`, `poseOf`, `cssVariables` |
-| `game.tsx` | Guarda en qué jugada vas y pone los botones. | Nada |
+| `game.tsx` | Guarda en qué jugada vas y pone los botones. | `TileBack` y `TileSvg`, para la bolsa y la loseta que sigue |
 
 En tu aplicación, la primera parte ya existe: es tu servidor, tu motor o una partida guardada. Las otras dos son las que escribes con losetario.
 
@@ -82,6 +82,7 @@ Lo que conviene mirar:
 - **`useMemo`** calcula la partida una vez por semilla. Avanzar una jugada no la recalcula: solo corta la lista en otro punto.
 - **`setStep((current) => current + 1)`** usa el valor actual, no el que había cuando se creó el botón. Así el intervalo de «Reproducir» nunca cuenta con un número viejo.
 - **`ResizeObserver`** mide el ancho real de la mesa y se lo pasa al tablero. Por eso el detalle es el correcto en un teléfono y en un monitor. Hasta que mide, y en el tablero fijo de más arriba, el `max-width: 100%` del `<svg>` evita que se salga de la página.
+- **La bolsa** se dibuja con `TileBack`, el reverso de una loseta. Al lado va la loseta que sigue, boca arriba, con `TileSvg`. Las dos van sin `label`: el texto de al lado ya dice lo mismo.
 - **`role="status"`** hace que un lector de pantalla anuncie cada jugada. El tablero lleva su propio nombre en `aria-label`.
 - Este archivo es el único que corre en el navegador. En Next.js lleva `"use client"` en la primera línea; los otros dos pueden quedarse en el servidor.
 
@@ -89,6 +90,6 @@ Lo que conviene mirar:
 
 1. Cambia `simulation.ts` por tu fuente real de jugadas. Mientras entregues la misma forma (`id`, `turn`, `x`, `y`, `player`, `figure`), `GameBoard` no cambia.
 2. Cambia el peón de `FIGURE` por tu ficha. [Dibujar tu propia ficha](../draw-your-figure/) trae la plantilla y dice qué forma cabe.
-3. Para marcar de quién es un campo, mira [Pintar campos](../paint-fields/). Para saber qué hay bajo un clic, [Qué hay bajo el puntero](../under-the-pointer/).
+3. Para marcar de quién es un campo, mira [Pintar campos](../paint-fields/). Para responder a un clic en el tablero, [Girar y hacer clic](../interaction/).
 
 Sigue con la [Referencia](../../reference/).
